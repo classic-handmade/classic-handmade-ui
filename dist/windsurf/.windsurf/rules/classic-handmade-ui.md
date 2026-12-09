@@ -29,6 +29,8 @@ Before writing any CSS, decide:
 
 The biggest sign of AI-made UI is sameness. The same structure, theme and components appear whatever the product. A bakery, a law firm, a SaaS dashboard and a music festival come out as the same page in different colours. Hand-made work varies because each designer made real choices for each project.
 
+This section is for a new product or a new page with no look yet. Adding to a product that already has one is different: see section 8.
+
 Changing colours on the same skeleton is not variety. Vary **structure**, **theme** and **components**.
 
 ### Choose deliberately on every axis
@@ -100,6 +102,13 @@ These are where hand-made sites earn their quality:
 - Small charts can be built by hand in CSS or SVG, in the page's palette. Print the values as text beside the marks, and give a table when the reader needs to compare exact numbers.
 - Tabular, lining numbers in tables and figures (`font-variant-numeric: tabular-nums`).
 
+### States
+An app spends much of its life loading, empty or wrong. Design these screens as carefully as the full one.
+- Empty: say why it's empty and give the one action that fills it ("No orders yet today. Orders paid by M-Pesa appear here."), not an illustration and "Nothing here".
+- Loading: keep the layout in place and say what is loading. A spinner over a blank page, or grey skeleton bars on every element, is the generated default.
+- Error: say what went wrong and what to do, next to the thing that failed. Keep what the person typed.
+- Long and odd data: a name of 40 characters, a figure in the millions, a list of one and a list of 500. Filters and sorting for any table longer than a screen.
+
 ### Small screens
 Every page works from 360px wide upwards. This is part of the design, not an afterthought.
 - `<meta name="viewport" content="width=device-width, initial-scale=1">`, and widths like `max-width: 960px` or `width: min(960px, 100% - 32px)` rather than fixed pixel widths.
@@ -165,6 +174,12 @@ Newer models avoid most of those, and have a quieter default instead. It is just
 - With no backend, send a form to one plainly named function (`bookSlot`) that shows the result in the page. No `alert()`.
 - Natural, consistent formatting. Not every rule needs to be on its own line.
 
+### With a framework or component library
+When the project uses React, Tailwind, shadcn/ui, Material UI or similar, use it; don't add plain CSS beside it. The library's defaults are what make pages look generated, so change them once, at the source:
+- Set the palette, fonts, radius and shadows in the theme (the Tailwind config, the CSS variables shadcn/ui reads, the MUI theme), not by overriding each component.
+- Pull repeated utility strings into a component or a small class rather than copying a line of 20 classes. A component per real thing on the page (`OrderRow`, `SlotPicker`), not per wrapper.
+- Build the signature component yourself. Kit components are for the ordinary parts: inputs, dialogs, menus.
+
 ## 6. Content
 
 Write specific, real-sounding content for the product: actual dish names and prices, real-looking dates and numbers, plain verbs on buttons ("Book a table", "Add to basket", "Read the docs"). Specific content is the fastest way to make a page look made by someone who knows the business.
@@ -182,8 +197,11 @@ Invented details (addresses, phone numbers, prices, people's names) are placehol
 5. Add craft: hierarchy, detail, texture, states, focus styles.
 6. Remove every AI tell from section 4.
 7. Reread the code as a reviewer and cut generated-looking comments, wrappers and names.
-8. Check the three questions at the top. If it isn't portfolio-quality yet, refine the type and details before adding anything new.
+8. Look at it. If you can open a browser or take a screenshot, view the page at desktop width and at 360px. Fix what you see: anything that scrolls sideways, overlapping text, edges that almost line up, low contrast, a missing focus ring, an empty or error state that was never designed. Then look again.
+9. Check the three questions at the top. If it isn't portfolio-quality yet, refine the type and details before adding anything new.
 
-## 8. When the user overrides
+## 8. Existing products and overrides
 
-If the user or project specifies a framework, design system, brand or style, follow it and apply these principles everywhere else. In an existing codebase, match its conventions first.
+In a product that already has a look, the variety rules in section 2 are off. Don't redesign it. Use its palette, type, spacing, components and naming, even where you would have chosen differently, and make new screens look like they were always there. Apply the rest of this skill inside those limits: the craft, the states, small screens, accessibility, real content and human-looking code. If the existing look has an AI tell (a purple gradient hero, emoji icons), point it out in your reply and leave the change to the user.
+
+If the user specifies a framework, design system, brand or style, follow it and apply these principles everywhere else.
