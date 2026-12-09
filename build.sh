@@ -20,6 +20,15 @@ cp "$BODY" dist/agents-md/AGENTS.md
 cp "$BODY" GEMINI.md
 
 rm -f "dist/$NAME.skill"
-(cd skills && zip -qr "../dist/$NAME.skill" "$NAME")
+if command -v zip >/dev/null 2>&1; then
+  (cd skills && zip -qr "../dist/$NAME.skill" "$NAME")
+else
+  # Git Bash on Windows has no zip; fall back to Python
+  PY=$(command -v python3 || command -v python)
+  (cd skills && "$PY" -c 'import sys, zipfile, pathlib
+with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
+        z.write(f, f.as_posix())' "../dist/$NAME.skill" "$NAME")
+fi
 rm -f "$BODY"
 echo "built from $SRC"
