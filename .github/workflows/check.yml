@@ -17,14 +17,14 @@ jobs:
     name: Manifests, versions and links
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 scripts/check-repo.py
 
   generated:
     name: Generated files match SKILL.md
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./build.sh
       - name: dist and GEMINI.md are up to date
         run: |
@@ -39,7 +39,7 @@ jobs:
     name: Scripts lint and behave
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Shell scripts pass shellcheck
         run: shellcheck install.sh build.sh
       - name: Python scripts compile
@@ -55,7 +55,7 @@ jobs:
     name: Every install target works
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install into a scratch project and home
         run: |
           tmp=$(mktemp -d)
@@ -83,7 +83,7 @@ jobs:
     name: Examples are complete, clean and fit a phone
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 scripts/check-examples.py
       - uses: actions/setup-node@v4
         with:
