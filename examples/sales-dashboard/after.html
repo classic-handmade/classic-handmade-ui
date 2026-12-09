@@ -25,9 +25,9 @@ h1, h2, .big { font-family: Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Se
 .tabs a.on { background: #efe7d8; color: var(--choc); font-weight: bold; box-shadow: none; }
 
 main { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding: 20px 0 30px; }
-.box { background: var(--flour); border: 1px solid #d6c8b0; border-radius: 3px; box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(61,37,22,.12); padding: 14px 16px; }
-.box h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
-.box h2 small { font: 12px "Trebuchet MS", Verdana, sans-serif; color: var(--muted); }
+.panel { background: var(--flour); border: 1px solid #d6c8b0; border-radius: 3px; box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(61,37,22,.12); padding: 14px 16px; }
+.panel h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+.panel h2 small { font: 12px "Trebuchet MS", Verdana, sans-serif; color: var(--muted); }
 
 .takings { grid-column: span 4; }
 .big { font-size: 46px; line-height: 1; margin: 4px 0 2px; font-variant-numeric: lining-nums; }
@@ -85,7 +85,7 @@ tr:last-child td { border-bottom: 0; }
   .brand { flex-direction: column; }
   .tabs { overflow-x: auto; }
   .tabs a { white-space: nowrap; }
-  main > .box { grid-column: span 12; }
+  main > .panel { grid-column: span 12; }
   .chart, .hours { gap: 2px; }
   .hours span:nth-child(even) { visibility: hidden; }
 }
@@ -106,7 +106,7 @@ tr:last-child td { border-bottom: 0; }
 </header>
 
 <main>
-  <section class="box takings">
+  <section class="panel takings">
     <h2>Takings so far <small>all branches</small></h2>
     <p class="big"><small>KSh</small> 186,420</p>
     <p class="vs">&uarr; 12% on last Tuesday at this time</p>
@@ -118,7 +118,7 @@ tr:last-child td { border-bottom: 0; }
     </ul>
   </section>
 
-  <section class="box hourly">
+  <section class="panel hourly">
     <h2>Loaves baked and sold, by hour <small>Kilimani branch</small></h2>
     <div class="chart">
       <div class="hour"><i class="baked" style="height: 70%"></i><i class="sold" style="height: 38%"></i></div>
@@ -138,7 +138,7 @@ tr:last-child td { border-bottom: 0; }
     <p class="key"><i class="k-sold"></i>Sold <i class="k-out"></i>Sold out before the hour ended <i class="k-baked"></i>Baked</p>
   </section>
 
-  <section class="box products">
+  <section class="panel products">
     <h2>Best sellers today <small><a href="/products">All 38 products</a></small></h2>
     <table>
       <tr><th>Product</th><th>Sold</th><th>Takings</th><th>vs last Tue</th></tr>
@@ -150,7 +150,7 @@ tr:last-child td { border-bottom: 0; }
     </table>
   </section>
 
-  <section class="box branches">
+  <section class="panel branches">
     <h2>Branches <small>takings, 6 am to now</small></h2>
     <div class="branch"><span>Kilimani<small>Argwings Kodhek Rd</small></span>
       <svg viewBox="0 0 90 24" role="img" aria-label="Rising all day"><polyline fill="none" stroke="#c8742b" stroke-width="2" points="0,20 15,14 30,15 45,11 60,9 75,6 90,3"/></svg><b>61,300</b></div>
@@ -162,7 +162,7 @@ tr:last-child td { border-bottom: 0; }
       <svg viewBox="0 0 90 24" role="img" aria-label="Slow start, picking up"><polyline fill="none" stroke="#c8742b" stroke-width="2" points="0,22 15,21 30,19 45,18 60,14 75,12 90,9"/></svg><b>32,050</b></div>
   </section>
 
-  <section class="box waste">
+  <section class="panel waste">
     <h2>Left at close yesterday</h2>
     <ul>
       <li><span>Sweet bread</span><b>46</b></li>

@@ -149,14 +149,14 @@ a { color: var(--green); text-underline-offset: 3px; }
 
   <section class="part">
     <h2><span>03</span>Form</h2>
-    <form class="journey" onsubmit="return false">
-      <div class="field"><label for="from">From</label><select id="from"><option>Nairobi Terminus</option><option>Mombasa Terminus</option><option>Voi</option></select></div>
+    <form class="journey" action="/journeys" method="get">
+      <div class="field"><label for="from">From</label><select id="from" name="from"><option>Nairobi Terminus</option><option>Mombasa Terminus</option><option>Voi</option></select></div>
       <button class="swap" type="button" aria-label="Swap stations">&#8644;</button>
-      <div class="field"><label for="to">To</label><select id="to"><option>Mombasa Terminus</option><option>Nairobi Terminus</option><option>Voi</option></select></div>
-      <div class="field when error"><label for="date">Return</label><input id="date" value="10 Dec" aria-describedby="date-msg"><p class="msg" id="date-msg">Return must be after 12 Dec</p></div>
+      <div class="field"><label for="to">To</label><select id="to" name="to"><option>Mombasa Terminus</option><option>Nairobi Terminus</option><option>Voi</option></select></div>
+      <div class="field when error"><label for="date">Return</label><input id="date" name="return" value="10 Dec" aria-describedby="date-msg"><p class="msg" id="date-msg">Return must be after 12 Dec</p></div>
       <div class="extra">
-        <label><input type="checkbox" checked>Return journey</label>
-        <label><input type="checkbox">Student or senior card</label>
+        <label><input type="checkbox" name="return_journey" checked>Return journey</label>
+        <label><input type="checkbox" name="railcard">Student or senior card</label>
         <span>2 adults, 1 child &middot; <a href="#">change</a></span>
       </div>
       <button class="btn btn-go" type="submit">Find trains</button>

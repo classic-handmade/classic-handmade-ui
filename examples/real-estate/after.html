@@ -160,7 +160,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brick); outline
       <h2>Arrange a viewing</h2>
       <p>Viewings on weekdays after 2 pm and Saturday mornings, with Esther Kabiru.</p>
     </div>
-    <form onsubmit="return false">
+    <form action="/viewings" method="post">
       <label>Name<input name="name" autocomplete="name"></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
       <label>Day<select name="day"><option>Thu 11 Dec</option><option>Fri 12 Dec</option><option>Sat 13 Dec</option></select></label>

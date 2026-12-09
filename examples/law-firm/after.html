@@ -157,7 +157,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-
         <div>
           <h2>Ask for a consultation</h2>
           <p>Tell us briefly what has happened. An advocate will call you the same day if you write before 3 pm.</p>
-          <form onsubmit="return false">
+          <form action="/consultations" method="post">
             <label>Your name<input name="name" autocomplete="name"></label>
             <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="07&hellip;"></label>
             <label class="wide">The matter
