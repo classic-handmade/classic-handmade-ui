@@ -282,9 +282,11 @@ Compare the result with [`examples/bootcamp-landing`](../examples/bootcamp-landi
 
 **Working:** a page that could only belong to this school, with its own structure, palette and type, at least one detail designed for it, specific copy and plain CSS. Try a second prompt for a different kind of product: it should come out looking completely different.
 
-For eleven more spheres, see the [examples gallery](../examples/).
+For seventeen more products, see the [examples gallery](../examples/).
 
-**Not loaded:** a gradient headline, purple, a "✨" badge, emoji icons and three glass cards. If you see these, go to [Troubleshooting](#troubleshooting).
+**Not loaded:** a dark band across the top with a big serif headline and one small button, then rows of equal bordered boxes. Older models add a purple gradient, a "✨" badge and glass cards. If you see these, go to [Troubleshooting](#troubleshooting).
+
+You can also screen the output with `python3 scripts/tells.py path/to/page.html` from the repo.
 
 Some tools let you confirm directly. In Claude, you can ask "which skills did you use?", and Claude Code shows the skill in its tool activity.
 

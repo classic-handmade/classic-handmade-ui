@@ -175,14 +175,16 @@ Examples prove the skill works and help reviewers judge rule changes.
    | File | Contents |
    |---|---|
    | `prompt.txt` | The exact prompt you gave the agent |
-   | `before.html` | Output **without** the skill installed |
+   | `before.html` | The agent's first attempt **without** the skill, unedited |
    | `after.html` | Output **with** the skill installed |
    | `before.png`, `after.png` | Screenshots at 1280×800 |
-   | `notes.md` | Agent, model, and what changed between the two |
+   | `notes.md` | Agent, model and date for each page, the choices table and what the baseline did |
 
 3. Use made-up names and content, not real businesses or people.
 4. Choose a sphere or structure the gallery doesn't already have. Fill in the choices table in `notes.md` (copy one from an existing example).
-5. Keep the agent's output mostly as it came. Fixing small breakage is fine, but say so in `notes.md`. Hand-polishing the "after" defeats the point.
+5. Never edit `before.html`. If the baseline is better than you expected, that is a finding: say so in `notes.md`.
+6. Keep the "after" output mostly as it came. Fixing small breakage is fine, but say so in `notes.md`. If you wrote or polished it by hand, say that too.
+7. Check it at 1280px and 390px wide, then run `python3 scripts/check-examples.py`. The after page must pass `scripts/tells.py`: no tells, no comments, a viewport tag, a focus style and a media query.
 
 To make the screenshots consistently, you can use Playwright:
 
@@ -218,6 +220,7 @@ Before you submit:
 
 - [ ] I edited `SKILL.md` and didn't hand-edit `dist/` or `GEMINI.md`
 - [ ] I ran `./build.sh` and committed the result
+- [ ] `python3 scripts/check-examples.py` passes
 - [ ] I tested the change with at least one real agent
 - [ ] Rule changes include a screenshot or snippet showing the problem, and ideally the result after
 - [ ] Docs are updated if I changed install steps or added a tool
