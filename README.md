@@ -1,8 +1,8 @@
 # classic-handmade-ui
 
-[![check](https://github.com/ezekielkibiego/classic-handmade-ui/actions/workflows/check.yml/badge.svg)](https://github.com/ezekielkibiego/classic-handmade-ui/actions/workflows/check.yml)
-[![release](https://img.shields.io/github/v/release/ezekielkibiego/classic-handmade-ui)](https://github.com/ezekielkibiego/classic-handmade-ui/releases/latest)
-[![license](https://img.shields.io/github/license/ezekielkibiego/classic-handmade-ui)](LICENSE)
+[![check](https://github.com/classic-handmade/classic-handmade-ui/actions/workflows/check.yml/badge.svg)](https://github.com/classic-handmade/classic-handmade-ui/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/classic-handmade/classic-handmade-ui)](https://github.com/classic-handmade/classic-handmade-ui/releases/latest)
+[![license](https://img.shields.io/github/license/classic-handmade/classic-handmade-ui)](LICENSE)
 
 A skill for AI coding agents that does two things most design skills don't:
 
@@ -42,7 +42,7 @@ Quick commands below. For step-by-step instructions, how to check it's working a
 ### Any agent the skills CLI supports
 
 ```
-npx skills add ezekielkibiego/classic-handmade-ui
+npx skills add classic-handmade/classic-handmade-ui
 ```
 
 The [skills CLI](https://skills.sh) asks which agents to install it for.
@@ -50,14 +50,14 @@ The [skills CLI](https://skills.sh) asks which agents to install it for.
 ### Claude Code (plugin)
 
 ```
-/plugin marketplace add ezekielkibiego/classic-handmade-ui
+/plugin marketplace add classic-handmade/classic-handmade-ui
 /plugin install classic-handmade-ui@classic-handmade-ui
 ```
 
 ### Claude Code (plain skill)
 
 ```
-git clone https://github.com/ezekielkibiego/classic-handmade-ui
+git clone https://github.com/classic-handmade/classic-handmade-ui
 cd classic-handmade-ui
 ./install.sh claude                 # all projects (~/.claude/skills)
 ./install.sh claude-project ~/myapp # one project
@@ -65,12 +65,12 @@ cd classic-handmade-ui
 
 ### Claude apps (claude.ai, desktop)
 
-Download `classic-handmade-ui.skill` from the [latest release](https://github.com/ezekielkibiego/classic-handmade-ui/releases/latest) and upload it under Settings > Capabilities > Skills.
+Download `classic-handmade-ui.skill` from the [latest release](https://github.com/classic-handmade/classic-handmade-ui/releases/latest) and upload it under Settings > Capabilities > Skills.
 
 ### Gemini CLI
 
 ```
-gemini extensions install https://github.com/ezekielkibiego/classic-handmade-ui
+gemini extensions install https://github.com/classic-handmade/classic-handmade-ui
 ```
 
 or `./install.sh gemini`.

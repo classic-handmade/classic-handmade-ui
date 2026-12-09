@@ -21,11 +21,11 @@ You don't need to be a designer or an expert to help. Most useful contributions 
 
 | You have... | Do this | Skill needed |
 |---|---|---|
-| Seen an agent produce AI-looking UI while using the skill | [Open an "AI tell" issue](https://github.com/ezekielkibiego/classic-handmade-ui/issues/new?template=ai-tell.md) with a screenshot | None |
+| Seen an agent produce AI-looking UI while using the skill | [Open an "AI tell" issue](https://github.com/classic-handmade/classic-handmade-ui/issues/new?template=ai-tell.md) with a screenshot | None |
 | An idea for a better or clearer rule | Edit `SKILL.md` and open a pull request | Markdown |
 | A before-and-after comparison | Add it to `examples/` | Basic HTML |
 | Screenshots of the install steps | Add them to `docs/images/` (see [the list](docs/images/README.md)) | None |
-| A tool that isn't supported | [Open a "support another agent" issue](https://github.com/ezekielkibiego/classic-handmade-ui/issues/new?template=new-agent.md), or add it yourself | Shell basics |
+| A tool that isn't supported | [Open a "support another agent" issue](https://github.com/classic-handmade/classic-handmade-ui/issues/new?template=new-agent.md), or add it yourself | Shell basics |
 | Found a typo or confusing docs | Fix it in a pull request | None |
 | Time to review | Comment on open pull requests and test them with your agent | None |
 
