@@ -1,5 +1,9 @@
 # classic-handmade-ui
 
+[![check](https://github.com/ezekielkibiego/classic-handmade-ui/actions/workflows/check.yml/badge.svg)](https://github.com/ezekielkibiego/classic-handmade-ui/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/ezekielkibiego/classic-handmade-ui)](https://github.com/ezekielkibiego/classic-handmade-ui/releases/latest)
+[![license](https://img.shields.io/github/license/ezekielkibiego/classic-handmade-ui)](LICENSE)
+
 A skill for AI coding agents that does two things most design skills don't:
 
 1. **It makes every project different.** Other anti-slop rules stop sameness within one page. This one also stops the agent reusing a structure, theme or typeface from one product to the next, so a bakery, a law firm and a radio app come out as three different designs.
@@ -97,6 +101,10 @@ Change `skills/classic-handmade-ui/SKILL.md`, then run `./build.sh` to regenerat
 ## Contributing
 
 Pull requests and issues are welcome, especially reports of AI-looking output the skill still lets through. See [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by-step guide. Install screenshots are a good first contribution: see [the list](docs/images/README.md).
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md). Security reports go through [SECURITY.md](SECURITY.md).
 
 ## License
 
