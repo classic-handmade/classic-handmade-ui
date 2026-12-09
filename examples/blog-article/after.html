@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The rains came late &mdash; The Long Field</title>
 <style>
 body { margin: 0; background: #fff; color: #222; font: 20px/1.65 "Iowan Old Style", "Baskerville", "GFS Baskerville", "Crimson Text", Georgia, serif; }
 a { color: #7d1f1f; text-decoration-color: rgba(125,31,31,.35); text-underline-offset: 3px; }
 a:hover { text-decoration-color: #7d1f1f; }
+a:focus-visible { outline: 2px solid #7d1f1f; outline-offset: 3px; }
 
 .flag { border-bottom: 1px solid #222; text-align: center; padding: 20px 0 10px; }
 .flag a { color: #222; text-decoration: none; font: italic 30px/1 "GFS Baskerville", Baskerville, Georgia, serif; }
@@ -14,7 +16,7 @@ a:hover { text-decoration-color: #7d1f1f; }
 .flag nav a { font: inherit; margin: 0 12px; }
 .flag:after { content: ""; display: block; width: 100%; border-bottom: 3px solid #222; margin-top: 10px; position: relative; top: 14px; }
 
-article { width: 660px; margin: 48px auto 60px; }
+article { max-width: 660px; margin: 48px auto 60px; padding: 0 20px; }
 .kicker { font: 12px "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #7d1f1f; margin: 0; }
 h1 { font-size: 50px; line-height: 1.05; font-weight: normal; margin: 10px 0 14px; }
 .dek { font-style: italic; font-size: 23px; line-height: 1.45; color: #555; margin: 0 0 18px; }
@@ -30,7 +32,21 @@ article p { margin: 0 0 20px; }
 figure { margin: 34px -120px; }
 .photo { height: 270px; background: linear-gradient(180deg, #c9b99a 0%, #b8a27a 55%, #6d6a3e 56%, #4f5130 100%); position: relative; }
 .photo:after { content: "Photo: maize fields outside Kitale, November"; position: absolute; left: 14px; bottom: 10px; font: 12px "Helvetica Neue", Arial, sans-serif; color: rgba(255,255,255,.85); }
-figcaption { width: 660px; margin: 8px auto 0; font: 14px/1.5 "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; color: #666; }
+figcaption { max-width: 660px; margin: 8px auto 0; font: 14px/1.5 "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; color: #666; }
+
+@media (max-width: 960px) {
+  .pull { margin: 30px 0; }
+  figure { margin: 30px -20px; }
+  figcaption { padding: 0 20px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  h1 { font-size: 36px; }
+  .dek { font-size: 20px; }
+  .pull { font-size: 23px; }
+  .flag nav a { margin: 0 6px; letter-spacing: .12em; }
+  .photo { height: 200px; }
+}
 </style>
 </head>
 <body>

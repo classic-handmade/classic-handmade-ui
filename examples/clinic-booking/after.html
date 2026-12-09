@@ -2,27 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an appointment &mdash; Elmwood Family Clinic</title>
 <style>
 :root { --sage: #4f7a6a; --sage-lt: #e4eee9; --line: #cfdcd5; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #f5f7f4; color: #2c3833; font: 16px/1.55 "Optima", "Candara", "Gillius ADF", "Segoe UI", sans-serif; }
 a { color: var(--sage); }
+a:focus-visible, .next:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
 
 .head { background: #fff; border-bottom: 1px solid var(--line); }
-.head .in { width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.head .in { width: min(900px, 100% - 32px); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 64px; }
 .logo { font: 22px "Palatino Linotype", Palatino, "TeX Gyre Pagella", Georgia, serif; color: #2c3833; text-decoration: none; }
 .logo i { color: var(--sage); }
 .phone { font-size: 14px; }
 .phone b { font-size: 17px; color: #2c3833; }
 
-.steps { width: 900px; margin: 28px auto 0; padding: 0; display: flex; gap: 6px; counter-reset: s; }
+.steps { width: min(900px, 100% - 32px); margin: 28px auto 0; padding: 0; display: flex; gap: 6px; counter-reset: s; }
 .steps li { list-style: none; flex: 1; counter-increment: s; font-size: 14px; color: #7a8a83; padding-top: 10px; border-top: 3px solid var(--line); }
 .steps li:before { content: counter(s) ". "; }
 .steps li.done { border-color: var(--sage); color: var(--sage); }
 .steps li.now { border-color: var(--sage); color: #2c3833; font-weight: bold; }
 
-.sheet { width: 900px; margin: 18px auto 40px; background: #fff; border: 1px solid var(--line); border-radius: 4px; display: grid; grid-template-columns: 1fr 280px; }
+.sheet { width: min(900px, 100% - 32px); margin: 18px auto 40px; background: #fff; border: 1px solid var(--line); border-radius: 4px; display: grid; grid-template-columns: 1fr 280px; }
 .form { padding: 28px 32px; }
 h1 { font: normal 28px "Palatino Linotype", Palatino, "TeX Gyre Pagella", Georgia, serif; margin: 0 0 4px; }
 .lede { margin: 0 0 22px; color: #5d6c65; }
@@ -50,6 +52,15 @@ h1 { font: normal 28px "Palatino Linotype", Palatino, "TeX Gyre Pagella", Georgi
 .next { display: block; width: 100%; padding: 11px; background: var(--sage); color: #fff; border: 0; border-radius: 3px; font-size: 16px; font-family: inherit; cursor: pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,.15); }
 .next:hover { background: #42695a; }
 .fine { font-size: 13px; color: #7a8a83; margin: 12px 0 0; }
+
+@media (max-width: 760px) {
+  .sheet { grid-template-columns: 1fr; }
+  .form { padding: 22px 18px; }
+  .summary { border-left: 0; border-top: 1px solid var(--line); }
+  .days { grid-template-columns: repeat(3, 1fr); }
+  .steps { font-size: 13px; }
+  .phone { display: none; }
+}
 </style>
 </head>
 <body>

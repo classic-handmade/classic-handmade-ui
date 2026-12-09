@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create a limit &mdash; Tollgate API</title>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; color: #24292b; font: 15px/1.6 "Source Sans 3", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: #fff; }
 a { color: #0d6b62; }
+a:focus-visible { outline: 2px solid #e3a73c; outline-offset: 2px; }
 code, pre, .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
 
 .top { height: 48px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #e3e6e6; gap: 28px; }
@@ -38,6 +40,7 @@ code, pre, .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, Consolas
 .params .name { font-weight: 600; font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 13px; }
 .params .type { display: block; font-size: 12px; color: #8a9496; }
 .req { color: #b5482e; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.content .callout { margin-top: 22px; }
 .callout { border-left: 3px solid #e3a73c; background: #fdf7ea; padding: 10px 14px; font-size: 14px; }
 
 .code { background: #1f2527; color: #d5dcdc; padding: 28px 26px; }
@@ -46,6 +49,20 @@ code, pre, .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, Consolas
 .tabs a.on { color: #fff; border-bottom: 1px solid #e3a73c; }
 pre { margin: 0 0 26px; padding: 14px 16px; background: #171c1d; border: 1px solid #2c3436; border-radius: 3px; font-size: 13px; line-height: 1.6; overflow: auto; }
 .k { color: #e3a73c; } .s { color: #9fd2a8; } .c { color: #6e7e80; } .n { color: #86c5e8; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 200px minmax(0, 1fr); }
+  .code { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .top { gap: 16px; overflow-x: auto; white-space: nowrap; }
+  .top .ver { display: none; }
+  .layout { display: block; }
+  .toc { columns: 2; border-right: 0; border-bottom: 1px solid #e3e6e6; padding: 6px 0 12px; }
+  .toc h4 { break-after: avoid; }
+  .content, .code { padding: 20px; }
+  .params td:first-child { width: 130px; }
+}
 </style>
 </head>
 <body>
@@ -82,7 +99,7 @@ pre { margin: 0 0 26px; padding: 14px 16px; background: #171c1d; border: 1px sol
       <tr><td><span class="name">burst</span><span class="type">integer</span></td><td>Extra requests allowed at once before the window rate applies. Defaults to <code>0</code>.</td></tr>
     </table>
 
-    <p class="callout" style="margin-top:22px">Names are unique per project. Creating a limit with an existing name returns <code>409 conflict</code>; use <a href="#">update</a> instead.</p>
+    <p class="callout">Names are unique per project. Creating a limit with an existing name returns <code>409 conflict</code>; use <a href="#">update</a> instead.</p>
   </main>
 
   <aside class="code">

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipments &mdash; Quayside</title>
 <style>
 :root { --slate: #263238; --amber: #f2a51a; --line: #d5dade; }
@@ -9,6 +10,7 @@
 body { margin: 0; display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; color: #1f2a30; background: #eef0f1;
   font: 13px/1.45 "Fira Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 a { color: #0b5f8a; }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 .rail { background: var(--slate); color: #b8c4ca; padding: 16px 0; }
 .rail .logo { display: block; padding: 0 18px 16px; color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: .02em; }
@@ -34,7 +36,7 @@ main { padding: 0 24px 24px; }
 .figures em { font-style: normal; font-size: 12px; color: #2e7d32; }
 .figures .bad em { color: #b3261e; }
 
-.panel { background: #fff; border: 1px solid var(--line); }
+.panel { background: #fff; border: 1px solid var(--line); overflow-x: auto; }
 .panel h2 { margin: 0; padding: 9px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--line); background: #f7f8f8; display: flex; justify-content: space-between; }
 .panel h2 a { font-weight: normal; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -43,7 +45,6 @@ td { padding: 8px 12px; border-bottom: 1px solid #eceff0; white-space: nowrap; }
 tr:hover td { background: #fffbea; }
 .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, monospace; font-size: 12px; }
 
-/* route tracker: one stop per leg, filled up to the current one */
 .route { display: flex; align-items: center; gap: 0; width: 230px; }
 .route i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #9aa7ad; background: #fff; flex: none; }
 .route i.done { background: var(--slate); border-color: var(--slate); }
@@ -65,6 +66,21 @@ tr:hover td { background: #fffbea; }
 .log li { padding: 7px 0; border-bottom: 1px solid #eceff0; display: grid; grid-template-columns: 50px 1fr; }
 .log li:last-child { border-bottom: 0; }
 .log time { color: #66757d; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 800px) {
+  body { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: flex; overflow-x: auto; padding: 0; }
+  .rail .logo { padding: 12px 16px; }
+  .rail h4, .rail h4 ~ a { display: none; }
+  .rail a.item { gap: 8px; padding: 12px; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+  .rail a.on { border-bottom-color: var(--amber); }
+  main { padding: 0 12px 12px; }
+  .top input { width: 45%; }
+  .figures { flex-wrap: wrap; }
+  .figures div { flex-basis: 50%; border-bottom: 1px solid var(--line); }
+  .figures div:nth-child(2n) { border-right: 0; }
+  .lower { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>

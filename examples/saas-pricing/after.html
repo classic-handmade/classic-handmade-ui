@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing &mdash; Ledgerly</title>
 <style>
 :root { --ink: #1b2a4a; --rule: #b9d3e6; --margin: #d2453a; }
 body { margin: 0; color: var(--ink); font: 16px/28px "Charter", "Bitstream Charter", Georgia, serif;
   background: #fdfcf7 linear-gradient(transparent 27px, var(--rule) 27px) 0 0 / 100% 28px; }
 a { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
 
-.page { width: 980px; margin: 0 auto; padding: 0 0 56px 110px; position: relative; }
+.page { max-width: 980px; margin: 0 auto; padding: 0 0 56px 110px; position: relative; }
 .page:before, .page:after { content: ""; position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--margin); }
 .page:before { left: 84px; } .page:after { left: 88px; }
 
@@ -41,6 +43,16 @@ tfoot td { border-bottom: 0; padding-top: 14px; vertical-align: top; }
 
 .footnote { margin: 28px 0 0; font-size: 14px; color: #55688a; }
 .footnote sup { color: var(--margin); }
+
+@media (max-width: 760px) {
+  .page { padding: 0 14px 40px 44px; }
+  .page:before { left: 26px; } .page:after { left: 30px; }
+  header { flex-wrap: wrap; height: auto; padding: 14px 0; }
+  header nav a { margin: 0 16px 0 0; }
+  h1 { font-size: 28px; }
+  .prices { display: block; overflow-x: auto; }
+  .prices .amount { font-size: 22px; }
+}
 </style>
 </head>
 <body>

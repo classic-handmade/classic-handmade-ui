@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Old Post House, Nanyuki</title>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; font-variant-numeric: lining-nums; color: #f7f2e8; background: #22313a; font: 16px/1.55 "Baskerville", "GFS Baskerville", "Libre Baskerville", Georgia, serif; }
 a { color: inherit; }
+a:focus-visible, .book button:focus-visible { outline: 2px solid #e9b98a; outline-offset: 3px; }
 
-/* placeholder for a full-bleed photo: Mt Kenya at dawn over the garden */
 .scene { height: 800px; position: relative; overflow: hidden;
   background:
     linear-gradient(180deg, rgba(20,30,36,.55) 0%, rgba(20,30,36,0) 30%, rgba(20,30,36,0) 60%, rgba(20,30,36,.75) 100%),
@@ -27,7 +28,6 @@ a { color: inherit; }
 .words h1 { margin: 0 0 10px; font-weight: normal; font-size: 52px; line-height: 1.05; }
 .words p { margin: 0; font-size: 19px; font-style: italic; opacity: .9; }
 
-/* booking panel reads like a reservation card */
 .book { position: absolute; right: 40px; bottom: 60px; width: 360px; background: #f7f2e8; color: #22313a; padding: 22px 24px 20px; border-top: 5px solid #b5683a; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 .book h2 { margin: 0 0 14px; font-size: 13px; font-weight: normal; letter-spacing: .24em; text-transform: uppercase; color: #8a5a35; }
 .book .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
@@ -39,6 +39,16 @@ a { color: inherit; }
 .book button { width: 100%; padding: 11px; background: #22313a; color: #f7f2e8; border: 0; font: 15px "Baskerville", "GFS Baskerville", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 .book button:hover { background: #b5683a; }
 .book small { display: block; text-align: center; margin-top: 8px; color: #6d6a62; font-style: italic; }
+
+@media (max-width: 860px) {
+  .scene { height: auto; padding: 22px 20px 24px; }
+  .mountain, .credit { display: none; }
+  .nav { position: static; padding: 0 0 48px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .nav a.l { margin: 0 16px 0 0; white-space: nowrap; }
+  .words { position: static; margin-bottom: 32px; }
+  .words h1 { font-size: 38px; }
+  .book { position: static; width: auto; }
+}
 </style>
 </head>
 <body>

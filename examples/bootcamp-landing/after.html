@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riverside Code School</title>
 <style>
 :root { --green: #1e3d32; --mustard: #d9a23b; --paper: #f6f1e7; --ink: #2b2a26; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Georgia, "Lora", serif; }
 a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-.wrap { width: 1040px; margin: 0 auto; }
+a:focus-visible { outline: 2px solid var(--mustard); outline-offset: 3px; }
+.wrap { width: min(1040px, 100% - 40px); margin: 0 auto; }
 
 .masthead { background: var(--green); color: #f6f1e7; }
 .masthead .wrap { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; }
@@ -43,6 +45,15 @@ blockquote footer { font-size: 14px; color: #6d6555; }
 .facts { margin: 26px 0 0; padding: 0; list-style: none; }
 .facts li { padding: 8px 0; border-bottom: 1px dotted #bfb39b; display: flex; justify-content: space-between; }
 .facts b { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 820px) {
+  .masthead .wrap { flex-wrap: wrap; gap: 8px; }
+  .masthead nav a { margin: 0 18px 0 0; }
+  .lead, .cols { grid-template-columns: 1fr; gap: 24px; }
+  .numeral { font-size: 140px; }
+  .lead h1 { font-size: 32px; }
+  .aside { display: block; margin: 12px 0 0; }
+}
 </style>
 </head>
 <body>
