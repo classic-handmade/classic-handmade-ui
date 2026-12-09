@@ -1,14 +1,14 @@
 # Examples
 
-Twelve products from different spheres, built twice.
+Eighteen products from different spheres, each built twice from the same one-line prompt.
 
-![Without the skill: twelve products, one template](gallery-before.png)
+![Without the skill](gallery-before.png)
 
-![With the skill: twelve products, twelve designs](gallery-after.png)
+![With the skill](gallery-after.png)
 
-Without the skill, every product gets the same page with different words. With it, each one gets its own structure, theme, type and a component designed for it.
+**Before** is the unedited first attempt of Claude Sonnet 5.5, running as a Claude Code subagent with no skill loaded, given only `prompt.txt` (9 December 2026). **After** was written to show the skill applied and checked in a browser at 1280px and 390px wide; it is not single-shot agent output. Pull requests that add real runs with the skill loaded are welcome.
 
-> Both pages were written by hand to illustrate the skill; they are not raw agent output. The “before” pages are deliberately the same template, because that sameness is the problem the skill solves. Pull requests replacing them with real agent runs are welcome.
+The baselines are not bad pages, and they are not the purple template of older models. They share a quieter default: `system-ui` text, a Georgia headline on a dark band over a cream page, one small button, then sections of equal boxes. The conference, hotel, law firm, appeal and restaurant baselines are the same layout with different words. The afters each take a structure, theme, typeface and signature component from the product.
 
 | Example | Sphere | Structure | Theme | After |
 |---|---|---|---|---|
@@ -24,9 +24,15 @@ Without the skill, every product gets the same page with different words. With i
 | [JavaScript conference](conference/) | Events | Poster split plus a timetable | Saturated poster colour: red, blue, cream, black | ![](conference/after.png) |
 | [Community library appeal](nonprofit-appeal/) | Nonprofit | Long letter, signed at the end | Paper letter with airmail stripe | ![](nonprofit-appeal/after.png) |
 | [Country guest house](hotel/) | Travel | Full-bleed photo with one action panel | Dawn colours, slate and copper | ![](hotel/after.png) |
+| [Mac app product page](mac-app/) | Software | Gallery: the app window leads, in the style of 2009 Mac product pages | Aluminium neutrals with one blue | ![](mac-app/after.png) |
+| [Radio app screen](mobile-app/) | Mobile app | Printed object: the screen is a radio, in the textured style of 2011 | Linen, leather, cream dial, signal red | ![](mobile-app/after.png) |
+| [Bakery sales dashboard](sales-dashboard/) | Retail analytics | Magazine grid of mixed blocks with file tabs | Chocolate, crust orange, flour white | ![](sales-dashboard/after.png) |
+| [Railway component sheet](components/) | Design system | Numbered specification sheet: nav, buttons, form, cards, table, notices, footer | Railway enamel: green, cream, signal red | ![](components/after.png) |
+| [Law firm](law-firm/) | Legal | Printed object: numbered clauses with margin notes | Ink navy on bond paper, red seal | ![](law-firm/after.png) |
+| [Property particulars](real-estate/) | Real estate | Printed object: an agent's particulars sheet with a CSS floor plan | Dusty blue and brick on ivory | ![](real-estate/after.png) |
 
 Each folder has `prompt.txt`, `before.html`, `after.html`, screenshots and `notes.md`, which records the choices made on each axis from section 2 of the skill.
 
 ## Adding an example
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md#adding-an-example). New examples are most useful when they cover a sphere or a structure that isn't here yet: legal, government services, a school portal, a music artist, real estate, a farm co-op, a news front page, a mobile app screen.
+See [CONTRIBUTING.md](../CONTRIBUTING.md#adding-an-example). New examples are most useful when they cover a sphere or a structure that isn't here yet: government services, a school portal, a music artist, a farm co-op, a news front page, a hospital ward rota.
