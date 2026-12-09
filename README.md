@@ -96,7 +96,7 @@ It is a quick screen for the mechanical tells, not a judge of taste: a clean res
 
 ## Editing
 
-Change `skills/classic-handmade-ui/SKILL.md`, then run `./build.sh` to regenerate the files in `dist/`, `GEMINI.md` and the `.skill` file. `python3 scripts/check-examples.py` checks every example; CI runs both.
+Change `skills/classic-handmade-ui/SKILL.md`, then run `./build.sh` to regenerate the files in `dist/`, `GEMINI.md` and the `.skill` file. `python3 scripts/check-examples.py` checks every example and `python3 scripts/check-repo.py` checks the manifests, versions and links. CI runs these and more on every pull request; see [what must pass](CONTRIBUTING.md#9-wait-for-the-checks).
 
 ## Contributing
 

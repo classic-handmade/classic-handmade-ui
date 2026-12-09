@@ -102,7 +102,17 @@ GitHub shows a **Compare & pull request** button on your fork after you push. Cl
 
 ### 9. Wait for the checks
 
-An automated check runs on every pull request. It validates the plugin files and confirms you ran `./build.sh`. If it fails with "Generated files are out of date", run `./build.sh`, commit and push again.
+Five checks run on every pull request, and all five must pass before it can be merged:
+
+| Check | What it tests | Run it yourself |
+|---|---|---|
+| Manifests, versions and links | The manifests parse and share one version, the changelog has that version, the skill's frontmatter is valid, and no relative link in a Markdown file is broken | `python3 scripts/check-repo.py` |
+| Generated files match SKILL.md | You ran `./build.sh` after changing the skill, and the `.skill` file holds it | `./build.sh` then `git status` |
+| Scripts lint and behave | `shellcheck` passes on the shell scripts, the Python compiles, and `tells.py` still tells a baseline from an example | `shellcheck install.sh build.sh` |
+| Every install target works | `install.sh` puts each format in the right place, and keeps an existing `AGENTS.md` | `./install.sh all /tmp/app` |
+| Examples are complete, clean and fit a phone | Every example has its files and passes `tells.py`, and no after page scrolls sideways at 360px or 390px in Chromium | `python3 scripts/check-examples.py` and `node scripts/check-overflow.mjs` |
+
+If "Generated files" fails, run `./build.sh`, commit and push again. The overflow check needs Playwright: `npm install --no-save playwright && npx playwright install chromium`.
 
 ---
 
@@ -220,7 +230,7 @@ Before you submit:
 
 - [ ] I edited `SKILL.md` and didn't hand-edit `dist/` or `GEMINI.md`
 - [ ] I ran `./build.sh` and committed the result
-- [ ] `python3 scripts/check-examples.py` passes
+- [ ] `python3 scripts/check-repo.py` and `python3 scripts/check-examples.py` pass
 - [ ] I tested the change with at least one real agent
 - [ ] Rule changes include a screenshot or snippet showing the problem, and ideally the result after
 - [ ] Docs are updated if I changed install steps or added a tool
