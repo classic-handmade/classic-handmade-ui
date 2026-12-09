@@ -1,1 +1,2 @@
 dist/*.skill
+__pycache__/
