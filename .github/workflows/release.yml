@@ -13,7 +13,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./build.sh
+      - name: Release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## / { exit }
+            on && /^\[/ { next }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/classic-handmade-ui.skill
-          generate_release_notes: true
+          body_path: notes.md
