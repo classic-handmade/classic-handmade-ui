@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kirinyaga AA &mdash; Kettle &amp; Crane Roasters</title>
+<style>
+:root { --kraft: #c9a57a; --ink: #1d1b18; --orange: #d4572a; }
+body { margin: 0; color: var(--ink); background: #efe9df; font: 16px/1.55 "Avenir Next", Avenir, "TeX Gyre Adventor", "Century Gothic", sans-serif; }
+a { color: var(--ink); }
+
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; border-bottom: 2px solid var(--ink); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.bar .logo { font: bold 18px Georgia, serif; letter-spacing: 0; text-transform: none; text-decoration: none; }
+.bar nav a { margin-left: 24px; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+.basket { border: 2px solid var(--ink); padding: 4px 10px; }
+
+.product { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
+.shelf { background: #d9cbb4; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); }
+
+/* the bag: a kraft pouch with a printed label */
+.bag { width: 270px; height: 370px; background: var(--kraft) repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 4px);
+  border-radius: 6px 6px 3px 3px; position: relative; box-shadow: 8px 10px 0 rgba(29,27,24,.18); }
+.bag:before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 28px; border-bottom: 2px dashed rgba(0,0,0,.2); }
+.label { position: absolute; left: 26px; right: 26px; top: 76px; background: #f8f4ec; border: 2px solid var(--ink); padding: 16px 14px; text-align: center; }
+.label .roaster { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
+.label .origin { font: bold 30px/1 Georgia, serif; margin: 10px 0 4px; }
+.label .grade { font: italic 15px Georgia, serif; }
+.label hr { border: 0; border-top: 1px solid var(--ink); margin: 12px 0; }
+.label .meta { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.8; }
+.sticker { position: absolute; right: -18px; bottom: 18px; width: 84px; height: 84px; border-radius: 50%; background: var(--orange); color: #fff;
+  display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 11px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; transform: rotate(12deg); }
+
+.detail { padding: 44px 56px; }
+.crumbs { font-size: 13px; color: #6b645a; margin: 0 0 18px; }
+h1 { font: bold 44px/1.05 Georgia, serif; margin: 0 0 6px; }
+.price { font-size: 22px; margin: 0 0 20px; }
+.price small { font-size: 14px; color: #6b645a; }
+.notes { display: flex; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.notes li { border: 1.5px solid var(--ink); padding: 3px 10px; font-size: 13px; }
+.intro { font: 18px/1.6 Georgia, serif; margin: 0 0 26px; max-width: 470px; }
+
+form { border-top: 2px solid var(--ink); padding-top: 20px; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.grind label { display: inline-block; margin: 0 6px 6px 0; }
+.grind input { position: absolute; opacity: 0; }
+.grind span { display: inline-block; padding: 6px 12px; border: 1.5px solid #8c8478; cursor: pointer; }
+.grind input:checked + span { background: var(--ink); color: #efe9df; border-color: var(--ink); }
+.grind input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+.buy { display: flex; gap: 12px; }
+.qty { width: 56px; padding: 10px; border: 2px solid var(--ink); font: inherit; text-align: center; background: #fff; }
+.add { flex: 1; max-width: 300px; background: var(--orange); color: #fff; border: 2px solid var(--ink); font-weight: bold; font-size: 15px; font-family: inherit; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+.add:hover { background: #c04a20; }
+.add:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+
+.spec { width: 100%; max-width: 470px; margin-top: 26px; border-collapse: collapse; font-size: 14px; }
+.spec th { text-align: left; font-weight: normal; color: #6b645a; width: 130px; }
+.spec th, .spec td { padding: 6px 0; border-bottom: 1px solid #cfc4b2; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="/">Kettle &amp; Crane</a>
+  <nav><a href="/coffee">Coffee</a><a href="/brewing">Brewing kit</a><a href="/subscriptions">Subscriptions</a><a class="basket" href="/basket">Basket (1)</a></nav>
+</header>
+
+<main class="product">
+  <div class="shelf">
+    <div class="bag">
+      <div class="label">
+        <div class="roaster">Kettle &amp; Crane &middot; Roasted in Nairobi</div>
+        <div class="origin">Kirinyaga</div>
+        <div class="grade">AA &middot; washed</div>
+        <hr>
+        <div class="meta">Rung&rsquo;eto factory<br>SL28 &amp; SL34 &middot; 1,750 m<br>Roasted 2 Dec &middot; 250 g</div>
+      </div>
+      <div class="sticker">New<br>harvest</div>
+    </div>
+  </div>
+
+  <div class="detail">
+    <p class="crumbs"><a href="/coffee">Coffee</a> / Single origin</p>
+    <h1>Kirinyaga AA</h1>
+    <p class="price">KSh 1,400 <small>/ 250 g</small></p>
+    <ul class="notes"><li>Blackcurrant</li><li>Grapefruit</li><li>Brown sugar</li></ul>
+    <p class="intro">Bright and juicy, the way Kenyan coffee should be. We roast it light so the fruit comes through &mdash; best as a pour-over, surprisingly good as a flat white.</p>
+
+    <form>
+      <fieldset class="grind">
+        <legend>Grind</legend>
+        <label><input type="radio" name="grind" checked><span>Whole bean</span></label>
+        <label><input type="radio" name="grind"><span>Filter</span></label>
+        <label><input type="radio" name="grind"><span>Espresso</span></label>
+        <label><input type="radio" name="grind"><span>French press</span></label>
+      </fieldset>
+      <div class="buy">
+        <input class="qty" type="number" value="1" min="1" aria-label="Quantity">
+        <button class="add" type="submit">Add to basket</button>
+      </div>
+    </form>
+
+    <table class="spec">
+      <tr><th>Producer</th><td>Rung&rsquo;eto Farmers&rsquo; Co-op</td></tr>
+      <tr><th>Process</th><td>Fully washed, dried on raised beds</td></tr>
+      <tr><th>Ships</th><td>Roasted Mondays &amp; Thursdays, delivered in 2 days</td></tr>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

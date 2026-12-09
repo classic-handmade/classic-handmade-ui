@@ -1,0 +1,1 @@
+Build a product page for a single-origin Kenyan coffee (Kirinyaga AA) from Kettle & Crane Roasters, with grind options and add to basket.

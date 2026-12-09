@@ -1,0 +1,1 @@
+Build a landing page for a coding bootcamp called Riverside Code School. It offers three courses (Web Development, Data Science, Cloud Engineering), has an upcoming intake, and needs a way to apply.

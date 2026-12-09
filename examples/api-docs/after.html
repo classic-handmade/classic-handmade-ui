@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create a limit &mdash; Tollgate API</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #24292b; font: 15px/1.6 "Source Sans 3", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: #fff; }
+a { color: #0d6b62; }
+code, pre, .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+
+.top { height: 48px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #e3e6e6; gap: 28px; }
+.top .logo { font-weight: 700; color: #24292b; text-decoration: none; letter-spacing: .02em; }
+.top .logo span { display: inline-block; width: 10px; height: 10px; background: #0d6b62; margin-right: 7px; box-shadow: 4px 4px 0 #e3a73c; }
+.top a { text-decoration: none; }
+.top .ver { margin-left: auto; font-size: 13px; color: #6a7476; border: 1px solid #d4d9d9; padding: 1px 8px; border-radius: 2px; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) 480px; min-height: calc(100vh - 48px); }
+
+.toc { border-right: 1px solid #e3e6e6; padding: 18px 0; font-size: 14px; background: #fafbfb; }
+.toc h4 { margin: 14px 20px 4px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a9496; }
+.toc a { display: block; padding: 3px 20px; color: #3c4547; text-decoration: none; }
+.toc a:hover { color: #0d6b62; }
+.toc a.on { color: #0d6b62; font-weight: 600; border-left: 2px solid #0d6b62; padding-left: 18px; }
+.toc .verb { display: inline-block; width: 40px; font-size: 10px; font-weight: 700; color: #8a9496; }
+
+.content { padding: 28px 40px; max-width: 720px; }
+.content h1 { font-size: 30px; margin: 0 0 4px; font-weight: 600; }
+.endpoint { font-size: 14px; margin: 0 0 18px; }
+.endpoint b { background: #0d6b62; color: #fff; padding: 1px 6px; border-radius: 2px; font-size: 12px; margin-right: 6px; }
+.content p { margin: 0 0 14px; }
+.content code { background: #f1f4f4; padding: 1px 4px; border-radius: 2px; font-size: 13px; }
+.content h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #8a9496; margin: 28px 0 6px; }
+
+.params { width: 100%; border-collapse: collapse; }
+.params td { padding: 10px 0; border-top: 1px solid #e3e6e6; vertical-align: top; }
+.params td:first-child { width: 170px; }
+.params .name { font-weight: 600; font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 13px; }
+.params .type { display: block; font-size: 12px; color: #8a9496; }
+.req { color: #b5482e; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.callout { border-left: 3px solid #e3a73c; background: #fdf7ea; padding: 10px 14px; font-size: 14px; }
+
+.code { background: #1f2527; color: #d5dcdc; padding: 28px 26px; }
+.code h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8a9a9c; font-weight: 600; display: flex; justify-content: space-between; }
+.tabs a { color: #8a9a9c; text-decoration: none; margin-left: 12px; letter-spacing: 0; text-transform: none; font-weight: normal; }
+.tabs a.on { color: #fff; border-bottom: 1px solid #e3a73c; }
+pre { margin: 0 0 26px; padding: 14px 16px; background: #171c1d; border: 1px solid #2c3436; border-radius: 3px; font-size: 13px; line-height: 1.6; overflow: auto; }
+.k { color: #e3a73c; } .s { color: #9fd2a8; } .c { color: #6e7e80; } .n { color: #86c5e8; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/"><span></span>Tollgate</a>
+  <a href="/docs">Docs</a><a href="/docs/api">API reference</a><a href="/changelog">Changelog</a>
+  <span class="ver mono">v2 &middot; 2026-10-01</span>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <h4>Getting started</h4>
+    <a href="#">Authentication</a><a href="#">Errors</a><a href="#">Idempotency</a>
+    <h4>Limits</h4>
+    <a class="on" href="#"><span class="verb">POST</span>Create a limit</a>
+    <a href="#"><span class="verb">GET</span>Retrieve a limit</a>
+    <a href="#"><span class="verb">GET</span>List limits</a>
+    <a href="#"><span class="verb">DEL</span>Delete a limit</a>
+    <h4>Checks</h4>
+    <a href="#"><span class="verb">POST</span>Check a key</a>
+  </nav>
+
+  <main class="content">
+    <h1>Create a limit</h1>
+    <p class="endpoint mono"><b>POST</b>/v2/limits</p>
+    <p>A limit allows a number of requests per key in a rolling window. Once a key goes over, <code>/v2/check</code> returns <code>allowed: false</code> until enough of the window has passed.</p>
+
+    <h2>Body parameters</h2>
+    <table class="params">
+      <tr><td><span class="name">name</span><span class="type">string</span> <span class="req">required</span></td><td>A label you&rsquo;ll use when checking keys, e.g. <code>login-attempts</code>. Letters, numbers and dashes.</td></tr>
+      <tr><td><span class="name">max</span><span class="type">integer</span> <span class="req">required</span></td><td>Requests allowed in one window.</td></tr>
+      <tr><td><span class="name">window</span><span class="type">string</span> <span class="req">required</span></td><td>Length of the window: <code>30s</code>, <code>15m</code>, <code>1h</code> or <code>1d</code>.</td></tr>
+      <tr><td><span class="name">burst</span><span class="type">integer</span></td><td>Extra requests allowed at once before the window rate applies. Defaults to <code>0</code>.</td></tr>
+    </table>
+
+    <p class="callout" style="margin-top:22px">Names are unique per project. Creating a limit with an existing name returns <code>409 conflict</code>; use <a href="#">update</a> instead.</p>
+  </main>
+
+  <aside class="code">
+    <h3>Request <span class="tabs"><a class="on" href="#">curl</a><a href="#">Python</a><a href="#">Node</a></span></h3>
+<pre>curl https://api.tollgate.dev/v2/limits \
+  -u <span class="s">tg_live_4eC39H...</span>: \
+  -d name=<span class="s">login-attempts</span> \
+  -d max=<span class="n">5</span> \
+  -d window=<span class="s">15m</span></pre>
+    <h3>Response <span class="tabs"><a class="on" href="#">201</a></span></h3>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"lim_8Qx2c"</span>,
+  <span class="k">"name"</span>: <span class="s">"login-attempts"</span>,
+  <span class="k">"max"</span>: <span class="n">5</span>,
+  <span class="k">"window"</span>: <span class="s">"15m"</span>,
+  <span class="k">"burst"</span>: <span class="n">0</span>,
+  <span class="k">"created"</span>: <span class="n">1765262400</span>
+}</pre>
+  </aside>
+</div>
+
+</body>
+</html>

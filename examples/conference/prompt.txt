@@ -1,0 +1,1 @@
+Build a website for Lakeside JS, a two-day JavaScript conference in Kisumu, with tickets and the schedule.

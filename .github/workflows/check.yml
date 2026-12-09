@@ -1,0 +1,27 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifests
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool gemini-extension.json > /dev/null
+      - name: Check SKILL.md frontmatter
+        run: |
+          f=skills/classic-handmade-ui/SKILL.md
+          head -1 "$f" | grep -qx -- '---' || { echo "SKILL.md must start with frontmatter"; exit 1; }
+          grep -q '^name:' "$f" && grep -q '^description:' "$f" || { echo "frontmatter needs name and description"; exit 1; }
+      - name: Generated files match SKILL.md
+        run: |
+          ./build.sh
+          git diff --exit-code -- dist GEMINI.md ':!dist/*.skill' || {
+            echo "Generated files are out of date. Run ./build.sh and commit the result."; exit 1; }

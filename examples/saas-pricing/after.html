@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing &mdash; Ledgerly</title>
+<style>
+:root { --ink: #1b2a4a; --rule: #b9d3e6; --margin: #d2453a; }
+body { margin: 0; color: var(--ink); font: 16px/28px "Charter", "Bitstream Charter", Georgia, serif;
+  background: #fdfcf7 linear-gradient(transparent 27px, var(--rule) 27px) 0 0 / 100% 28px; }
+a { color: var(--ink); }
+
+.page { width: 980px; margin: 0 auto; padding: 0 0 56px 110px; position: relative; }
+.page:before, .page:after { content: ""; position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--margin); }
+.page:before { left: 84px; } .page:after { left: 88px; }
+
+header { display: flex; justify-content: space-between; height: 84px; align-items: center; }
+.logo { font: bold 22px "Charter", Georgia, serif; text-decoration: none; }
+.logo:first-letter { color: var(--margin); }
+header nav a { margin-left: 22px; font: 14px "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; }
+
+h1 { font-size: 36px; line-height: 56px; margin: 0; font-weight: normal; }
+.sub { margin: 0 0 28px; max-width: 600px; font-style: italic; }
+
+.prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: rgba(253,252,247,.85); }
+.prices th, .prices td { height: 56px; padding: 0 14px; border-bottom: 1px solid #93abc4; text-align: right; }
+.prices th:first-child, .prices td:first-child { text-align: left; padding-left: 0; }
+.prices thead th { font: bold 13px "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid var(--ink); vertical-align: bottom; padding-bottom: 8px; }
+.prices thead .plan { font: bold 24px "Charter", Georgia, serif; letter-spacing: 0; text-transform: none; display: block; }
+.prices .amount { font-size: 30px; }
+.prices .amount small { font-size: 14px; color: #55688a; }
+.prices .pick { background: #fff7d6; }
+.prices tbody td:first-child { font-size: 15px; }
+.yes { color: #2a6b3f; font-weight: bold; }
+.no { color: #9aa6ba; }
+.circled { display: inline-block; margin-top: 10px; line-height: 22px; border: 2px solid var(--margin); border-radius: 50%; padding: 0 9px; transform: rotate(-3deg); color: var(--margin); font: italic 14px Georgia, serif; }
+tfoot td { border-bottom: 0; padding-top: 14px; vertical-align: top; }
+.btn { display: inline-block; padding: 6px 16px; line-height: 20px; border: 1.5px solid var(--ink); border-radius: 2px; text-decoration: none; font: bold 14px "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; background: #fff; }
+.btn:hover { background: #eef3f8; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #2c4170; }
+
+.footnote { margin: 28px 0 0; font-size: 14px; color: #55688a; }
+.footnote sup { color: var(--margin); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="logo" href="/">Ledgerly</a>
+    <nav><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/login">Log in</a></nav>
+  </header>
+
+  <h1>Pricing, itemised.</h1>
+  <p class="sub">Invoicing and bookkeeping for small firms. Every plan includes unlimited invoices and M&#8209;Pesa and card payments. Pay monthly, cancel whenever.</p>
+
+  <table class="prices">
+    <thead>
+      <tr>
+        <th></th>
+        <th><span class="plan">Sole</span>for one person</th>
+        <th class="pick"><span class="plan">Practice</span>up to 10 staff</th>
+        <th><span class="plan">Firm</span>no limit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Per month</td><td class="amount">KSh 900</td><td class="amount pick">KSh 2,800</td><td class="amount">KSh 7,500</td></tr>
+      <tr><td>Users included</td><td>1</td><td class="pick">10</td><td>Unlimited</td></tr>
+      <tr><td>Recurring invoices &amp; reminders</td><td class="yes">&#10003;</td><td class="yes pick">&#10003;</td><td class="yes">&#10003;</td></tr>
+      <tr><td>Bank reconciliation</td><td class="no">&mdash;</td><td class="yes pick">&#10003;</td><td class="yes">&#10003;</td></tr>
+      <tr><td>KRA eTIMS filing<sup>*</sup></td><td class="no">&mdash;</td><td class="yes pick">&#10003;</td><td class="yes">&#10003;</td></tr>
+      <tr><td>Payroll</td><td class="no">&mdash;</td><td class="no pick">&mdash;</td><td class="yes">&#10003;</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td></td>
+        <td><a class="btn" href="/signup?plan=sole">Start Sole</a></td>
+        <td class="pick"><a class="btn btn-primary" href="/signup?plan=practice">Start Practice</a><br><span class="circled">most firms pick this</span></td>
+        <td><a class="btn" href="/contact">Talk to us</a></td></tr>
+    </tfoot>
+  </table>
+
+  <p class="footnote"><sup>*</sup> Filing is done from your account by you; we prepare the returns. 30 days free on every plan, no card needed.</p>
+</div>
+</body>
+</html>

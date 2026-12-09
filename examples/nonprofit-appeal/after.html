@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A letter from Kibera Library Trust</title>
+<style>
+body { margin: 0; background: #e9e4d8; color: #2a2622; font: 19px/1.7 "Caslon", "Big Caslon", "Cardo", "Crimson Text", Georgia, serif; }
+a { color: #1f4f7a; }
+
+.top { width: 700px; margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; font: 13px "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6d6458; }
+.top a { color: #6d6458; text-decoration: none; }
+
+.letter { width: 700px; margin: 0 auto 50px; background: #fffdf7; padding: 56px 70px 48px; box-shadow: 0 1px 0 #cfc7b6, 0 3px 0 #f6f1e6, 0 4px 0 #cfc7b6, 0 12px 30px rgba(60,45,20,.12); position: relative; }
+.letter:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, #b8352b 0 30px, #fffdf7 30px 38px, #1f4f7a 38px 68px, #fffdf7 68px 76px); }
+
+.letterhead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 34px; }
+.letterhead .org { font-size: 22px; font-variant: small-caps; letter-spacing: .06em; line-height: 1.2; }
+.letterhead .org small { display: block; font-variant: normal; font-size: 14px; font-style: italic; letter-spacing: 0; color: #6d6458; }
+.letterhead .date { font-size: 15px; color: #6d6458; text-align: right; }
+
+.letter p { margin: 0 0 18px; }
+.letter .hand { font-style: italic; }
+
+.ways { margin: 26px 0; border-top: 1px solid #d8cfbd; border-bottom: 1px solid #d8cfbd; padding: 14px 0; }
+.ways label { display: flex; gap: 14px; align-items: baseline; padding: 6px 0; cursor: pointer; }
+.ways input { accent-color: #b8352b; transform: translateY(2px); }
+.ways b { min-width: 110px; font-variant-numeric: lining-nums tabular-nums; }
+.ways span { color: #5a5249; font-size: 17px; }
+.give { display: inline-block; margin-top: 8px; padding: 10px 24px; background: #b8352b; color: #fff; border: 0; font: 17px Georgia, serif; letter-spacing: .02em; cursor: pointer; border-radius: 2px; box-shadow: 0 2px 0 #8c261e; }
+.give:hover { background: #a22e25; }
+.give:active { transform: translateY(2px); box-shadow: none; }
+
+.sign { margin-top: 30px; }
+.sign .scrawl { font: italic 34px/1 "Snell Roundhand", "Apple Chancery", "URW Chancery L", "Lora", cursive; color: #1f4f7a; transform: rotate(-3deg); display: inline-block; margin: 4px 0 4px; }
+.ps { font-size: 16px; color: #5a5249; border-top: 1px dotted #bfb39b; padding-top: 14px; margin-top: 26px !important; }
+</style>
+</head>
+<body>
+
+<div class="top"><a href="/">Kibera Library Trust</a><span>Registered charity &middot; <a href="/accounts">Our accounts</a></span></div>
+
+<main class="letter">
+  <div class="letterhead">
+    <div class="org">Kibera Library Trust<small>Olympic Estate, Kibera, Nairobi</small></div>
+    <div class="date">December 2026</div>
+  </div>
+
+  <p>Dear friend,</p>
+  <p>Every afternoon at four, the library fills up. Children come straight from school because it&rsquo;s the only quiet, lit room on their street where they can do homework. Last month we counted 1,140 visits in a single week.</p>
+  <p class="hand">We have 38 chairs.</p>
+  <p>This year we want to open the upstairs room, buy 600 new books chosen by the children themselves, and keep the lights on until eight during exams. We need to raise KSh 1.8 million to do it, and we&rsquo;re a little over halfway there.</p>
+
+  <form class="ways">
+    <label><input type="radio" name="amt"><b>KSh 500</b><span>pays for two new books</span></label>
+    <label><input type="radio" name="amt" checked><b>KSh 2,000</b><span>keeps the lights on for a week of exam evenings</span></label>
+    <label><input type="radio" name="amt"><b>KSh 10,000</b><span>buys four chairs and a table for upstairs</span></label>
+    <button class="give" type="submit">Give by M&#8209;Pesa or card</button>
+  </form>
+
+  <p>Thank you for reading this far, and for anything you can give.</p>
+  <div class="sign">With thanks,<br><span class="scrawl">Grace Atieno</span><br>Grace Atieno, Librarian</div>
+  <p class="ps"><b>P.S.</b> If you&rsquo;re in Nairobi, come and see us on a Saturday morning. Story time is at ten, and the children will want to show you the reading corner they painted.</p>
+</main>
+
+</body>
+</html>

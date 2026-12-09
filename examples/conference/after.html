@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lakeside JS &mdash; Kisumu, 6&ndash;7 March 2027</title>
+<style>
+:root { --red: #e8402a; --blue: #1c3faa; --cream: #f4ecd8; --ink: #141414; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; }
+a { color: inherit; }
+
+.poster { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 6px solid var(--ink); }
+.left { background: var(--red); padding: 30px 36px; position: relative; overflow: hidden; color: var(--cream); }
+.left:after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--blue); mix-blend-mode: multiply; }
+.left h1 { margin: 0; font: 150px/.82 "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: -.01em; position: relative; z-index: 1; }
+.left h1 span { color: var(--ink); }
+.left .when { position: relative; z-index: 1; margin-top: 24px; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; }
+.left .when b { display: block; font-size: 44px; line-height: 1; }
+
+.right { padding: 30px 36px; display: flex; flex-direction: column; }
+.right nav { display: flex; gap: 20px; font-weight: bold; text-transform: uppercase; font-size: 14px; letter-spacing: .06em; margin-bottom: 26px; }
+.right nav a { text-decoration: none; border-bottom: 3px solid transparent; }
+.right nav a:hover { border-color: var(--red); }
+.right p.pitch { font-size: 24px; line-height: 1.3; margin: 0 0 22px; font-weight: bold; }
+.right p.pitch em { font-style: normal; background: var(--ink); color: var(--cream); padding: 0 6px; }
+
+/* ticket stub with a perforated edge */
+.ticket { margin-top: auto; display: flex; background: var(--ink); color: var(--cream); }
+.ticket .main { flex: 1; padding: 16px 20px; }
+.ticket .main b { font: 34px/1 "Anton", Impact, sans-serif; display: block; }
+.ticket .stub { width: 150px; border-left: 3px dashed var(--cream); display: flex; align-items: center; justify-content: center; background: var(--red); text-decoration: none; font: 24px "Anton", Impact, sans-serif; text-transform: uppercase; color: var(--cream); }
+.ticket .stub:hover { background: #ff5a42; }
+
+.schedule { display: grid; grid-template-columns: 220px 1fr; padding: 30px 36px; gap: 30px; }
+.schedule h2 { margin: 0; font: 56px/.9 "Anton", Impact, sans-serif; text-transform: uppercase; color: var(--blue); }
+.slots { margin: 0; padding: 0; list-style: none; }
+.slots li { display: grid; grid-template-columns: 80px 1fr 170px; padding: 10px 0; border-top: 2px solid var(--ink); align-items: baseline; }
+.slots time { font-weight: bold; font-variant-numeric: tabular-nums; }
+.slots .talk { font-size: 19px; font-weight: bold; }
+.slots .who { font-size: 14px; text-align: right; }
+.slots .break { color: #6d6555; font-style: italic; }
+</style>
+</head>
+<body>
+
+<section class="poster">
+  <div class="left">
+    <h1>Lake<br>side<br><span>JS</span></h1>
+    <p class="when"><b>6&ndash;7 March 2027</b>Kisumu &middot; Ciala Resort</p>
+  </div>
+  <div class="right">
+    <nav><a href="#talks">Talks</a><a href="#workshops">Workshops</a><a href="#travel">Getting there</a><a href="#cfp">Speak</a></nav>
+    <p class="pitch">Two days of JavaScript by the lake. <em>Twenty talks</em>, four workshops, one boat trip, and fish at Dunga beach on Saturday night.</p>
+    <p>Single track, so you never miss anything. Talks are 25 minutes with time for questions. Students and first-time attendees get 40% off.</p>
+    <div class="ticket">
+      <div class="main">Early bird until 31 Jan<b>KSh 6,500</b></div>
+      <a class="stub" href="/tickets">Tickets</a>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="talks">
+  <h2>Sat<br>6 Mar</h2>
+  <ul class="slots">
+    <li><time>09:00</time><span class="talk">Rendering on a 2G connection</span><span class="who">Faith Achieng, Safaricom</span></li>
+    <li><time>09:40</time><span class="talk">What we learned shipping offline-first to 40,000 farmers</span><span class="who">Brian Kiprop, iProcure</span></li>
+    <li><time>10:20</time><span class="break">Tea and mandazi on the terrace</span><span></span></li>
+    <li><time>10:50</time><span class="talk">Signals without the framework</span><span class="who">Lerato Mokoena, Johannesburg</span></li>
+  </ul>
+</section>
+
+</body>
+</html>
