@@ -20,6 +20,8 @@ jobs:
           f=skills/classic-handmade-ui/SKILL.md
           head -1 "$f" | grep -qx -- '---' || { echo "SKILL.md must start with frontmatter"; exit 1; }
           grep -q '^name:' "$f" && grep -q '^description:' "$f" || { echo "frontmatter needs name and description"; exit 1; }
+      - name: Examples are complete and free of AI tells
+        run: python3 scripts/check-examples.py
       - name: Generated files match SKILL.md
         run: |
           ./build.sh
