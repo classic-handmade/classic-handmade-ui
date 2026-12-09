@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanjiru &amp; Oduya, Advocates</title>
+<style>
+:root { --ink: #1c2a44; --seal: #a3261c; --paper: #fdfcf8; --rule: #d8d4c8; --muted: #5f6472; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ecebe5; color: var(--ink); font: 18px/1.6 "EB Garamond", Garamond, "Hoefler Text", "Times New Roman", serif; }
+a { color: var(--seal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+
+.page { width: min(1120px, 100% - 32px); margin: 24px auto 40px; background: var(--paper); border: 1px solid #cfcbbd; box-shadow: 0 1px 3px rgba(28,42,68,.12); }
+
+.letterhead { position: relative; text-align: center; padding: 34px 40px 24px; border-bottom: 3px double var(--ink); }
+.letterhead h1 { margin: 0; font-size: 36px; font-weight: normal; letter-spacing: .08em; font-variant: small-caps; }
+.letterhead p { margin: 4px 0 0; font-style: italic; color: var(--muted); }
+.seal { position: absolute; right: 44px; top: 22px; width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle at 40% 35%, #c2362a, var(--seal) 60%, #7e1b13); color: #f7d9d2; font: 11px/1.25 Garamond, serif; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 6px rgba(0,0,0,.12), inset 0 0 0 7px rgba(255,255,255,.25), 0 1px 2px rgba(0,0,0,.3); transform: rotate(-8deg); }
+
+.body { display: grid; grid-template-columns: 210px 1fr; }
+.contents { padding: 28px 24px; border-right: 1px solid var(--rule); font-size: 16px; }
+.contents h2 { margin: 0 0 8px; font-size: 13px; font-weight: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.contents ol { margin: 0; padding: 0; list-style: none; position: sticky; top: 20px; }
+.contents li a { display: grid; grid-template-columns: 26px 1fr; padding: 4px 0; color: var(--ink); text-decoration: none; }
+.contents li a:hover { color: var(--seal); }
+.contents li a span { font-variant-numeric: oldstyle-nums; color: var(--muted); }
+
+.text { padding: 28px 40px 40px; }
+.preamble { max-width: 640px; margin: 0 0 10px; font-size: 21px; line-height: 1.5; }
+.clause { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.clause h2 { position: relative; margin: 0 0 8px; font-size: 22px; font-weight: normal; }
+.clause h2 span { position: absolute; left: -30px; color: var(--seal); font-variant-numeric: oldstyle-nums; }
+.clause p { margin: 0 0 10px; max-width: 640px; }
+.clause ol { margin: 0; padding-left: 0; list-style: none; counter-reset: sub; }
+.clause ol li { counter-increment: sub; position: relative; padding-left: 40px; margin-bottom: 6px; }
+.clause ol li:before { content: attr(data-n) "." counter(sub); position: absolute; left: 0; color: var(--muted); font-variant-numeric: oldstyle-nums; }
+.note { font-size: 15px; line-height: 1.5; color: var(--muted); border-left: 2px solid var(--seal); padding-left: 12px; align-self: start; font-style: italic; }
+.note b { display: block; font-style: normal; color: var(--ink); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+
+.consult { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; padding: 24px 0 0; border-top: 3px double var(--ink); }
+.consult h2 { margin: 0 0 4px; font-size: 26px; font-weight: normal; }
+.consult form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; max-width: 640px; margin-top: 14px; }
+.consult label { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.consult input, .consult select, .consult textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--ink);
+  background: transparent; font: 18px Garamond, "Times New Roman", serif; color: var(--ink); }
+.consult textarea { height: 84px; resize: vertical; border: 1px solid var(--rule); padding: 8px; background: #fff; }
+.consult input:focus, .consult select:focus, .consult textarea:focus { outline: 0; border-color: var(--seal); box-shadow: 0 1px 0 var(--seal); }
+.wide { grid-column: 1 / -1; }
+.consult button { justify-self: start; padding: 10px 24px; background: var(--ink); color: var(--paper); border: 0; font: 17px Garamond, serif; letter-spacing: .1em; font-variant: small-caps; cursor: pointer; }
+.consult button:hover { background: var(--seal); }
+.partners { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.partners li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.partners b { display: block; font-weight: normal; font-size: 17px; }
+
+.colophon { padding: 14px 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: 1fr; }
+  .contents { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .contents ol { position: static; columns: 2; }
+  .clause, .consult { grid-template-columns: 1fr; gap: 12px; }
+  .clause h2 span { position: static; margin-right: 8px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .page { width: 100%; margin: 0; border: 0; }
+  .letterhead { padding: 120px 20px 20px; }
+  .letterhead h1 { font-size: 28px; }
+  .seal { right: 50%; margin-right: -46px; top: 16px; }
+  .text { padding: 20px; }
+  .preamble { font-size: 19px; }
+  .contents ol { columns: 1; }
+  .consult form { grid-template-columns: 1fr; }
+  .colophon { flex-direction: column; padding: 14px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="letterhead">
+    <h1>Wanjiru &amp; Oduya</h1>
+    <p>Advocates, Commissioners for Oaths and Notaries Public &middot; 3rd Floor, Reinsurance Plaza, Taifa Road, Nairobi</p>
+    <div class="seal">Est.<br>1994<br>Nairobi</div>
+  </header>
+
+  <div class="body">
+    <nav class="contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#land"><span>1</span>Land and conveyancing</a></li>
+        <li><a href="#family"><span>2</span>Family and succession</a></li>
+        <li><a href="#work"><span>3</span>Employment</a></li>
+        <li><a href="#business"><span>4</span>Business</a></li>
+        <li><a href="#fees"><span>5</span>Fees</a></li>
+        <li><a href="#consult"><span>6</span>Ask for a consultation</a></li>
+      </ol>
+    </nav>
+
+    <main class="text">
+      <p class="preamble">We are a firm of six advocates. Most of our clients are families and small businesses, and most of our work is buying land, settling estates and sorting out disputes before they reach court.</p>
+
+      <section class="clause" id="land">
+        <div>
+          <h2><span>1</span>Land and conveyancing</h2>
+          <p>Buying land is where most people lose money, usually through a title that was never what the seller said it was.</p>
+          <ol>
+            <li data-n="1">Official searches at the land registry and on Ardhisasa before you pay anything.</li>
+            <li data-n="1">Sale agreements, transfers, stamp duty and the consent of the Land Control Board.</li>
+            <li data-n="1">Subdivision, change of user and charges for bank loans.</li>
+          </ol>
+        </div>
+        <aside class="note"><b>Before you pay a deposit</b>Bring a copy of the title and the seller&rsquo;s ID. A search takes two to five working days.</aside>
+      </section>
+
+      <section class="clause" id="family">
+        <div>
+          <h2><span>2</span>Family and succession</h2>
+          <p>Wills, and the work after someone dies without one: letters of administration, confirmation of grant and dividing land between the family.</p>
+          <ol>
+            <li data-n="2">Wills, drawn up and kept in our strongroom at no charge.</li>
+            <li data-n="2">Succession in the High Court and the Kadhi&rsquo;s Court.</li>
+            <li data-n="2">Divorce, custody and maintenance, settled out of court where we can.</li>
+          </ol>
+        </div>
+        <aside class="note"><b>Settling an estate</b>Expect six to eighteen months. The gazette notice alone takes thirty days.</aside>
+      </section>
+
+      <section class="clause" id="work">
+        <div>
+          <h2><span>3</span>Employment</h2>
+          <p>For employees who have been dismissed, and for employers who want contracts and disciplinary procedures that will stand up at the Employment and Labour Relations Court.</p>
+        </div>
+        <aside class="note"><b>Time limit</b>A claim for unfair dismissal must be filed within three years.</aside>
+      </section>
+
+      <section class="clause" id="business">
+        <div>
+          <h2><span>4</span>Business</h2>
+          <p>Company registration on eCitizen, shareholder agreements, leases for shops and offices, and recovering money owed to you.</p>
+        </div>
+        <aside class="note"><b>Debt recovery</b>We write a demand letter within two days. Most debts are paid at that stage.</aside>
+      </section>
+
+      <section class="clause" id="fees">
+        <div>
+          <h2><span>5</span>Fees</h2>
+          <p>A first consultation costs KSh 5,000 for forty-five minutes, and we deduct it from our fees if you instruct us. Conveyancing is charged on the scale set by the Advocates Remuneration Order. For everything else we give a written estimate before we start.</p>
+        </div>
+        <aside class="note"><b>Payment</b>M-Pesa paybill 522 533, account your file number. Cheques to Wanjiru &amp; Oduya Advocates.</aside>
+      </section>
+
+      <section class="consult" id="consult">
+        <div>
+          <h2>Ask for a consultation</h2>
+          <p>Tell us briefly what has happened. An advocate will call you the same day if you write before 3 pm.</p>
+          <form onsubmit="return false">
+            <label>Your name<input name="name" autocomplete="name"></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="07&hellip;"></label>
+            <label class="wide">The matter
+              <select name="matter"><option>Buying or selling land</option><option>A will or an estate</option><option>Family</option><option>Employment</option><option>Business</option><option>Something else</option></select></label>
+            <label class="wide">What has happened<textarea name="details"></textarea></label>
+            <button type="submit">Request a consultation</button>
+          </form>
+        </div>
+        <ul class="partners">
+          <li><b>Grace Wanjiru</b>Senior partner. Land and succession. Admitted 1991.</li>
+          <li><b>Peter Oduya</b>Partner. Employment and business. Admitted 1996.</li>
+          <li><b>Halima Noor</b>Associate. Family law. Admitted 2017.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="colophon">
+    <span>Regulated by the Law Society of Kenya.</span>
+    <span>Mon&ndash;Fri 8:30&ndash;5 &middot; Sat by appointment &middot; <a href="tel:+254202211000">020 221 1000</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
