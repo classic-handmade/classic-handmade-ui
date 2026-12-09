@@ -2,6 +2,15 @@
 
 All notable changes to the skill are listed here. Versions follow [semantic versioning](https://semver.org/): a new rule or example is a minor release, a wording fix is a patch, and a change to how the skill is installed or named is a major one.
 
+## [1.1.0] - 2026-12-09
+
+### Skill
+
+- Existing products: in a product that already has a look, the variety rules are off. The agent keeps the product's palette, type and components, and applies the craft, accessibility and code rules inside them.
+- States: loading, empty and error screens, long and odd data, and filters for long tables.
+- Frameworks and component libraries: change Tailwind, shadcn/ui or MUI defaults once in the theme, keep utility strings in components, and build the signature component by hand.
+- A new process step: when the agent can open a browser or take a screenshot, it looks at the page at desktop width and at 360px and fixes what it sees.
+
 ## [1.0.0] - 2026-12-09
 
 First release.
@@ -27,4 +36,5 @@ First release.
 - A comparison with Anthropic's frontend-design and Together AI's Hallmark on four prompts, in [docs/COMPARISON.md](docs/COMPARISON.md).
 - `scripts/tells.py` lists AI tells in HTML, CSS and JSX by line; `scripts/check-examples.py` checks every example in CI.
 
+[1.1.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.0.0
