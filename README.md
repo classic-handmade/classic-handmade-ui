@@ -39,6 +39,14 @@ The rules live in [`skills/classic-handmade-ui/SKILL.md`](skills/classic-handmad
 
 Quick commands below. For step-by-step instructions, how to check it's working and troubleshooting, see the **[full install guide](docs/INSTALL.md)**.
 
+### Any agent the skills CLI supports
+
+```
+npx skills add ezekielkibiego/classic-handmade-ui
+```
+
+The [skills CLI](https://skills.sh) asks which agents to install it for.
+
 ### Claude Code (plugin)
 
 ```
