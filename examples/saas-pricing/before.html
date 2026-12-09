@@ -1,53 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Ledgerly</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly Pricing</title>
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--ink:#14231c;--muted:#5b6b63;--bg:#f6f4ee;--card:#fff;--line:#e2ded2;--green:#0b6b45;--green-d:#084f33;--accent:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;padding:20px 24px}
+.logo{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.logo span{color:var(--green)}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:.95rem}
+.hero{text-align:center;padding:48px 24px 24px;max-width:720px;margin:0 auto}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.03em}
+.hero p{color:var(--muted);font-size:1.1rem;margin:0}
+.toggle{display:inline-flex;margin-top:28px;background:#e9e5d8;border-radius:999px;padding:4px}
+.toggle button{border:0;background:none;padding:8px 18px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.toggle small{color:var(--green);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:1080px;margin:36px auto;padding:0 24px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border:2px solid var(--green)}
+.badge{position:absolute;top:-13px;left:28px;background:var(--green);color:#fff;font-size:.75rem;font-weight:600;padding:3px 12px;border-radius:999px}
+.plan h2{margin:0;font-size:1.25rem}
+.desc{color:var(--muted);font-size:.93rem;margin:6px 0 20px;min-height:44px}
+.price{font-size:2.4rem;font-weight:700;letter-spacing:-.03em}
+.price small{font-size:.9rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.price-note{color:var(--muted);font-size:.85rem;margin-bottom:22px;min-height:20px}
+.btn{display:block;text-align:center;padding:12px;border-radius:9px;text-decoration:none;font-weight:600;border:1px solid var(--green);color:var(--green)}
+.btn:hover{background:#eef6f1}
+.pop .btn{background:var(--green);color:#fff}
+.pop .btn:hover{background:var(--green-d)}
+ul{list-style:none;padding:0;margin:24px 0 0;font-size:.95rem}
+li{padding:6px 0 6px 26px;position:relative}
+li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.pay{max-width:1080px;margin:0 auto 40px;padding:0 24px;text-align:center;color:var(--muted);font-size:.95rem}
+.pay strong{color:var(--ink)}
+.faq{max-width:720px;margin:0 auto;padding:20px 24px 60px}
+.faq h2{text-align:center;font-size:1.6rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">💰 Simple Pricing</span>
-    <h1>Supercharge Your Finances ✨</h1>
-    <p>Choose the perfect plan to elevate your business. Seamless invoicing, powered by AI.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">Start Free Trial</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
+<header>
+  <div class="logo">Ledger<span>ly</span></div>
+  <nav><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></nav>
+</header>
 
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🌟</div><h3>Starter</h3><p>Everything you need to unlock your potential.</p></div>
-    <div class="card"><div class="icon">🚀</div><h3>Pro</h3><p>Supercharge your workflow with advanced features.</p></div>
-    <div class="card"><div class="icon">🏢</div><h3>Enterprise</h3><p>World-class tools for teams that scale.</p></div>
-  </section>
+<section class="hero">
+  <h1>Simple pricing for growing Kenyan firms</h1>
+  <p>Invoicing, bookkeeping and KRA-ready reports. Pay in Kenya shillings, by M-Pesa or card. Cancel any time.</p>
+  <div class="toggle" role="group" aria-label="Billing period">
+    <button id="mo" aria-pressed="true">Monthly</button>
+    <button id="yr" aria-pressed="false">Yearly <small>2 months free</small></button>
+  </div>
+</section>
+
+<section class="plans">
+  <article class="plan">
+    <h2>Starter</h2>
+    <p class="desc">For freelancers and sole traders sending their first invoices.</p>
+    <div class="price"><span data-m="0" data-y="0">KES 0</span></div>
+    <div class="price-note">Free forever</div>
+    <a class="btn" href="#">Start free</a>
+    <ul>
+      <li>Up to 10 invoices a month</li>
+      <li>1 user</li>
+      <li>M-Pesa payment links</li>
+      <li>Basic income and expense tracking</li>
+      <li>Email support</li>
+    </ul>
+  </article>
+
+  <article class="plan pop">
+    <span class="badge">Most popular</span>
+    <h2>Business</h2>
+    <p class="desc">For small firms that need proper books and tax-ready records.</p>
+    <div class="price"><span id="biz" data-m="1,500" data-y="1,250">KES 1,500</span><small> / month</small></div>
+    <div class="price-note" id="bizNote">Billed monthly</div>
+    <a class="btn" href="#">Try 14 days free</a>
+    <ul>
+      <li>Unlimited invoices and quotes</li>
+      <li>Up to 5 users</li>
+      <li>M-Pesa Paybill and Till reconciliation</li>
+      <li>KRA eTIMS-compatible invoices</li>
+      <li>VAT and withholding tax reports</li>
+      <li>Bank feeds for major Kenyan banks</li>
+      <li>WhatsApp and SMS payment reminders</li>
+    </ul>
+  </article>
+
+  <article class="plan">
+    <h2>Firm</h2>
+    <p class="desc">For accounting practices and multi-branch businesses.</p>
+    <div class="price"><span id="firm" data-m="4,500" data-y="3,750">KES 4,500</span><small> / month</small></div>
+    <div class="price-note" id="firmNote">Billed monthly</div>
+    <a class="btn" href="#">Talk to sales</a>
+    <ul>
+      <li>Everything in Business</li>
+      <li>Unlimited users and branches</li>
+      <li>Manage multiple client companies</li>
+      <li>Payroll with PAYE, NSSF and SHIF</li>
+      <li>Roles, approvals and audit trail</li>
+      <li>Priority phone support in Nairobi</li>
+    </ul>
+  </article>
+</section>
+
+<p class="pay"><strong>Prices exclude 16% VAT.</strong> Pay by M-Pesa, Visa, Mastercard or bank transfer.</p>
+
+<section class="faq">
+  <h2>Questions</h2>
+  <details><summary>Can I pay with M-Pesa?</summary><p>Yes. You can pay your subscription through an M-Pesa prompt, and your customers can pay your invoices the same way.</p></details>
+  <details><summary>Does Ledgerly work with KRA eTIMS?</summary><p>Business and Firm plans produce eTIMS-compatible invoices and keep the records you need for VAT returns.</p></details>
+  <details><summary>Can I switch plans later?</summary><p>Yes. Upgrade or downgrade whenever you like and we will prorate the difference.</p></details>
+  <details><summary>Is my data safe?</summary><p>Your data is encrypted and backed up daily. You can export everything to Excel or CSV at any time.</p></details>
+</section>
+
+<footer>&copy; 2026 Ledgerly Ltd, Nairobi, Kenya</footer>
+
+<script>
+const mo=document.getElementById('mo'),yr=document.getElementById('yr');
+function set(y){
+  mo.setAttribute('aria-pressed',!y);yr.setAttribute('aria-pressed',y);
+  ['biz','firm'].forEach(id=>{
+    const e=document.getElementById(id);
+    e.textContent='KES '+(y?e.dataset.y:e.dataset.m);
+    document.getElementById(id+'Note').textContent=y?'Billed yearly':'Billed monthly';
+  });
+}
+mo.onclick=()=>set(false);yr.onclick=()=>set(true);
+</script>
 </body>
 </html>

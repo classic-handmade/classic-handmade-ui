@@ -1,53 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Trattoria Lucia</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trattoria Lucia | Roman cooking, family run</title>
+<meta name="description" content="Trattoria Lucia, a family-run Roman restaurant. Menu, opening hours, location and reservations.">
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--cream:#f6efe2;--ink:#2a1f19;--red:#9c2f1f;--olive:#5b6236;--line:#d9ccb4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+a{color:var(--red)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{font-size:1.4rem;font-weight:bold;letter-spacing:.02em}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--red)}
+.hero{padding:80px 0 64px;background:var(--red);color:var(--cream)}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;margin:0 0 16px;font-weight:normal}
+.hero p{max-width:34em;margin:0 0 28px}
+.btn{display:inline-block;background:var(--cream);color:var(--red);padding:12px 24px;text-decoration:none;font-weight:bold;border:2px solid var(--cream);cursor:pointer;font:inherit;font-weight:bold}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--cream)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:2rem;margin:0 0 24px;font-weight:normal;color:var(--red)}
+h3{margin:32px 0 8px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.12em;color:var(--olive)}
+.dish{display:flex;gap:12px;align-items:baseline;margin:14px 0}
+.dish .n{font-weight:bold}
+.dish .dots{flex:1;border-bottom:1px dotted #9a8b70;transform:translateY(-4px)}
+.dish small{display:block;font-size:.9rem;color:#6b5d4e;font-weight:normal}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:normal}
+td:last-child{text-align:right}
+.map{width:100%;height:280px;border:1px solid var(--line);margin-top:16px}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-size:.95rem}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #9a8b70;background:#fffaf0;color:var(--ink)}
+form .btn{background:var(--red);color:var(--cream);border-color:var(--red)}
+form .btn:hover{background:transparent;color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ok{display:none;padding:14px;background:#e6ebd0;border:1px solid var(--olive)}
+footer{padding:32px 0;font-size:.9rem;color:#6b5d4e}
+@media(max-width:700px){.cols,.row{grid-template-columns:1fr}.hero{padding:56px 0 44px}nav a{margin:0 14px 0 0}}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">🍝 Now Taking Reservations</span>
-    <h1>Experience Authentic Italian Cuisine ✨</h1>
-    <p>Elevate your dining experience with our world-class, chef-crafted dishes. Seamlessly blending tradition and innovation.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">Reserve a Table</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
+<header><div class="wrap">
+<div class="logo">Trattoria Lucia</div>
+<nav><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#find">Find us</a><a href="#book">Book</a></nav>
+</div></header>
 
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🍕</div><h3>Handcrafted Pasta</h3><p>Indulge in cutting-edge culinary creations made fresh daily.</p></div>
-    <div class="card"><div class="icon">🍷</div><h3>Curated Wine List</h3><p>Unlock a world of flavor with our premium selection.</p></div>
-    <div class="card"><div class="icon">👨‍🍳</div><h3>Expert Chefs</h3><p>Our passionate team delivers unforgettable experiences.</p></div>
-  </section>
+<div class="hero"><div class="wrap">
+<h1>Roman cooking, the way Nonna Lucia made it.</h1>
+<p>Since 1987 our family has cooked carbonara, cacio e pepe and supplì in the Trastevere kitchen where it all began. Come hungry.</p>
+<a class="btn" href="#book">Book a table</a>
+</div></div>
+
+<main>
+<section id="menu"><div class="wrap">
+<h2>Menu</h2>
+<div class="cols">
+<div>
+<h3>Antipasti</h3>
+<div class="dish"><span class="n">Supplì al telefono<small>Fried rice balls, tomato, mozzarella</small></span><span class="dots"></span><span>6</span></div>
+<div class="dish"><span class="n">Carciofi alla giudia<small>Crisp fried artichoke, in season</small></span><span class="dots"></span><span>9</span></div>
+<div class="dish"><span class="n">Fiori di zucca<small>Courgette flowers, anchovy, mozzarella</small></span><span class="dots"></span><span>8</span></div>
+<h3>Primi</h3>
+<div class="dish"><span class="n">Spaghetti alla carbonara<small>Guanciale, pecorino, egg yolk, pepper</small></span><span class="dots"></span><span>15</span></div>
+<div class="dish"><span class="n">Tonnarelli cacio e pepe<small>Pecorino Romano, black pepper</small></span><span class="dots"></span><span>14</span></div>
+<div class="dish"><span class="n">Rigatoni all'amatriciana<small>Guanciale, tomato, pecorino</small></span><span class="dots"></span><span>14</span></div>
+</div>
+<div>
+<h3>Secondi</h3>
+<div class="dish"><span class="n">Saltimbocca alla romana<small>Veal, prosciutto, sage, white wine</small></span><span class="dots"></span><span>22</span></div>
+<div class="dish"><span class="n">Coda alla vaccinara<small>Slow-braised oxtail, celery, tomato</small></span><span class="dots"></span><span>21</span></div>
+<div class="dish"><span class="n">Abbacchio scottadito<small>Grilled lamb chops, rosemary</small></span><span class="dots"></span><span>24</span></div>
+<h3>Dolci</h3>
+<div class="dish"><span class="n">Tiramisù</span><span class="dots"></span><span>7</span></div>
+<div class="dish"><span class="n">Ricotta e visciole tart</span><span class="dots"></span><span>7</span></div>
+<div class="dish"><span class="n">Maritozzo con panna</span><span class="dots"></span><span>6</span></div>
+</div>
+</div>
+<p style="margin-top:32px;font-size:.95rem">Prices in euros. Please tell us about allergies when you order. Vegetarian and gluten-free dishes are available on request.</p>
+</div></section>
+
+<section id="hours"><div class="wrap">
+<h2>Opening hours</h2>
+<div class="cols"><table>
+<tr><th scope="row">Monday</th><td>Closed</td></tr>
+<tr><th scope="row">Tuesday to Friday</th><td>12:00 to 15:00, 19:00 to 23:00</td></tr>
+<tr><th scope="row">Saturday</th><td>12:00 to 15:30, 19:00 to 23:30</td></tr>
+<tr><th scope="row">Sunday</th><td>12:00 to 16:00</td></tr>
+</table>
+<p>The kitchen closes thirty minutes before the times shown. On Sundays we serve the long family lunch only.</p></div>
+</div></section>
+
+<section id="find"><div class="wrap">
+<h2>Find us</h2>
+<p>Via della Lungaretta 42, 00153 Roma<br>In Trastevere, a five minute walk from Piazza di Santa Maria.<br>Tel. <a href="tel:+390600000000">+39 06 0000 0000</a> · <a href="mailto:ciao@trattorialucia.example">ciao@trattorialucia.example</a></p>
+<iframe class="map" title="Map of Trattoria Lucia, Trastevere, Rome" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=12.4640%2C41.8860%2C12.4780%2C41.8940&amp;layer=mapnik"></iframe>
+</div></section>
+
+<section id="book"><div class="wrap">
+<h2>Book a table</h2>
+<p>Send us a request and we will confirm by email within a day. For parties over eight, please call.</p>
+<form id="f">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<div class="row">
+<label>Date<input type="date" name="date" id="d" required></label>
+<label>Time<select name="time"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option></select></label>
+</div>
+<label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Notes (allergies, occasion)<textarea name="notes" rows="3"></textarea></label>
+<button class="btn" type="submit">Request booking</button>
+<div id="ok" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">&copy; Trattoria Lucia. Via della Lungaretta 42, Roma.</div></footer>
+
+<script>
+var d=document.getElementById('d');d.min=new Date().toISOString().slice(0,10);
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var f=e.target,o=document.getElementById('ok');
+o.textContent='Grazie, '+f.name.value+'. We have your request for '+f.guests.value+' on '+f.date.value+' at '+f.time.value+' and will confirm to '+f.email.value+'.';
+o.style.display='block';f.reset();
+});
+</script>
 </body>
 </html>

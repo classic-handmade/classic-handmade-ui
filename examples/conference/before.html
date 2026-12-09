@@ -1,53 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Lakeside JS</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakeside JS | Two days of JavaScript in Kisumu</title>
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--ink:#0f2a3a;--lake:#0b6e8a;--sun:#f4b942;--sand:#fbf6ea;--white:#fff;--muted:#5b6f7b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--sand);color:var(--ink);line-height:1.6}
+h1,h2,h3,.sans,nav,button,.tag{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;position:sticky;top:0;background:var(--sand);border-bottom:1px solid #e4dcc6;z-index:5}
+.logo{font-weight:800;font-family:system-ui,sans-serif;text-decoration:none;font-size:1.2rem}
+.logo span{color:var(--lake)}
+nav a{margin-left:1.2rem;text-decoration:none;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--ink);color:#fff;padding:6rem 5vw 5rem}
+.hero p.k{color:var(--sun);font-family:system-ui,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:1.05;margin:.6rem 0 1rem;max-width:12ch}
+.hero p.d{max-width:40rem;font-size:1.15rem;color:#cfe0e8}
+.btn{display:inline-block;margin-top:2rem;background:var(--sun);color:var(--ink);padding:.9rem 1.6rem;border-radius:6px;font-weight:700;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+.btn:hover{background:#ffc95c}
+section{padding:4.5rem 5vw;max-width:1100px;margin:0 auto}
+h2{font-size:2rem;margin-bottom:.5rem}
+.sub{color:var(--muted);margin-bottom:2rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem}
+.tabs button{padding:.6rem 1.2rem;border:2px solid var(--ink);background:transparent;border-radius:6px;font-weight:600;cursor:pointer;font-size:.95rem}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.slot{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid #e0d6bc}
+.slot time{font-family:system-ui,sans-serif;font-weight:700;color:var(--lake)}
+.slot h3{font-size:1.1rem}
+.slot p{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;background:#e3f0f4;color:var(--lake);padding:.1rem .5rem;border-radius:99px;margin-top:.3rem;font-weight:600}
+.tag.b{background:#fbe8bd;color:#7a5200}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:#fff;border:1px solid #e4dcc6;border-radius:10px;padding:1.6rem;display:flex;flex-direction:column}
+.card.f{border:2px solid var(--lake)}
+.card h3{font-size:1.2rem}
+.price{font-family:system-ui,sans-serif;font-size:2rem;font-weight:800;margin:.5rem 0}
+.card ul{list-style:none;margin-bottom:1.2rem;color:var(--muted);font-size:.95rem;flex:1}
+.card li{padding:.25rem 0}
+.card .btn{margin:0;text-align:center;background:var(--ink);color:#fff}
+.card.f .btn{background:var(--lake)}
+.msg{margin-top:1rem;padding:1rem;background:#e3f0f4;border-radius:6px;display:none}
+footer{background:var(--ink);color:#cfe0e8;padding:2.5rem 5vw;font-size:.9rem}
+@media(max-width:600px){nav a:not(:last-child){display:none}.slot{grid-template-columns:1fr;gap:.2rem}}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">🎉 Tickets On Sale</span>
-    <h1>The Ultimate JavaScript Conference 🚀</h1>
-    <p>Join world-class speakers and unlock the future of web development. Elevate your skills.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">Get Tickets</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
+<header>
+<a class="logo" href="#">Lakeside<span>JS</span></a>
+<nav><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#tickets">Tickets</a></nav>
+</header>
 
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🎤</div><h3>20+ Speakers</h3><p>Learn from industry-leading experts.</p></div>
-    <div class="card"><div class="icon">🛠️</div><h3>Workshops</h3><p>Hands-on sessions to supercharge your skills.</p></div>
-    <div class="card"><div class="icon">🤝</div><h3>Networking</h3><p>Connect with the community.</p></div>
-  </section>
+<div class="hero">
+<p class="k">Kisumu, Kenya &middot; 2 days</p>
+<h1>Lakeside JS</h1>
+<p class="d">A two-day JavaScript conference on the shores of Lake Victoria. Talks, workshops and good conversation for developers across East Africa and beyond.</p>
+<a class="btn" href="#tickets">Get your ticket</a>
+</div>
+
+<section id="about">
+<h2>About</h2>
+<p class="sub">Two days, one track of talks on day one, and hands-on workshops on day two.</p>
+<p>Lakeside JS brings together engineers, designers and students to talk about the web: frameworks, Node, performance, accessibility, and building for networks that are not always fast. Expect lunch by the lake, a community meetup on the evening of day one, and plenty of time to talk between sessions.</p>
+</section>
+
+<section id="schedule">
+<h2>Schedule</h2>
+<p class="sub">All times are East Africa Time (EAT). Speakers and titles may change.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-day="1">Day 1: Talks</button>
+<button role="tab" aria-selected="false" data-day="2">Day 2: Workshops</button>
+</div>
+<div id="sched"></div>
+</section>
+
+<section id="tickets">
+<h2>Tickets</h2>
+<p class="sub">Prices in Kenyan shillings. Lunch and refreshments included.</p>
+<div class="tickets">
+<div class="card"><h3>Student</h3><div class="price">KSh 1,500</div><ul><li>Both days</li><li>Valid student ID required</li><li>Lunch and refreshments</li></ul><button class="btn" data-t="Student">Buy ticket</button></div>
+<div class="card f"><h3>General</h3><div class="price">KSh 4,500</div><ul><li>Both days</li><li>Workshop seat</li><li>Conference t-shirt</li><li>Lunch and refreshments</li></ul><button class="btn" data-t="General">Buy ticket</button></div>
+<div class="card"><h3>Supporter</h3><div class="price">KSh 9,000</div><ul><li>Everything in General</li><li>Your name on the website</li><li>Sponsors a student ticket</li></ul><button class="btn" data-t="Supporter">Buy ticket</button></div>
+</div>
+<div class="msg" id="msg" role="status"></div>
+</section>
+
+<footer>Lakeside JS &middot; Kisumu, Kenya &middot; hello@lakesidejs.example</footer>
+
+<script>
+const days={
+1:[["08:00","Registration and coffee","","Break"],["09:00","Opening keynote: JavaScript on the Lake","Welcome and the state of the web in East Africa.","Talk"],["10:00","Shipping fast apps on slow networks","Practical techniques for low-bandwidth users.","Talk"],["11:00","Tea break","","Break"],["11:30","Node.js in production","Lessons from running services at small-team scale.","Talk"],["12:30","Lunch by the lake","","Break"],["14:00","TypeScript without tears","Adopting types gradually in an existing codebase.","Talk"],["15:00","Accessible interfaces for everyone","Keyboard, screen readers and real-world testing.","Talk"],["16:00","Lightning talks","Five minutes each, sign up on the day.","Talk"],["17:30","Community meetup","Drinks and snacks at the lakefront.","Break"]],
+2:[["09:00","Workshop: Building with React","Build and deploy a small app, start to finish.","Workshop"],["11:00","Tea break","","Break"],["11:30","Workshop: Testing JavaScript","Unit, integration and end-to-end tests.","Workshop"],["13:00","Lunch","","Break"],["14:00","Workshop: Web performance","Measure and fix real performance problems.","Workshop"],["16:00","Panel: Building a tech career in Kisumu","Open Q&A with local engineers and founders.","Talk"],["17:00","Closing and thanks","","Break"]]};
+const el=document.getElementById('sched');
+function show(d){el.innerHTML=days[d].map(s=>`<div class="slot"><time>${s[0]}</time><div><h3>${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}<span class="tag ${s[3]=='Break'?'b':''}">${s[3]}</span></div></div>`).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));show(b.dataset.day)});
+show(1);
+const m=document.getElementById('msg');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{m.style.display='block';m.textContent='Thanks! Checkout for the '+b.dataset.t+' ticket is not connected yet in this demo. Email hello@lakesidejs.example to reserve your seat.'});
+</script>
 </body>
 </html>

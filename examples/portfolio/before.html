@@ -1,53 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Halden & Moss</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden & Moss — Architecture, Nairobi</title>
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--ink:#1d1b18;--paper:#f3eee6;--clay:#b5532f;--stone:#d9d0c1;--mute:#6f675c}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:1.5rem clamp(1rem,5vw,4rem);border-bottom:1px solid var(--ink)}
+header strong{font-size:1.15rem;letter-spacing:.04em}
+nav a{margin-left:1.5rem;font:.8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;text-decoration:none}
+nav a:hover{color:var(--clay)}
+.wrap{padding:0 clamp(1rem,5vw,4rem)}
+.hero{padding:5rem 0 3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;font-weight:400}
+.hero p{max-width:32rem;color:var(--mute)}
+.fig{aspect-ratio:16/9;background:var(--stone);position:relative;overflow:hidden}
+.fig svg{width:100%;height:100%;display:block}
+figcaption{font:.75rem system-ui,sans-serif;color:var(--mute);margin-top:.5rem}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin:3rem 0;padding:1.5rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--stone)}
+.meta dt{font:.7rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.meta dd{margin-top:.25rem}
+.text{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin:4rem 0}
+.text h2{font-size:1.6rem;font-weight:400}
+.text p+p{margin-top:1rem}
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:4rem}
+.pair .fig{aspect-ratio:auto;min-height:260px}
+.more{padding:3rem 0;border-top:1px solid var(--ink)}
+.more ul{list-style:none;padding:0}
+.more li{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--stone)}
+.more li span{color:var(--mute);font-size:.9rem}
+footer{background:var(--ink);color:var(--paper);padding:3rem clamp(1rem,5vw,4rem);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--paper)}
+@media(max-width:760px){.hero,.text,.pair{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}nav a{margin-left:.9rem}}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">🏛️ Award-Winning Studio</span>
-    <h1>Designing Spaces That Inspire ✨</h1>
-    <p>We craft innovative, sustainable architecture that elevates communities and transforms lives.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">View Our Work</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
-
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🏠</div><h3>Residential</h3><p>Beautiful homes designed for modern living.</p></div>
-    <div class="card"><div class="icon">🏢</div><h3>Commercial</h3><p>Inspiring workplaces that drive success.</p></div>
-    <div class="card"><div class="icon">🌿</div><h3>Sustainable</h3><p>Eco-friendly design for a better future.</p></div>
-  </section>
+<header>
+<strong>Halden &amp; Moss</strong>
+<nav><a href="#project">Project</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+<section class="hero" id="project">
+<h1>Ngong Road Community Library</h1>
+<p>A reading house for a neighbourhood that had none. Deep brick screens cool the stacks, a courtyard keeps the light even, and the roof collects every drop of rain for the garden.</p>
+</section>
+<figure>
+<div class="fig">
+<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Elevation drawing of the library">
+<rect width="800" height="450" fill="#d9d0c1"/>
+<rect y="340" width="800" height="110" fill="#b8ab97"/>
+<rect x="120" y="150" width="560" height="190" fill="#b5532f"/>
+<rect x="100" y="130" width="600" height="24" fill="#1d1b18"/>
+<g fill="#d9d0c1" opacity=".75">
+<rect x="150" y="185" width="40" height="40"/><rect x="210" y="185" width="40" height="40"/><rect x="270" y="185" width="40" height="40"/>
+<rect x="490" y="185" width="40" height="40"/><rect x="550" y="185" width="40" height="40"/><rect x="610" y="185" width="40" height="40"/>
+</g>
+<rect x="355" y="210" width="90" height="130" fill="#1d1b18"/>
+</svg>
+</div>
+<figcaption>Fig. 1 — Street elevation, schematic.</figcaption>
+</figure>
+<dl class="meta">
+<div><dt>Location</dt><dd>Ngong Road, Nairobi</dd></div>
+<div><dt>Year</dt><dd>2024</dd></div>
+<div><dt>Area</dt><dd>1,450 m²</dd></div>
+<div><dt>Client</dt><dd>Kilimani Residents' Trust</dd></div>
+</dl>
+<section class="text">
+<h2>Brief and approach</h2>
+<div>
+<p>The trust wanted a quiet place for children and students, built on a modest budget and cheap to run. We chose local quarry stone for the plinth and fired clay brick above, laid with open joints so air moves through without machines.</p>
+<p>Reading rooms wrap a central courtyard. Every desk sits within six metres of daylight, and the timber roof overhangs shade the west wall through the afternoon.</p>
+</div>
+</section>
+<div class="pair">
+<figure><div class="fig" style="min-height:260px"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#cbbfab"/><g stroke="#1d1b18" fill="none" stroke-width="2"><rect x="40" y="40" width="320" height="180"/><rect x="140" y="90" width="120" height="80"/></g></svg></div><figcaption>Fig. 2 — Ground floor plan.</figcaption></figure>
+<figure><div class="fig" style="min-height:260px"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="260" fill="#b5532f"/><g stroke="#f3eee6" stroke-width="2" opacity=".6"><path d="M0 52H200M0 104H200M0 156H200M0 208H200"/></g></svg></div><figcaption>Fig. 3 — Brick screen detail.</figcaption></figure>
+</div>
+<section class="more" id="work">
+<h2 style="font-weight:400;margin-bottom:1rem">Other work</h2>
+<ul>
+<li>Karen Courtyard House <span>Residential, 2023</span></li>
+<li>Westlands Clinic <span>Health, 2022</span></li>
+<li>Lang'ata Primary School Wing <span>Education, 2021</span></li>
+</ul>
+</section>
+</main>
+<footer id="contact">
+<div><strong>Halden &amp; Moss</strong><br>Architects, Nairobi</div>
+<div><a href="mailto:studio@haldenmoss.example">studio@haldenmoss.example</a><br>+254 700 000 000</div>
+</footer>
 </body>
 </html>

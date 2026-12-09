@@ -1,53 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Tollgate</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a limit - Tollgate API Reference</title>
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--bg:#fff;--fg:#1a1d23;--muted:#5b6472;--line:#e3e6ea;--code:#0f172a;--codefg:#e2e8f0;--accent:#2f5bea;--post:#16794c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:16px;align-items:center}
+header b{font-size:18px}
+header span{color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px 1fr;max-width:1200px;margin:0 auto}
+nav{padding:24px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;height:100vh;font-size:14px}
+nav h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+nav a{display:block;padding:4px 0;color:var(--fg);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav a.on{font-weight:600;color:var(--accent)}
+main{padding:32px 40px 80px;min-width:0}
+h1{margin:0 0 8px;font-size:32px}
+h2{margin:40px 0 12px;font-size:20px;padding-top:16px;border-top:1px solid var(--line)}
+.endpoint{display:flex;gap:10px;align-items:center;background:#f6f7f9;border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-x:auto}
+.verb{background:var(--post);color:#fff;font-weight:700;padding:2px 8px;border-radius:4px;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{white-space:nowrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f0f2f5;padding:1px 5px;border-radius:4px}
+.type{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.req{color:#b42318;font-size:12px;margin-left:6px}
+pre{background:var(--code);color:var(--codefg);padding:16px;border-radius:8px;overflow-x:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.tabs{display:flex;gap:4px;margin-bottom:-1px}
+.tabs button{border:0;background:#273043;color:#aab4c5;padding:6px 14px;border-radius:6px 6px 0 0;font:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--code);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent)}
+.panel[hidden]{display:none}
+.note{border-left:3px solid var(--accent);background:#f0f4ff;padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px}
+.status{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:none}main{padding:24px 16px}}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">⚡ Developer Docs</span>
-    <h1>Build Faster with Tollgate API 🚀</h1>
-    <p>Seamlessly integrate world-class rate limiting into your apps. Effortless setup, infinite scale.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">Get API Key</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
+<header><b>Tollgate</b><span>API Reference</span></header>
+<div class="layout">
+<nav aria-label="Page sections">
+<h4>Limits</h4>
+<a class="on" href="#top">Create a limit</a>
+<a href="#">List limits</a>
+<a href="#">Retrieve a limit</a>
+<a href="#">Update a limit</a>
+<a href="#">Delete a limit</a>
+<h4 style="margin-top:20px">On this page</h4>
+<a href="#params">Parameters</a>
+<a href="#example">Example</a>
+<a href="#response">Response</a>
+<a href="#errors">Errors</a>
+</nav>
+<main id="top">
+<h1>Create a limit</h1>
+<p>Creates a rate limit that Tollgate enforces for a given key, such as an API token, user ID or IP address. Once created, the limit applies to every call to <code>/v1/checks</code> that uses a matching key.</p>
+<div class="endpoint"><span class="verb">POST</span><span>https://api.tollgate.dev/v1/limits</span></div>
 
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🔐</div><h3>Secure by Default</h3><p>Enterprise-grade security out of the box.</p></div>
-    <div class="card"><div class="icon">⚡</div><h3>Lightning Fast</h3><p>Sub-millisecond checks at global scale.</p></div>
-    <div class="card"><div class="icon">📚</div><h3>Great Docs</h3><p>Everything you need to get started.</p></div>
-  </section>
+<p>Authenticate with a secret key in the <code>Authorization</code> header: <code>Bearer tg_live_...</code>. Send <code>Idempotency-Key</code> to safely retry requests.</p>
+
+<h2 id="params">Request body</h2>
+<table>
+<thead><tr><th>Field</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>name</code><span class="req">required</span><br><span class="type">string</span></td><td>Human-readable name, up to 80 characters. Must be unique within your project.</td></tr>
+<tr><td><code>key_pattern</code><span class="req">required</span><br><span class="type">string</span></td><td>Pattern matched against the key sent with each check. Supports <code>*</code> wildcards, for example <code>user:*</code>.</td></tr>
+<tr><td><code>max_requests</code><span class="req">required</span><br><span class="type">integer</span></td><td>Number of requests allowed per window. Between 1 and 1,000,000.</td></tr>
+<tr><td><code>window_seconds</code><span class="req">required</span><br><span class="type">integer</span></td><td>Length of the window in seconds. Between 1 and 86,400.</td></tr>
+<tr><td><code>algorithm</code><br><span class="type">enum</span></td><td>One of <code>fixed_window</code>, <code>sliding_window</code> or <code>token_bucket</code>. Defaults to <code>sliding_window</code>.</td></tr>
+<tr><td><code>burst</code><br><span class="type">integer</span></td><td>Extra requests allowed in a short spike. Only used with <code>token_bucket</code>. Defaults to <code>0</code>.</td></tr>
+<tr><td><code>action</code><br><span class="type">enum</span></td><td><code>reject</code> (default) or <code>log_only</code>. Use <code>log_only</code> to test a limit without blocking traffic.</td></tr>
+<tr><td><code>metadata</code><br><span class="type">object</span></td><td>Up to 20 string key-value pairs for your own use.</td></tr>
+</tbody>
+</table>
+
+<h2 id="example">Example request</h2>
+<div class="tabs" role="tablist" aria-label="Language">
+<button role="tab" aria-selected="true" data-t="curl">curl</button>
+<button role="tab" aria-selected="false" data-t="node">Node.js</button>
+<button role="tab" aria-selected="false" data-t="py">Python</button>
+</div>
+<div class="panel" id="curl"><pre>curl https://api.tollgate.dev/v1/limits \
+  -H "Authorization: Bearer $TOLLGATE_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Free tier per user",
+    "key_pattern": "user:*",
+    "max_requests": 100,
+    "window_seconds": 60,
+    "algorithm": "sliding_window"
+  }'</pre></div>
+<div class="panel" id="node" hidden><pre>import Tollgate from "@tollgate/node";
+
+const tollgate = new Tollgate(process.env.TOLLGATE_SECRET_KEY);
+
+const limit = await tollgate.limits.create({
+  name: "Free tier per user",
+  key_pattern: "user:*",
+  max_requests: 100,
+  window_seconds: 60,
+  algorithm: "sliding_window",
+});</pre></div>
+<div class="panel" id="py" hidden><pre>import os
+import tollgate
+
+client = tollgate.Client(os.environ["TOLLGATE_SECRET_KEY"])
+
+limit = client.limits.create(
+    name="Free tier per user",
+    key_pattern="user:*",
+    max_requests=100,
+    window_seconds=60,
+    algorithm="sliding_window",
+)</pre></div>
+
+<h2 id="response">Response</h2>
+<p>Returns <span class="status">201 Created</span> with the new limit object.</p>
+<pre>{
+  "id": "lim_8Zk2QpX4mN",
+  "object": "limit",
+  "name": "Free tier per user",
+  "key_pattern": "user:*",
+  "max_requests": 100,
+  "window_seconds": 60,
+  "algorithm": "sliding_window",
+  "burst": 0,
+  "action": "reject",
+  "metadata": {},
+  "created_at": "2026-12-09T10:24:31Z"
+}</pre>
+<p class="note">Limits take effect within about one second of creation across all regions.</p>
+
+<h2 id="errors">Errors</h2>
+<table>
+<thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td class="status">400</td><td><code>invalid_request</code></td><td>A field is missing, out of range or malformed. The <code>param</code> field names the cause.</td></tr>
+<tr><td class="status">401</td><td><code>unauthorized</code></td><td>The API key is missing or invalid.</td></tr>
+<tr><td class="status">409</td><td><code>name_taken</code></td><td>A limit with this name already exists.</td></tr>
+<tr><td class="status">422</td><td><code>limit_quota_exceeded</code></td><td>Your project has reached its maximum number of limits.</td></tr>
+<tr><td class="status">429</td><td><code>rate_limited</code></td><td>Too many management requests. Retry after the <code>Retry-After</code> header.</td></tr>
+</tbody>
+</table>
+</main>
+</div>
+<script>
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.t).hidden=x!==b});
+}));
+</script>
 </body>
 </html>

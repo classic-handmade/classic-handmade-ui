@@ -1,53 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Quayside</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quayside Operations - Shipments Needing Attention</title>
 <style>
-  /* ===== Global Styles ===== */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0b0b1a; color: #e5e7eb; }
-
-  /* ===== Hero Section ===== */
-  .hero { min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
-    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.35), transparent 50%), radial-gradient(circle at 70% 60%, rgba(236,72,153,.25), transparent 50%); }
-  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); color: #c4b5fd; font-size: 14px; margin-bottom: 24px; }
-  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 800px;
-    background: linear-gradient(90deg, #a78bfa, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: 20px; color: #9ca3af; max-width: 600px; margin: 24px 0 36px; }
-  .btn-group { display: flex; gap: 16px; }
-  .btn { padding: 14px 32px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: all .3s ease; }
-  .btn-primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); color: #fff; box-shadow: 0 10px 40px rgba(139,92,246,.5); }
-  .btn-primary:hover { transform: translateY(-4px); }
-  .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
-
-  /* ===== Features Section ===== */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 100px; }
-  .card { padding: 32px; border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,.4); transition: transform .3s; }
-  .card:hover { transform: translateY(-6px); }
-  .card .icon { font-size: 36px; margin-bottom: 16px; }
-  .card h3 { font-size: 20px; margin-bottom: 8px; color: #fff; }
-  .card p { color: #9ca3af; line-height: 1.6; }
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--mute:#6b7785;--line:#e2e7ec;--accent:#0b5cad;--red:#c62828;--amber:#b26a00;--green:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+aside{background:#13202e;color:#cfd8e3;padding:20px 14px}
+aside h1{font-size:18px;color:#fff;margin:0 0 24px;letter-spacing:.5px}
+aside a{display:block;padding:8px 10px;border-radius:6px;color:inherit;text-decoration:none;margin-bottom:2px}
+aside a.on,aside a:hover{background:#22364b;color:#fff}
+main{padding:24px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+h2{margin:0;font-size:22px}
+.sub{color:var(--mute);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font-size:26px;margin-top:4px}
+.kpi span{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line)}
+input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input{flex:1;min-width:180px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;cursor:pointer;user-select:none}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafc}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.critical{background:#fde8e8;color:var(--red)}.high{background:#fff1da;color:var(--amber)}.medium{background:#e6eef8;color:var(--accent)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:none}}
 </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">📦 Dashboard</span>
-    <h1>Welcome Back! 👋</h1>
-    <p>Here's an overview of your logistics performance. Effortlessly track everything in one place.</p>
-    <div class="btn-group">
-      <a href="#" class="btn btn-primary">View Reports</a>
-      <a href="#" class="btn btn-secondary">Learn More →</a>
-    </div>
-  </section>
-
-  <!-- Features Section -->
-  <section class="features">
-    <div class="card"><div class="icon">🚚</div><h3>184 Shipments</h3><p>In transit right now across your network.</p></div>
-    <div class="card"><div class="icon">✅</div><h3>97 Delivered</h3><p>Seamlessly completed this week.</p></div>
-    <div class="card"><div class="icon">⚠️</div><h3>11 Delayed</h3><p>Needs your attention today.</p></div>
-  </section>
+<div class="layout">
+<aside>
+<h1>QUAYSIDE</h1>
+<a class="on" href="#">Needs attention</a><a href="#">All shipments</a><a href="#">Vessels</a><a href="#">Terminals</a><a href="#">Customers</a><a href="#">Reports</a>
+</aside>
+<main>
+<header>
+<div><h2>Shipments needing attention</h2><div class="sub" id="stamp"></div></div>
+</header>
+<section class="kpis" id="kpis"></section>
+<section class="panel">
+<div class="tools">
+<input id="q" type="search" placeholder="Search container, customer, route" aria-label="Search shipments">
+<select id="sev" aria-label="Severity"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option></select>
+<select id="issue" aria-label="Issue type"><option value="">All issues</option></select>
+</div>
+<div class="tw"><table>
+<thead><tr><th data-k="id">Container</th><th data-k="customer">Customer</th><th data-k="route">Route</th><th data-k="issue">Issue</th><th data-k="sev">Severity</th><th data-k="delay">Delay (h)</th><th data-k="eta">ETA</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="empty" id="empty" hidden>No shipments match these filters.</div>
+</section>
+</main>
+</div>
+<script>
+const D=[
+["MSKU4418203","Halden Foods","Rotterdam to Mombasa","Customs hold","Critical",52,"2026-12-10"],
+["TGHU7720914","Brightway Retail","Shanghai to Felixstowe","Vessel delayed","High",31,"2026-12-12"],
+["CMAU2291068","Orsen Textiles","Durban to Antwerp","Reefer temperature alarm","Critical",6,"2026-12-09"],
+["HLBU9035517","Kestrel Auto","Hamburg to Dar es Salaam","Missing documents","High",24,"2026-12-11"],
+["OOLU6104473","Pemberton Chemicals","Singapore to Rotterdam","Hazmat inspection","Medium",12,"2026-12-14"],
+["MSCU3358820","Nalu Beverages","Mombasa to Dubai","Demurrage risk","High",40,"2026-12-10"],
+["TCLU1187459","Fairmoor Paper","Gdansk to Lagos","Vessel delayed","Medium",18,"2026-12-15"],
+["EGHU8842096","Avante Electronics","Busan to Rotterdam","Damaged seal","Critical",4,"2026-12-09"],
+["SEGU5520731","Corrin Pharma","Antwerp to Nairobi","Reefer temperature alarm","Critical",9,"2026-12-10"],
+["APZU3076618","Tidewell Home","Ningbo to Felixstowe","Missing documents","Medium",10,"2026-12-16"],
+["CAIU4961205","Lumen Solar","Valencia to Durban","Demurrage risk","High",28,"2026-12-11"],
+["BMOU2203987","Ridgeline Tools","Mombasa to Rotterdam","Customs hold","Medium",14,"2026-12-13"]];
+const rank={Critical:0,High:1,Medium:2};
+let sk="sev",asc=true;
+const $=i=>document.getElementById(i);
+[...new Set(D.map(r=>r[3]))].sort().forEach(i=>{const o=document.createElement("option");o.textContent=i;$("issue").appendChild(o)});
+$("stamp").textContent="Updated "+new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"});
+const idx={id:0,customer:1,route:2,issue:3,sev:4,delay:5,eta:6};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+const q=$("q").value.toLowerCase(),s=$("sev").value,i=$("issue").value;
+let r=D.filter(x=>(!s||x[4]===s)&&(!i||x[3]===i)&&(!q||x.join(" ").toLowerCase().includes(q)));
+const k=idx[sk];
+r.sort((a,b)=>{let x=a[k],y=b[k];if(sk==="sev"){x=rank[x];y=rank[y]}return(x>y?1:x<y?-1:0)*(asc?1:-1)});
+$("rows").innerHTML=r.map(x=>`<tr><td class="mono">${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td><span class="tag ${x[4].toLowerCase()}">${x[4]}</span></td><td>${x[5]}</td><td>${x[6]}</td></tr>`).join("");
+$("empty").hidden=r.length>0;
+const c=n=>r.filter(x=>x[4]===n).length;
+$("kpis").innerHTML=`<div class="kpi"><span>Flagged shipments</span><b>${r.length}</b></div><div class="kpi r"><span>Critical</span><b>${c("Critical")}</b></div><div class="kpi a"><span>High</span><b>${c("High")}</b></div><div class="kpi"><span>Avg delay (h)</span><b>${r.length?Math.round(r.reduce((a,x)=>a+x[5],0)/r.length):0}</b></div>`;
+}
+document.querySelectorAll("th").forEach(h=>h.onclick=()=>{const k=h.dataset.k;asc=sk===k?!asc:true;sk=k;render()});
+["q","sev","issue"].forEach(i=>$(i).addEventListener("input",render));
+render();
+</script>
 </body>
 </html>
