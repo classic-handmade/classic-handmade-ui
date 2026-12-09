@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Mkate Bora sales · Wednesday 9 December</title>
+<!-- Craft Read: ops dashboard for the owner/branch operator at a four-branch Nairobi bakery, product language, Porcelain-style cool neutrals + teal accent, variance 4, signature bet: hero takings panel with live cumulative sparkline and target progress. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --side:#f3f5f7;
+  --panel:#f8f9fa;
+  --line:rgba(15,23,32,.09);
+  --line-strong:rgba(15,23,32,.16);
+  --ink:#0f1720;
+  --ink-2:#4a5560;
+  --ink-3:#6b7580;
+  --accent:#0f766e;
+  --accent-ink:#0b5f58;
+  --accent-10:rgba(15,118,110,.10);
+  --accent-05:rgba(15,118,110,.055);
+  --warn:#b45309;
+  --muted-bar:#c9d0d6;
+  --r-input:6px; --r-card:10px; --r-hero:14px;
+  --shadow:0 1px 2px rgba(15,23,32,.05),0 4px 12px -4px rgba(15,23,32,.08);
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* shell */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 0;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink-3);letter-spacing:0}
+nav ul{list-style:none;padding:0;display:grid;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-input);color:var(--ink-2);text-decoration:none;font-weight:500;position:relative;transition:background-color .12s,color .12s}
+nav a:hover{background:rgba(15,23,32,.05);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--accent-10);color:var(--accent-ink)}
+nav a[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side-foot{margin-top:auto;padding:10px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+.side-foot b{color:var(--ink-2);font-weight:500;display:block}
+
+main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);z-index:5}
+.top h1{font-size:18px;letter-spacing:-.015em}
+.top p{font-size:12.5px;color:var(--ink-3)}
+.tools{display:flex;gap:8px;align-items:center}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-input);font-weight:500;font-size:13px;color:var(--ink-2);transition:background-color .12s,border-color .12s,transform .08s}
+.ghost:hover{background:var(--panel);color:var(--ink)}
+.ghost:active{transform:scale(.98)}
+.ghost[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-05)}
+.ghost svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-3)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
+.dot.warn{background:var(--warn)}
+.dot.idle{background:var(--muted-bar)}
+
+.content{padding:24px;display:grid;gap:28px}
+
+/* hero strip */
+.strip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.hero{background:var(--accent-05);border:1px solid var(--accent-10);border-radius:var(--r-hero);padding:20px 22px 18px;display:grid;gap:14px;position:relative;overflow:hidden}
+.label{font-size:12.5px;color:var(--ink-2);font-weight:500}
+.hero .big{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.hero .big span{font-size:18px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-right:6px}
+.sub{color:var(--ink-3);font-size:13px}
+.sub b{color:var(--ink-2);font-weight:500}
+.spark{display:block;width:100%;height:56px;overflow:visible}
+.prog{display:grid;gap:6px}
+.prog .track{height:6px;border-radius:3px;background:rgba(15,23,32,.08);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent);border-radius:3px;transform-origin:left;animation:grow .6s var(--ease) both}
+.prog .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3)}
+@keyframes grow{from{transform:scaleX(0)}}
+.pulse{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-card)}
+.stat{padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat .num{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.stat .num small{font-size:14px;font-weight:500;color:var(--ink-3);margin-right:4px;letter-spacing:0}
+
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 40px}
+.sec{min-width:0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:15px;letter-spacing:-.01em}
+.sec-h p{font-size:13px;color:var(--ink-3);margin-top:2px}
+.c-8{grid-column:span 8}.c-4{grid-column:span 4}.c-7{grid-column:span 7}.c-5{grid-column:span 5}
+
+/* chart */
+.chart{position:relative;height:272px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.chart:focus-visible{outline-offset:6px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.4;box-shadow:var(--shadow);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:nowrap;z-index:2}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600}
+.tip span{color:rgba(255,255,255,.65)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink-3);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:2px dashed #98a2ab}
+
+/* best sellers */
+.rank{list-style:none;padding:0;display:grid;gap:14px}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.rank .nm{font-weight:500}
+.rank .nm span{color:var(--ink-3);font-weight:400;margin-left:6px;font-size:12.5px}
+.rank .v{font-weight:500}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--muted-bar);transform-origin:left;animation:grow .6s var(--ease) both}
+.rank li:first-child .bar i,.bar i.acc{background:var(--accent)}
+
+/* tables */
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;font-size:12.5px;color:var(--ink-3);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:0 12px 0 0;height:48px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right}
+th:last-child,td:last-child{padding-right:0}
+tbody tr{transition:background-color .12s}
+tbody tr:hover{background:var(--panel)}
+tbody tr:focus-within{background:var(--panel)}
+.t-name{font-weight:500}
+.t-name small{display:block;font-weight:400;color:var(--ink-3);font-size:12px;line-height:1.2}
+.share{display:flex;align-items:center;gap:8px;min-width:90px}
+.share .bar{flex:1;grid-column:auto;min-width:48px}
+.share .bar i{background:var(--accent);opacity:.55}
+.status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ink-2)}
+.mini{width:84px;height:24px;display:block}
+.plain{color:var(--ink-3);font-size:12.5px}
+tr.clickable{cursor:default}
+
+.note{margin-top:14px;font-size:13px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;padding-top:14px;border-top:1px solid var(--line)}
+.note svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* states */
+.skel{background:linear-gradient(90deg,var(--panel),#eef0f2,var(--panel));background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:6px}
+@keyframes sh{to{background-position:-200% 0}}
+.msg{display:grid;gap:8px;justify-items:start;padding:20px 0;color:var(--ink-2)}
+.msg .link{background:none;border:0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;padding:0;font-weight:500}
+
+/* entrance: one per section */
+.rise{animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+
+/* responsive */
+@media (max-width:1180px){
+  .strip{grid-template-columns:1fr}
+  .c-8,.c-4,.c-7,.c-5{grid-column:1/-1}
+}
+@media (max-width:1024px){
+  .app{grid-template-columns:56px 1fr}
+  .side{padding:12px 8px;align-items:center}
+  .brand div,.side-foot,nav a span{display:none}
+  nav a{padding:9px;justify-content:center}
+  nav a[aria-current="page"]::before{left:-8px}
+}
+@media (max-width:768px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);gap:8px;justify-content:space-between}
+  nav ul{display:flex}
+  nav a[aria-current="page"]::before{display:none}
+  .brand{padding:0}
+  .brand div{display:block}
+  .top{height:auto;padding:12px 16px;flex-wrap:wrap;position:static}
+  .content{padding:16px}
+  .stats{grid-template-columns:1fr}
+  .stat + .stat{border-left:0;border-top:1px solid var(--line)}
+  .hero .big{font-size:36px}
+  .hide-s{display:none}
+  .scroll{overflow-x:auto}
+  .scroll table{min-width:560px}
+}
+@media (max-width:520px){.brand div{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0f766e"/><path d="M6.5 16.2c0-3.6 3.2-6.2 7.5-6.2s7.5 2.6 7.5 6.2c0 .9-.6 1.5-1.4 1.5H7.9c-.8 0-1.4-.6-1.4-1.5Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 13.2l1 2M14 12.6l.4 2.2M17.5 13.2l-1 2M8 20h12" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div>Mkate Bora<small>Sales</small></div>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg><span>Today</span></a></li>
+        <li><a href="#branches"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg><span>Branches</span></a></li>
+        <li><a href="#products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4ZM4 7v10l8 4 8-4V7M12 11v10"/></svg><span>Products</span></a></li>
+        <li><a href="#unsold"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Unsold stock</span></a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Reports</span></a></li>
+      </ul>
+    </nav>
+    <div class="side-foot"><b>Four branches</b>Westlands, CBD, Kilimani, Eastleigh</div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <h1>Wednesday 9 December</h1>
+        <p>All four branches, trading since 06:00</p>
+      </div>
+      <div class="tools">
+        <span class="live hide-s"><span class="dot"></span>Updated 14:30</span>
+        <button class="ghost" id="cmp" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4-9 7 2 10-6s4-3 6-6"/></svg>
+          Compared with last Wednesday
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- hero + supports -->
+      <section class="strip" aria-label="Today at a glance">
+        <div class="hero" id="hero"></div>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <div class="grid">
+        <section class="sec c-8" aria-labelledby="h-hour">
+          <div class="sec-h">
+            <div>
+              <h2 id="h-hour">Sales by hour</h2>
+              <p id="hour-sum"></p>
+            </div>
+          </div>
+          <div id="hour"></div>
+          <div class="legend" id="legend"><span><i></i>Today</span><span id="lg-prev"><i class="d"></i>Last Wednesday</span></div>
+        </section>
+
+        <section class="sec c-4" id="products" aria-labelledby="h-prod">
+          <div class="sec-h">
+            <div>
+              <h2 id="h-prod">Best sellers today</h2>
+              <p>Units sold, all branches</p>
+            </div>
+          </div>
+          <div id="prod"></div>
+        </section>
+
+        <section class="sec c-7" id="branches" aria-labelledby="h-br">
+          <div class="sec-h">
+            <div>
+              <h2 id="h-br">How each branch is doing</h2>
+              <p>Takings so far, against where each branch usually is by 14:30</p>
+            </div>
+          </div>
+          <div class="scroll" id="branch"></div>
+        </section>
+
+        <section class="sec c-5" id="unsold" aria-labelledby="h-un">
+          <div class="sec-h">
+            <div>
+              <h2 id="h-un">Left unsold yesterday</h2>
+              <p>Tuesday 8 December, after closing</p>
+            </div>
+          </div>
+          <div id="unsoldBody"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const KES = n => n.toLocaleString('en-KE');
+const hours = [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const today = [5200,16800,27400,21900,14600,12300,23800,29100,13200]; // 14:00 bucket is half an hour so far
+const lastWed = [4800,15400,25200,20100,13800,11900,21600,26800,22400,14500,12100,18900,15300,8700,3400];
+const lastWedSoFar = 150800; // same time last week (to 14:30)
+const target = 240000;
+const total = today.reduce((a,b)=>a+b,0); // 164,300
+const hh = h => String(h).padStart(2,'0')+':00';
+
+const branches = [
+  {name:'Westlands', area:'Ring Road', takings:52400, pace:48000, orders:196, shape:[.07,.1,.16,.12,.08,.07,.13,.17,.1]},
+  {name:'CBD',       area:'Moi Avenue', takings:46900, pace:47500, orders:171, shape:[.05,.12,.14,.12,.1,.08,.16,.15,.08]},
+  {name:'Kilimani',  area:'Argwings Kodhek', takings:38700, pace:36000, orders:142, shape:[.03,.09,.13,.1,.09,.12,.18,.17,.09]},
+  {name:'Eastleigh', area:'1st Avenue', takings:26300, pace:33000, orders:103, shape:[.02,.08,.12,.1,.09,.11,.2,.2,.08]}
+];
+const products = [
+  {name:'Mandazi',unit:'pack of 4',n:412},
+  {name:'White loaf',unit:'400 g',n:286},
+  {name:'Brown bread',unit:'400 g',n:241},
+  {name:'Sausage roll',unit:'',n:198},
+  {name:'Chocolate cake',unit:'slice',n:164},
+  {name:'Meat pie',unit:'',n:152},
+  {name:'Croissant',unit:'',n:118},
+  {name:'Cinnamon roll',unit:'',n:96}
+];
+const unsold = [
+  {name:'Croissant',baked:140,left:31,price:110,where:'Kilimani'},
+  {name:'Chocolate cake slice',baked:170,left:12,price:180,where:'CBD'},
+  {name:'White loaf',baked:320,left:22,price:70,where:'Eastleigh'},
+  {name:'Sausage roll',baked:210,left:9,price:90,where:'Westlands'},
+  {name:'Mandazi',baked:440,left:8,price:80,where:'Eastleigh'},
+  {name:'Cinnamon roll',baked:100,left:6,price:120,where:'Westlands'}
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const skel = (h,n=1)=>Array.from({length:n},()=>`<div class="skel" style="height:${h}px;margin-bottom:10px"></div>`).join('');
+const errorBox = (retry,what)=>`<div class="msg"><b>Couldn't load ${what}.</b><span class="plain">Check the connection and try again.</span><button class="link" data-retry="${retry}">Try again</button></div>`;
+const regions = {};
+function region(id,fn,what,skeleton){
+  regions[id]=()=>{
+    const el=$(id); el.innerHTML=skeleton;
+    try{ const out=fn(); setTimeout(()=>{ el.innerHTML=out.html; el.classList.add('rise'); out.after&&out.after(); },reduce?0:350); }
+    catch(e){ el.innerHTML=errorBox(id,what); }
+  };
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-retry]'); if(b) regions[b.dataset.retry](); });
+
+/* ---------- hero ---------- */
+region('hero',()=>{
+  const cum=[];today.reduce((a,v,i)=>(cum[i]=a+v),0);
+  const W=400,H=56,max=total;
+  const pts=cum.map((v,i)=>[i/(cum.length-1)*(W-6)+3,H-4-(v/max)*(H-12)]);
+  const line=pts.map(p=>p.join(',')).join(' ');
+  const area=`M${pts[0].join(',')} `+pts.slice(1).map(p=>'L'+p.join(',')).join(' ')+` L${pts.at(-1)[0]},${H} L${pts[0][0]},${H}Z`;
+  const last=pts.at(-1);
+  const pct=((total/lastWedSoFar-1)*100).toFixed(1);
+  const done=Math.round(total/target*100);
+  return {html:`
+    <div class="label">Takings so far today</div>
+    <div class="big"><span>KES</span>${KES(total)}</div>
+    <div class="sub"><b>+${pct}%</b> on last Wednesday at this time (KES ${KES(lastWedSoFar)})</div>
+    <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Running total through the day, rising from 06:00 to KES ${KES(total)} at 14:30">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".22"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient></defs>
+      <path d="${area}" fill="url(#g1)"/>
+      <polyline points="${line}" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="prog">
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${done}" aria-label="Progress to daily target"><div class="fill" style="width:${done}%"></div></div>
+      <div class="row"><span>${done}% of today's KES ${KES(target)} target</span><span>KES ${KES(target-total)} to go</span></div>
+    </div>`};
+},'takings',skel(150)+skel(60));
+region('stats',()=>{
+  const orders=branches.reduce((a,b)=>a+b.orders,0);
+  const basket=Math.round(total/orders);
+  const un=unsold.reduce((a,u)=>a+u.left*u.price,0);
+  const units=unsold.reduce((a,u)=>a+u.left,0);
+  return {html:`
+    <div class="stat"><span class="label">Orders</span><span class="num">${KES(orders)}</span><span class="sub">${KES(Math.round(orders/8.5))} an hour since opening</span></div>
+    <div class="stat"><span class="label">Average basket</span><span class="num"><small>KES</small>${KES(basket)}</span><span class="sub">KES 261 last Wednesday</span></div>
+    <div class="stat"><span class="label">Unsold yesterday</span><span class="num"><small>KES</small>${KES(un)}</span><span class="sub">${units} items, mostly croissants</span></div>`};
+},'figures',skel(150));
+
+/* ---------- hourly chart ---------- */
+let showPrev=true, chartCtl=null;
+region('hour',()=>({html:`<div class="chart" id="chart" tabindex="0" role="group" aria-label="Sales by hour. Use left and right arrow keys to read each hour."><div class="tip" id="tip"></div></div>`,after:drawChart}),'hourly sales',skel(272));
+function drawChart(){
+  const box=$('chart'); if(!box) return;
+  const w=box.clientWidth, h=box.clientHeight, m={l:44,r:12,t:16,b:26};
+  const iw=w-m.l-m.r, ih=h-m.t-m.b, ymax=32000;
+  const x=i=>m.l+i/(hours.length-1)*iw, y=v=>m.t+ih-(v/ymax)*ih;
+  let s=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".16"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient></defs>`;
+  [0,10000,20000,30000].forEach(v=>{
+    s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(15,23,32,.08)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11.5" fill="#6b7580">${v?v/1000+'k':'0'}</text>`;
+  });
+  hours.forEach((hr,i)=>{ if(hr%2===0) s+=`<text x="${x(i)}" y="${h-6}" text-anchor="middle" font-size="11.5" fill="#6b7580">${hh(hr)}</text>`; });
+  if(showPrev){ s+=`<polyline points="${lastWed.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#98a2ab" stroke-width="1.5" stroke-dasharray="4 4" stroke-linejoin="round"/>`; }
+  const full=today.slice(0,8), n=today.length;
+  const line=full.map((v,i)=>x(i)+','+y(v)).join(' ');
+  s+=`<path d="M${x(0)},${y(0)} ${full.map((v,i)=>'L'+x(i)+','+y(v)).join(' ')} L${x(7)},${y(0)}Z" fill="url(#g2)"/>`;
+  s+=`<polyline points="${line}" fill="none" stroke="#0f766e" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<line x1="${x(7)}" y1="${y(today[7])}" x2="${x(8)}" y2="${y(today[8])}" stroke="#0f766e" stroke-width="2.25" stroke-dasharray="2 4" stroke-linecap="round"/>`;
+  s+=`<circle cx="${x(8)}" cy="${y(today[8])}" r="4" fill="#fff" stroke="#0f766e" stroke-width="2"/>`;
+  // direct labels
+  s+=`<text x="${x(7)}" y="${y(today[7])-10}" text-anchor="middle" font-size="12" font-weight="600" fill="#0f1720">Lunch peak ${KES(today[7])}</text>`;
+  s+=`<text x="${x(2)+10}" y="${y(today[2])-8}" text-anchor="middle" font-size="12" font-weight="500" fill="#4a5560">Morning rush</text>`;
+  s+=`<line id="cur" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="rgba(15,23,32,.25)" style="display:none"/><circle id="curDot" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="2" style="display:none"/>`;
+  s+='</svg>';
+  box.insertAdjacentHTML('afterbegin',s);
+  box.querySelectorAll('svg').forEach((el,i,all)=>{ if(i<all.length-1) el.remove(); });
+  const tip=$('tip'), cur=box.querySelector('#cur'), dot=box.querySelector('#curDot');
+  function show(i){
+    const v=today[i], isNow=i===8;
+    cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.style.display='';
+    if(v!==undefined){dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(v));dot.style.display='';}else dot.style.display='none';
+    tip.innerHTML=`<b>${hh(hours[i])}${isNow?' to 14:30':''}</b><br>`+(v!==undefined?`KES ${KES(v)}`:'<span>Not trading yet</span>')+(showPrev?`<br><span>Last Wednesday: KES ${KES(lastWed[i])}${isNow?' (full hour)':''}</span>`:'');
+    const tx=Math.min(Math.max(x(i)-tip.offsetWidth/2,0),w-tip.offsetWidth);
+    tip.style.left=tx+'px'; tip.style.top=Math.max((v!==undefined?y(v):y(lastWed[i]))-tip.offsetHeight-14,0)+'px'; tip.classList.add('on');
+  }
+  function hide(){tip.classList.remove('on');cur.style.display='none';dot.style.display='none';}
+  let idx=7;
+  box.onpointermove=e=>{const r=box.getBoundingClientRect();idx=Math.max(0,Math.min(hours.length-1,Math.round((e.clientX-r.left-m.l)/iw*(hours.length-1))));show(idx);};
+  box.onpointerleave=hide; box.onblur=hide;
+  box.onfocus=()=>show(idx);
+  box.onkeydown=e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();idx=Math.max(0,Math.min(hours.length-1,idx+(e.key==='ArrowRight'?1:-1)));show(idx);} };
+  $('hour-sum').textContent=`Busiest so far: ${hh(13)}, KES ${KES(today[7])}. Morning rush peaked at ${hh(8)}, KES ${KES(today[2])}.`;
+}
+$('cmp').addEventListener('click',e=>{
+  showPrev=!showPrev; e.currentTarget.setAttribute('aria-pressed',showPrev);
+  $('lg-prev').style.display=showPrev?'':'none';
+  const el=$('chart'); if(el){drawChart();}
+});
+let rz; addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>$('chart')&&drawChart(),120);});
+
+/* ---------- best sellers ---------- */
+region('prod',()=>{
+  if(!products.length) return {html:`<div class="msg"><b>No sales yet today.</b><span class="plain">Best sellers appear after the first order.</span></div>`};
+  const max=products[0].n;
+  return {html:`<ol class="rank">${products.map((p,i)=>`<li><span class="nm">${p.name}${p.unit?`<span>${p.unit}</span>`:''}</span><span class="v">${KES(p.n)}</span><div class="bar"><i style="width:${p.n/max*100}%;animation-delay:${reduce?0:i*40}ms"></i></div></li>`).join('')}</ol>`};
+},'best sellers',skel(20,8));
+
+/* ---------- branches ---------- */
+function mini(shape,ok){
+  const W=84,H=24,mx=Math.max(...shape);
+  const p=shape.map((v,i)=>[2+i/(shape.length-1)*(W-4),H-3-(v/mx)*(H-7)].join(',')).join(' ');
+  return `<svg class="mini" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${ok?'#0f766e':'#98a2ab'}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+region('branch',()=>{
+  const max=Math.max(...branches.map(b=>b.takings));
+  const rows=[...branches].sort((a,b)=>b.takings-a.takings).map(b=>{
+    const diff=(b.takings/b.pace-1)*100;
+    const st=diff>=3?['Ahead','']:diff>-3?['On pace','idle']:['Behind','warn'];
+    const txt=(diff>0?'+':diff<0?'−':'')+Math.abs(diff).toFixed(0)+'%';
+    return `<tr tabindex="0"><td class="t-name">${b.name}<small>${b.area}</small></td>
+      <td class="r"><b style="font-weight:600">${KES(b.takings)}</b></td>
+      <td class="hide-s"><div class="share"><div class="bar"><i style="width:${b.takings/max*100}%"></i></div><span class="plain">${Math.round(b.takings/total*100)}%</span></div></td>
+      <td class="r">${KES(b.orders)}</td>
+      <td class="hide-s">${mini(b.shape,diff>-3)}</td>
+      <td><span class="status"><span class="dot ${st[1]}"></span>${st[0]} <span class="plain">${txt}</span></span></td></tr>`;
+  }).join('');
+  return {html:`<table><caption class="sr">Branch takings today</caption><thead><tr><th>Branch</th><th class="r">Takings (KES)</th><th class="hide-s">Share</th><th class="r">Orders</th><th class="hide-s">Through the day</th><th>Against usual</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Eastleigh is KES 6,700 under its usual pace. Its lunch rush starts later than the other branches, so check again at 15:30 before acting.</span></div>`};
+},'branches',skel(48,5));
+
+/* ---------- unsold yesterday ---------- */
+region('unsoldBody',()=>{
+  if(!unsold.length) return {html:`<div class="msg"><b>Nothing was left over.</b><span class="plain">Every item baked on Tuesday sold.</span></div>`};
+  const tu=unsold.reduce((a,u)=>a+u.left,0), tv=unsold.reduce((a,u)=>a+u.left*u.price,0);
+  const rows=unsold.map(u=>{
+    const pct=u.left/u.baked*100;
+    return `<tr tabindex="0"><td class="t-name">${u.name}<small>Most at ${u.where}</small></td>
+      <td class="r">${u.left}<span class="plain"> of ${u.baked}</span></td>
+      <td><div class="share"><div class="bar"><i class="${pct>15?'':''}" style="width:${Math.min(pct/25*100,100)}%;background:${pct>15?'var(--warn)':'var(--muted-bar)'};opacity:1"></i></div><span class="plain">${pct.toFixed(0)}%</span></div></td>
+      <td class="r">${KES(u.left*u.price)}</td></tr>`;
+  }).join('');
+  return {html:`<table><caption class="sr">Items left unsold yesterday</caption><thead><tr><th>Item</th><th class="r">Left</th><th>Share unsold</th><th class="r">KES</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span><b style="font-weight:600">${tu} items, KES ${KES(tv)} at shelf price.</b> Nearly a quarter of the croissants did not sell, mostly in Kilimani. Bake about 30 fewer there tomorrow.</span></div>`};
+},'unsold stock',skel(48,6));
+
+['hero','stats','hour','prod','branch','unsoldBody'].forEach(id=>regions[id]());
+</script>
+</body>
+</html>
