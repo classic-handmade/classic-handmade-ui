@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larder 3 – Recipes and pantry for Mac</title>
+<style>
+:root{--bg:#faf6ef;--ink:#2b2420;--muted:#6f645b;--accent:#b4472b;--card:#fff;--line:#e5dccd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-family:system-ui,sans-serif}
+nav strong{font-size:1.1rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font:600 1rem system-ui,sans-serif}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #2b2420;outline-offset:2px}
+.hero{padding:48px 0 32px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:0 0 16px;max-width:15em}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.note{font:.9rem system-ui,sans-serif;color:var(--muted)}
+.window{margin:32px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(43,36,32,.12);overflow:hidden;font-family:system-ui,sans-serif}
+.bar{background:#efe8da;padding:10px 14px;display:flex;gap:7px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#d0c6b4}
+.cols{display:grid;grid-template-columns:200px 1fr 220px}
+.cols>div{padding:18px;border-right:1px solid var(--line)}
+.cols>div:last-child{border:0;background:#fcfaf5}
+.cols h3{margin:0 0 10px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cols ul{list-style:none;margin:0;padding:0;font-size:.95rem}
+.cols li{padding:5px 0}
+.sel{font-weight:600;color:var(--accent)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.9rem;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted)}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.price .big{font-size:3rem;font-weight:700;margin:0}
+.price ul{padding-left:20px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0}
+footer{padding:32px 24px 48px;font:.9rem system-ui,sans-serif;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.cols>div{border-right:0;border-bottom:1px solid var(--line)}.price{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main"><strong>Larder 3</strong><a href="#download">Download</a></nav>
+<div class="hero">
+<h1>Your recipes, and what's in the cupboard.</h1>
+<p>Larder keeps your recipes in one place, tracks what's in your pantry, and shows you what you can cook tonight with what you already have.</p>
+<div class="cta">
+<a class="btn" href="#download">Try it free</a>
+<a class="btn alt" href="#price">Buy for $24</a>
+</div>
+<p class="note">For Mac. Free trial, no account needed.</p>
+</div>
+<div class="window" role="img" aria-label="Larder window showing recipe list, a recipe, and pantry with cookable suggestions">
+<div class="bar"><i></i><i></i><i></i></div>
+<div class="cols">
+<div><h3>Recipes</h3><ul><li class="sel">Lentil soup</li><li>Shakshuka</li><li>Banana bread</li><li>Pesto pasta</li></ul></div>
+<div><h3>Lentil soup</h3><ul><li>1 cup red lentils</li><li>1 onion</li><li>2 carrots</li><li>1 tin tomatoes</li><li>Cumin, stock</li></ul></div>
+<div><h3>You can cook</h3><ul><li>Lentil soup</li><li>Pesto pasta</li><li>Shakshuka (need eggs)</li></ul></div>
+</div>
+</div>
+</header>
+<main>
+<section aria-labelledby="f">
+<h2 id="f">What it does</h2>
+<div class="grid">
+<div class="card"><h3>Keep your recipes</h3><p>Type them in, paste from a web page, and search by ingredient or tag. Everything stays on your Mac.</p></div>
+<div class="card"><h3>Track the pantry</h3><p>Add what you buy, set expiry dates, and cross things off as you cook.</p></div>
+<div class="card"><h3>Cook from what you have</h3><p>Larder lists the recipes you can make now, and the ones that are one ingredient short.</p></div>
+</div>
+</section>
+<section id="price" aria-labelledby="p">
+<h2 id="p">Pricing</h2>
+<div class="price">
+<div class="card"><p class="big">$24</p><p>One payment for Larder 3.</p><ul><li>Runs on your Mac</li><li>Free updates for version 3</li><li>Use on all your own Macs</li></ul></div>
+<div class="card" id="download"><h3>Try it first</h3><p>Use every feature during the free trial. Buy a licence when you're ready.</p><p style="margin-top:16px"><a class="btn" href="#download">Download free trial</a></p></div>
+</div>
+</section>
+<section aria-labelledby="q">
+<h2 id="q">Questions</h2>
+<details><summary>What happens when the trial ends?</summary><p>Your recipes and pantry stay where they are. You can open and export them, but need a licence to keep editing.</p></details>
+<details><summary>Does it sync between devices?</summary><p>Larder stores its library as files on your Mac, so it works with any folder sync you already use.</p></details>
+<details><summary>Can I import my existing recipes?</summary><p>Yes, from plain text, Markdown and most recipe web pages.</p></details>
+</section>
+</main>
+<footer>Larder 3 for Mac. Made for people who cook at home.</footer>
+</body>
+</html>
