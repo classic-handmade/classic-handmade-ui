@@ -15,7 +15,7 @@
 
 | File | What it should show |
 |---|---|
-| `claude-code-marketplace-add.png` | Claude Code terminal after `/plugin marketplace add YOUR-USERNAME/classic-handmade-ui`, with the confirmation line |
+| `claude-code-marketplace-add.png` | Claude Code terminal after `/plugin marketplace add ezekielkibiego/classic-handmade-ui`, with the confirmation line |
 | `claude-code-plugin-install.png` | The `/plugin` menu with `classic-handmade-ui` selected and its description visible |
 | `github-release-assets.png` | The GitHub release page with **Assets** expanded and `classic-handmade-ui.skill` visible |
 | `claude-settings-skills.png` | Claude settings with the Skills section visible |

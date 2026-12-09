@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "Makes AI agents build varied, crafted, hand-made looking UI for each product instead of the same generic AI template, with human-looking frontend code.",
   "author": {
-    "name": "Ezekiel"
+    "name": "Ezekiel Kibiego",
+    "url": "https://github.com/ezekielkibiego"
   },
+  "homepage": "https://github.com/ezekielkibiego/classic-handmade-ui",
+  "repository": "https://github.com/ezekielkibiego/classic-handmade-ui",
   "license": "MIT",
   "keywords": [
     "ui",

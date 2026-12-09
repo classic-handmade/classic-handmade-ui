@@ -2,8 +2,6 @@
 
 This guide walks through installing the skill in each supported AI tool, step by step, with the output you should see and how to check it's working.
 
-Throughout this guide, replace `YOUR-USERNAME` with the GitHub account or organisation that hosts the repo.
-
 - [Before you start](#before-you-start)
 - [Claude Code (plugin)](#claude-code-plugin)
 - [Claude Code (plain skill)](#claude-code-plain-skill)
@@ -26,7 +24,7 @@ Throughout this guide, replace `YOUR-USERNAME` with the GitHub account or organi
 Most methods need a copy of the repo:
 
 ```sh
-git clone https://github.com/YOUR-USERNAME/classic-handmade-ui.git
+git clone https://github.com/ezekielkibiego/classic-handmade-ui.git
 cd classic-handmade-ui
 ```
 
@@ -66,7 +64,7 @@ This is the recommended route for Claude Code. Plugins update with one command a
 **1. Add the marketplace.** In a Claude Code session, run:
 
 ```text
-/plugin marketplace add YOUR-USERNAME/classic-handmade-ui
+/plugin marketplace add ezekielkibiego/classic-handmade-ui
 ```
 
 Claude Code reads `.claude-plugin/marketplace.json` from the repo and confirms the marketplace was added.
@@ -97,7 +95,7 @@ You can also run `/plugin` on its own, open **Browse plugins**, pick `classic-ha
 {
   "extraKnownMarketplaces": {
     "classic-handmade-ui": {
-      "source": { "source": "github", "repo": "YOUR-USERNAME/classic-handmade-ui" }
+      "source": { "source": "github", "repo": "ezekielkibiego/classic-handmade-ui" }
     }
   },
   "enabledPlugins": {
@@ -134,7 +132,7 @@ Claude Code finds skills in these folders automatically. Start a new session to 
 
 For claude.ai on the web, the Claude desktop app and the Claude mobile app. Skills are uploaded once and then work across your apps.
 
-**1. Download the skill file.** Open the repo's [latest release](https://github.com/YOUR-USERNAME/classic-handmade-ui/releases/latest) and download `classic-handmade-ui.skill` from **Assets**.
+**1. Download the skill file.** Open the repo's [latest release](https://github.com/ezekielkibiego/classic-handmade-ui/releases/latest) and download `classic-handmade-ui.skill` from **Assets**.
 
 > 📷 **Screenshot slot:** `docs/images/github-release-assets.png`
 > The GitHub release page with the **Assets** section open and `classic-handmade-ui.skill` highlighted.
@@ -165,7 +163,7 @@ Settings menus change from time to time. If the steps above don't match what you
 Install straight from GitHub:
 
 ```sh
-gemini extensions install https://github.com/YOUR-USERNAME/classic-handmade-ui
+gemini extensions install https://github.com/ezekielkibiego/classic-handmade-ui
 ```
 
 Or from your clone:
@@ -319,7 +317,7 @@ Run it from Git Bash or WSL rather than PowerShell or Command Prompt.
 Make sure you uploaded the `.skill` file itself (a zip), not the repo zip. Check that code execution is turned on.
 
 **Plugin install says the marketplace isn't found**
-Check the repo is public and the name matches exactly: `YOUR-USERNAME/classic-handmade-ui`.
+Check the repo is public and the name matches exactly: `ezekielkibiego/classic-handmade-ui`.
 
 **Something else**
-[Open an issue](https://github.com/YOUR-USERNAME/classic-handmade-ui/issues/new) with your tool and version, the command you ran and what you saw.
+[Open an issue](https://github.com/ezekielkibiego/classic-handmade-ui/issues/new) with your tool and version, the command you ran and what you saw.

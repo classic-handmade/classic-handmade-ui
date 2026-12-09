@@ -14,19 +14,17 @@ The rules live in [`skills/classic-handmade-ui/SKILL.md`](skills/classic-handmad
 
 Quick commands below. For step-by-step instructions, how to check it's working and troubleshooting, see the **[full install guide](docs/INSTALL.md)**.
 
-Replace `YOUR-USERNAME` with the GitHub account that hosts this repo.
-
 ### Claude Code (plugin)
 
 ```
-/plugin marketplace add YOUR-USERNAME/classic-handmade-ui
+/plugin marketplace add ezekielkibiego/classic-handmade-ui
 /plugin install classic-handmade-ui@classic-handmade-ui
 ```
 
 ### Claude Code (plain skill)
 
 ```
-git clone https://github.com/YOUR-USERNAME/classic-handmade-ui
+git clone https://github.com/ezekielkibiego/classic-handmade-ui
 cd classic-handmade-ui
 ./install.sh claude                 # all projects (~/.claude/skills)
 ./install.sh claude-project ~/myapp # one project
@@ -34,12 +32,12 @@ cd classic-handmade-ui
 
 ### Claude apps (claude.ai, desktop)
 
-Download `classic-handmade-ui.skill` from the [latest release](https://github.com/YOUR-USERNAME/classic-handmade-ui/releases/latest) and upload it under Settings > Capabilities > Skills.
+Download `classic-handmade-ui.skill` from the [latest release](https://github.com/ezekielkibiego/classic-handmade-ui/releases/latest) and upload it under Settings > Capabilities > Skills.
 
 ### Gemini CLI
 
 ```
-gemini extensions install https://github.com/YOUR-USERNAME/classic-handmade-ui
+gemini extensions install https://github.com/ezekielkibiego/classic-handmade-ui
 ```
 
 or `./install.sh gemini`.
@@ -63,11 +61,10 @@ Anything else: paste the body of `SKILL.md` into the agent's custom instructions
 
 Change `skills/classic-handmade-ui/SKILL.md`, then run `./build.sh` to regenerate the files in `dist/`, `GEMINI.md` and the `.skill` file.
 
-
 ## Contributing
 
 Pull requests and issues are welcome, especially reports of AI-looking output the skill still lets through. See [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by-step guide. Install screenshots are a good first contribution: see [the list](docs/images/README.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)
