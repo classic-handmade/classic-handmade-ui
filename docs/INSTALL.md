@@ -12,6 +12,7 @@ This guide walks through installing the skill in each supported AI tool, step by
 - [Cline](#cline)
 - [GitHub Copilot](#github-copilot)
 - [Codex, Aider, Zed, Jules, Amp and other AGENTS.md tools](#agentsmd-tools)
+- [The skills CLI](#the-skills-cli)
 - [Any other tool](#any-other-tool)
 - [Check that it works](#check-that-it-works)
 - [Updating and uninstalling](#updating-and-uninstalling)
@@ -257,6 +258,30 @@ For Aider, also add the file to its read list in `.aider.conf.yml`:
 ```yaml
 read: AGENTS.md
 ```
+
+---
+
+## The skills CLI
+
+The [skills CLI](https://skills.sh) installs agent skills from a GitHub repository for many agents at once. It needs Node.js.
+
+1. Check that it can see the skill:
+
+   ```sh
+   npx skills add ezekielkibiego/classic-handmade-ui --list
+   ```
+
+   You should see one skill, `classic-handmade-ui`, with its description.
+
+2. Install it:
+
+   ```sh
+   npx skills add ezekielkibiego/classic-handmade-ui
+   ```
+
+   It asks which of your agents to install it for.
+
+3. Check that it works with the steps in [Check that it works](#check-that-it-works).
 
 ---
 
