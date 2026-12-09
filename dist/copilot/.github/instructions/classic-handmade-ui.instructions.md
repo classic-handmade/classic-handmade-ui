@@ -134,6 +134,14 @@ These mark a page as generated. Don't use them unless the user asks:
 - Everything centered with identical spacing between identical sections
 - Lorem ipsum or vague content where real, specific content belongs
 
+Newer models avoid most of those, and have a quieter default instead. It is just as recognisable:
+
+- `system-ui` for the text with a Georgia headline, chosen by habit rather than for the product
+- A cream page with a full-width dark band (forest green, navy or rust) holding a big serif headline, one sentence and one small button
+- Every section the same shape: a small uppercase label, a heading, then a row of equal boxes with a 1px border, 8-12px corners and a faint shadow
+- A middle pricing plan raised and outlined as "most popular"
+- Content that is specific in its nouns but generic in its structure: the right dish names in the wrong, interchangeable layout
+
 ## 5. Code that looks human
 
 ### Avoid
@@ -157,6 +165,8 @@ These mark a page as generated. Don't use them unless the user asks:
 ## 6. Content
 
 Write specific, real-sounding content for the product: actual dish names and prices, real-looking dates and numbers, plain verbs on buttons ("Book a table", "Add to basket", "Read the docs"). Specific content is the fastest way to make a page look made by someone who knows the business.
+
+Write for the place the product is in. Use its currency, the way people there pay (M-Pesa and KSh in Kenya, UPI and rupees in India, Pix in Brazil), its phone and address formats, its institutions and paperwork (a KRA PIN, an eTIMS receipt, a land registry search), its place names, holidays and languages. A Nairobi bakery doesn't price in dollars or ask for a ZIP code. When the user hasn't said where the product is, ask or infer it from what they did say.
 
 Invented details (addresses, phone numbers, prices, people's names) are placeholders. Keep them plausible in the page, and list the ones the user must replace in your reply rather than in code comments.
 
