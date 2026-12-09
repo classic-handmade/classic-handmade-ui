@@ -34,6 +34,8 @@ Changing colours on the same skeleton is not variety. Vary **structure**, **them
 ### Choose deliberately on every axis
 Before building, pick one option from each list below to suit the product. Write your picks down. Then check: if your picks match the common default (centered hero, card grid, sans-serif, dark or white theme), you have not chosen; go back and choose again.
 
+Pick one main structure. A page may borrow a second for one section: a form-first booking page can open with a printed price board. When the task really is the obvious shape (a booking page is a form, a dashboard is a sidebar app), keep that shape and let the theme, type and signature component carry the character.
+
 **Page structure**
 - Editorial: masthead, single reading column, pull quotes and figures
 - Magazine grid: mixed-size blocks of different shapes
@@ -68,11 +70,11 @@ At least one element that is designed for this product rather than taken from a 
 ## 3. Visual craft
 
 ### Typography (the biggest lever)
-- Choose typefaces for the personality. Serifs (Georgia, Palatino, Baskerville, Caslon, Garamond, Lora, Crimson) for warmth, tradition and reading. Grotesques (Helvetica Neue, Franklin Gothic, Gill Sans, Futura, Avenir, Source Sans, Fira Sans) for clarity and precision. Pair at most two families.
-- Write full font stacks with good fallbacks, e.g. `"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif`.
+- Choose typefaces for the personality. Serifs (Georgia, Palatino, Baskerville, Caslon, Garamond, Lora, Crimson) for warmth, tradition and reading. Grotesques (Helvetica Neue, Franklin Gothic, Gill Sans, Futura, Avenir, Source Sans, Fira Sans) for clarity and precision. Pair at most two families; a monospace for code or figures can be a third.
+- Write full font stacks with good fallbacks, e.g. `"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif`. Display faces such as Impact or Futura are missing on some systems, so end the stack with a face of the same shape (`Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif`) and check the page still looks deliberate in the fallback.
 - Build a clear hierarchy with size, weight, case and spacing, not just size. Small caps or letter-spaced uppercase labels, italic subheads and old-style or tabular numbers all add polish.
 - Body text 15–18px with line-height 1.5–1.7 and a measure of 55–75 characters.
-- Use real typographic characters: curly quotes, apostrophes, en and em dashes, `&times;`, `&middot;`, `&hellip;`.
+- Use real typographic characters: curly quotes, apostrophes, en and em dashes, `&times;`, `&middot;`, `&hellip;`. Symbols such as ✂ ✓ → ★ are fine; add `&#xFE0E;` after one that a phone might draw as an emoji.
 
 ### Colour
 - Build a palette with character from the personality: ink navy with brass, terracotta with olive and cream, forest green with paper white, oxblood with charcoal. Name the colours in your head.
@@ -93,6 +95,25 @@ These are where hand-made sites earn their quality:
 - Density appropriate to the task. Dashboards and shops can be dense; a portfolio or restaurant can breathe.
 - Left-align body text. Center only short, ceremonial elements like a title or a sign-off.
 
+### Data
+- Small charts can be built by hand in CSS or SVG, in the page's palette. Print the values as text beside the marks, and give a table when the reader needs to compare exact numbers.
+- Tabular, lining numbers in tables and figures (`font-variant-numeric: tabular-nums`).
+
+### Small screens
+Every page works from 360px wide upwards. This is part of the design, not an afterthought.
+- `<meta name="viewport" content="width=device-width, initial-scale=1">`, and widths like `max-width: 960px` or `width: min(960px, 100% - 32px)` rather than fixed pixel widths.
+- One or two breakpoints chosen where the content breaks, not at device sizes. Columns stack, sidebars become a top strip, wide tables scroll inside their own panel. Nothing makes the whole page scroll sideways.
+- Keep the signature component on small screens. Redesign it to fit (a 6-day calendar becomes 3 by 2) rather than hiding it.
+- Touch targets at least 40px high.
+
+### Accessibility
+Craft includes the people using a keyboard or a screen reader.
+- Text contrast at least 4.5:1, and 3:1 for large text and the borders of inputs. Muted captions on tinted paper are where this usually fails.
+- A `label` for every input, `button` for actions and `a` for navigation. Headings in order.
+- A visible `:focus-visible` style on every interactive element, drawn in the palette.
+- ARIA only where HTML can't say it: `role="status"` or `aria-live` on a message that updates, `aria-pressed` on a toggle, a text alternative for a chart. Not on elements whose HTML already says what they are.
+- Wrap any animation in `@media (prefers-reduced-motion: no-preference)`.
+
 ### Interaction
 - Hover and focus states that fit the material: a link underline that thickens, a button that presses in, a row that highlights. Always a visible focus style.
 - Motion only where it explains something. Short (100–200ms), and never on scroll for decoration.
@@ -106,7 +127,7 @@ These mark a page as generated. Don't use them unless the user asks:
 - Glassmorphism and backdrop blur on cards
 - The template page: centered hero with huge headline, subtext and two pill buttons, then three identical feature cards with an icon, a title and two lines
 - Emoji as icons, bullets or decoration in headings (🚀 ✨ 💡 🔥)
-- Pill-shaped everything; large uniform border radius on every element
+- Pill-shaped everything; large uniform border radius on every element (keep most corners at 0–4px)
 - Large soft floating shadows (`0 20px 50px`) and hover lift (`translateY(-4px)`) on every card
 - Badges like "✨ New" or "Powered by AI"
 - Filler copy: "Unlock", "Elevate", "Seamless", "Supercharge", "Effortless", "Next-gen", "cutting-edge", "world-class", "Get Started Today"
@@ -129,21 +150,24 @@ These mark a page as generated. Don't use them unless the user asks:
 - Plain, well-organised CSS. Group rules by page area, with a few short custom properties for the palette if helpful.
 - Short, meaningful class names: `.masthead`, `.menu`, `.dish`, `.price`, `.ledger`, `.btn`, `.btn-primary`, `.note`
 - Semantic HTML where it is natural: `header`, `nav`, `main`, `article`, `table`, `figure`, `figcaption`, `form`, `label`
-- Comments only where the reason isn't obvious (`/* Safari needs this for the sticky header */`, `TODO: real photos from the client`)
+- Usually no comments at all. Write one only for a reason the code can't show (`/* Safari needs this for the sticky header */`), never to label a section
 - Vanilla JS or a small library; short functions with plain names (`showError`, `loadOrders`, `toggleMenu`)
+- With no backend, send a form to one plainly named function (`bookSlot`) that shows the result in the page. No `alert()`.
 - Natural, consistent formatting. Not every rule needs to be on its own line.
 
 ## 6. Content
 
 Write specific, real-sounding content for the product: actual dish names and prices, real-looking dates and numbers, plain verbs on buttons ("Book a table", "Add to basket", "Read the docs"). Specific content is the fastest way to make a page look made by someone who knows the business.
 
+Invented details (addresses, phone numbers, prices, people's names) are placeholders. Keep them plausible in the page, and list the ones the user must replace in your reply rather than in code comments.
+
 ## 7. Process
 
 1. Decide audience, task, three-word personality and the one memorable idea.
 2. Pick structure, navigation, theme, type pairing and signature component (section 2). Reject picks that match the common default.
 3. Write the real content.
-4. Lay out the page around the content.
-5. Add craft: hierarchy, detail, texture, states.
+4. Lay out the page around the content, then decide how it reflows on a small screen.
+5. Add craft: hierarchy, detail, texture, states, focus styles.
 6. Remove every AI tell from section 4.
 7. Reread the code as a reviewer and cut generated-looking comments, wrappers and names.
 8. Check the three questions at the top. If it isn't portfolio-quality yet, refine the type and details before adding anything new.
