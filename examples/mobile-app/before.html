@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1a1410;font-family:system-ui,sans-serif;color:#f4ead8;min-height:100vh;display:flex;justify-content:center;align-items:center}
+.app{width:100%;max-width:390px;min-height:760px;background:#241b14;padding:24px 20px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;letter-spacing:.08em}
+.live{font-size:12px;color:#ff9b4a}
+.now{background:#33261b;border-radius:20px;padding:22px;text-align:center}
+.freq{font-size:52px;font-weight:700;color:#ffb066}
+.name{font-size:18px;margin-top:4px}
+.show{font-size:14px;opacity:.7;margin-top:2px}
+.controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.skip{background:none;font-size:22px;padding:8px}
+.play{width:68px;height:68px;border-radius:50%;background:#ff9b4a;color:#241b14;font-size:26px}
+.vol{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px}
+.vol input{flex:1;accent-color:#ff9b4a}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:10px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.p{background:#33261b;border-radius:14px;padding:12px 8px;text-align:left}
+.p b{display:block;font-size:17px}
+.p span{font-size:12px;opacity:.7}
+.p.on{background:#ff9b4a;color:#241b14}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3d2e22;font-size:14px}
+li time{color:#ffb066}
+</style>
+</head>
+<body>
+<main class="app">
+<header><h1>DIAL</h1><span class="live" id="st">Paused</span></header>
+
+<section class="now">
+<div class="freq" id="freq">96.3</div>
+<div class="name" id="name">Capital FM</div>
+<div class="show" id="show">The Morning Drive</div>
+<div class="controls">
+<button class="skip" id="prev" aria-label="Previous station">&#9198;</button>
+<button class="play" id="play" aria-label="Play">&#9654;</button>
+<button class="skip" id="next" aria-label="Next station">&#9197;</button>
+</div>
+<label class="vol">Vol <input type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+</section>
+
+<section>
+<h2>Presets</h2>
+<div class="presets" id="presets"></div>
+</section>
+
+<section>
+<h2>On next</h2>
+<ul>
+<li><span>Midday Mix</span><time>10:00</time></li>
+<li><span>Lunch Hour Hits</span><time>12:00</time></li>
+<li><span>Drive Time News</span><time>16:00</time></li>
+</ul>
+</section>
+</main>
+<script>
+const S=[["Capital FM","98.4","The Morning Drive"],["Classic 105","105.2","Kenyan Gold"],["Citizen Radio","106.7","Habari za Asubuhi"],["Kiss 100","100.3","Breakfast Show"],["Radio Jambo","96.3","Jambo Mornings"],["Milele FM","91.8","Milele Amka"]];
+let cur=0,playing=false;
+const $=i=>document.getElementById(i);
+function draw(){
+$("freq").textContent=S[cur][1];$("name").textContent=S[cur][0];$("show").textContent=S[cur][2];
+$("presets").innerHTML=S.map((s,i)=>`<button class="p${i==cur?' on':''}" data-i="${i}"><b>${s[1]}</b><span>${s[0]}</span></button>`).join("");
+$("st").textContent=playing?"Live":"Paused";
+$("play").innerHTML=playing?"&#10074;&#10074;":"&#9654;";
+$("play").setAttribute("aria-label",playing?"Pause":"Play");
+}
+$("presets").onclick=e=>{const b=e.target.closest(".p");if(b){cur=+b.dataset.i;playing=true;draw()}};
+$("play").onclick=()=>{playing=!playing;draw()};
+$("prev").onclick=()=>{cur=(cur+S.length-1)%S.length;draw()};
+$("next").onclick=()=>{cur=(cur+1)%S.length;draw()};
+draw();
+</script>
+</body>
+</html>

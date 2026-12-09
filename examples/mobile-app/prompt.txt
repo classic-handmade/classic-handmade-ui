@@ -1,0 +1,1 @@
+Design the main screen of Dial, a mobile app for listening to Kenyan FM radio stations. It needs station presets, play/pause, volume, and what's on next.
