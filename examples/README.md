@@ -1,6 +1,6 @@
 # Examples
 
-Eighteen products from different spheres, each built twice from the same one-line prompt.
+Eighteen products from different fields, each built twice from the same one-line prompt.
 
 ![Without the skill](gallery-before.png)
 

@@ -13,13 +13,15 @@ The top image is real. Each page is the unedited first attempt of Claude Sonnet 
 
 ## What it does differently
 
-- **Variety across projects, not just within a page.** The agent picks a page structure, navigation, theme, type pairing and a signature component from the product, writes the picks down, and rejects any pick that matches the common default or the last project it built.
-- **Code a reviewer would take for a person's.** Section 5 of the skill covers comments, naming, CSS organisation, JavaScript size and how to handle a form with no backend.
-- **The classic hand-built web as the bar.** The reference is the crafted web of around 2005 to 2012: Panic, Basecamp, A List Apart, early Stripe, Apple product pages, textured app design. Printed-object metaphors (a menu card, a ticket, a ledger, a legal document, a particulars sheet) do the work that gradients do in generated UI.
-- **Content for the place the product is in.** Prices in the local currency, the way people there actually pay (M-Pesa, not "checkout"), local formats, institutions and paperwork. The examples are set in Kenya: KSh, eTIMS, KRA, Ardhisasa, Nanyuki and Kisumu.
-- **Today's AI tells, not 2023's.** Besides the purple gradient and glass cards, the skill names the quieter default current models fall into, found by running the baselines above.
-- **Small screens and accessibility as part of the craft.** Every example works from 360px, keeps its signature component on a phone, and has visible focus styles and labelled inputs.
-- **A checker you can run on your own output.** `python3 scripts/tells.py page.html styles.css App.jsx` lists every tell with its line number.
+Before writing any code, the agent picks a page structure, navigation, theme, type pairing and one signature component to suit the product. It writes the picks down and throws out any that match the common default or the last project it built. Section 5 of the skill then covers the code itself: comments, naming, how the CSS is organised, how much JavaScript, and what to do with a form that has no backend.
+
+The bar is the crafted web of roughly 2005 to 2012: Panic, Basecamp, A List Apart, early Stripe, Apple product pages, textured app design. Where generated UI reaches for a gradient, this skill reaches for a printed object: a menu card, a ticket, a ledger, a legal document, an estate agent's particulars sheet.
+
+Content is written for the place the product is in. That means the local currency, the way people there pay (M-Pesa rather than a generic checkout), and local formats, institutions and paperwork. The examples are set in Kenya, so they mention KSh, eTIMS, KRA, Ardhisasa, Nanyuki and Kisumu.
+
+The skill also lists the tells of current models. The purple gradient and glass cards are on the list, but so is the quieter default that turned up in the baselines above. Every example works down to 360px, keeps its signature component on a phone, and has visible focus styles and labelled inputs.
+
+To check your own output, run `python3 scripts/tells.py page.html styles.css App.jsx`. It prints each tell with its line number.
 
 ## How it compares
 

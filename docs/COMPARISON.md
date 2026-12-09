@@ -36,7 +36,7 @@ Each skill wins on its own checker. Hallmark iterates against `sloplint` until i
 
 **frontend-design.** Bold and varied: a mustard sign for the trattoria, a highlighter on ruled paper for pricing, lilac for the law firm. It is the closest to this skill in variety. Every page loads two Google Fonts and carries section comments.
 
-**Hallmark.** The most polished and the cleanest by its own rules, with good focus and reduced-motion handling. Despite its dealt themes, three of its four pages (pricing, law firm, dashboard) share one look: a white page, a large grotesque headline and black pill buttons. The trattoria is the exception.
+**Hallmark.** The most polished and the cleanest by its own rules, with good focus and reduced-motion handling. Hallmark deals a theme at random for each project, yet three of its four pages (pricing, law firm, dashboard) share one look: a white page, a large grotesque headline and black pill buttons. The trattoria is the exception.
 
 ## Reproduce it
 
