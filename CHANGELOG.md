@@ -57,6 +57,6 @@ First release.
 - A comparison with Anthropic's frontend-design and Together AI's Hallmark on four prompts, in [docs/COMPARISON.md](docs/COMPARISON.md).
 - `scripts/tells.py` lists AI tells in HTML, CSS and JSX by line; `scripts/check-examples.py` checks every example in CI.
 
-[1.2.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.2.0
-[1.1.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.1.0
-[1.0.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.0.0
+[1.2.0]: https://github.com/classic-handmade/classic-handmade-ui/releases/tag/v1.2.0
+[1.1.0]: https://github.com/classic-handmade/classic-handmade-ui/releases/tag/v1.1.0
+[1.0.0]: https://github.com/classic-handmade/classic-handmade-ui/releases/tag/v1.0.0
