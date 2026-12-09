@@ -23,7 +23,7 @@ The bar is the crafted web of roughly 2005 to 2012: Panic, Basecamp, A List Apar
 
 Content is written for the place the product is in. That means the local currency, the way people there pay (M-Pesa rather than a generic checkout), and local formats, institutions and paperwork. The examples are set in Kenya, so they mention KSh, eTIMS, KRA, Ardhisasa, Nanyuki and Kisumu.
 
-The skill also lists the tells of current models. The purple gradient and glass cards are on the list, but so is the quieter default that turned up in the baselines above. Every example works down to 360px, keeps its signature component on a phone, and has visible focus styles and labelled inputs.
+The skill also lists the tells of current models. The purple gradient and glass cards are on the list, but so is the quieter default that turned up in the baselines above. In a product that already has a look, it keeps that look and applies only the craft and code rules. Every example works down to 360px, keeps its signature component on a phone, and has visible focus styles and labelled inputs.
 
 To check your own output, run `python3 scripts/tells.py page.html styles.css App.jsx`. It prints each tell with its line number.
 
