@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilima Rail Component Sheet</title>
+<style>
+:root{--green:#0f5c4a;--green-d:#0a4235;--amber:#e8a317;--ink:#1c2422;--mute:#5b6764;--line:#d9dfdc;--bg:#f6f7f5;--white:#fff;--red:#b3261e;--blue:#1f5fa8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1{font-size:2rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+section{margin:40px 0}
+.sub{color:var(--mute);margin:0}
+.demo{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px}
+header.sheet{padding:32px 0 8px}
+/* nav */
+.nav{background:var(--green);color:#fff;border-radius:8px}
+.nav .in{display:flex;align-items:center;gap:24px;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.02em;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;background:var(--amber);border-radius:50% 50% 4px 4px;display:inline-block}
+.nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex:1;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;display:block}
+.nav a:hover{background:var(--green-d)}
+.nav a[aria-current]{background:var(--green-d);box-shadow:inset 0 -3px var(--amber)}
+.nav a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.crumbs{font-size:.9rem;color:var(--mute);margin-top:16px}
+.crumbs a{color:var(--blue)}
+/* buttons */
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{font:inherit;font-weight:600;border:2px solid transparent;border-radius:6px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.p{background:var(--green);color:#fff}.btn.p:hover{background:var(--green-d)}
+.btn.a{background:var(--amber);color:var(--ink)}.btn.a:hover{background:#d19410}
+.btn.o{background:transparent;border-color:var(--green);color:var(--green)}.btn.o:hover{background:#e6f0ed}
+.btn.t{background:none;color:var(--blue);text-decoration:underline;padding-inline:8px}
+.btn.sm{padding:6px 12px;font-size:.875rem}
+.btn:disabled{background:#e3e7e5;color:#8a9490;border-color:transparent;cursor:not-allowed}
+/* form */
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:start}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.field input,.field select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8a9490;border-radius:6px;background:#fff}
+.hint{font-size:.8rem;color:var(--mute);margin-top:4px}
+.field.err input{border:2px solid var(--red);background:#fdf3f2}
+.msg{color:var(--red);font-size:.85rem;margin-top:4px;font-weight:600}
+.summary{border-left:4px solid var(--red);background:#fdf3f2;padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:16px}
+.summary ul{margin:4px 0 0;padding-left:20px}
+.seg{display:flex;gap:16px;margin:16px 0}
+.seg label{display:flex;gap:6px;align-items:center}
+h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:24px 0 10px}
+h3:first-child{margin-top:0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:110px;background:linear-gradient(135deg,var(--green),#2d8a72);position:relative}
+.card .img.b{background:linear-gradient(135deg,#25405f,var(--blue))}
+.card .img.c{background:linear-gradient(135deg,#9a6a0a,var(--amber))}
+.card .img span{position:absolute;left:12px;bottom:10px;background:#fff;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700}
+.card .body{padding:16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card h4{margin:0;font-size:1.05rem}
+.card p{margin:0;color:var(--mute);font-size:.92rem;flex:1}
+.price{font-size:1.4rem;font-weight:800;color:var(--green)}.price small{font-size:.8rem;font-weight:400;color:var(--mute)}
+.fare{border-top:4px solid var(--amber)}
+/* table */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;padding:0 0 10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--green);color:#fff;font-size:.85rem}
+tbody tr:hover{background:#f0f5f3}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.ok{background:#dcf1e6;color:#0b5a32}.late{background:#fdeccb;color:#7a4d00}.can{background:#fadad7;color:#8a1a14}
+/* notices */
+.notice{display:flex;gap:12px;padding:14px 16px;border-radius:6px;border:1px solid;margin-bottom:12px}
+.notice b{display:block}
+.notice .ic{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;text-align:center;line-height:24px;font-size:.85rem}
+.n-info{background:#eaf2fb;border-color:#b6d0ec}.n-info .ic{background:var(--blue)}
+.n-warn{background:#fff6e0;border-color:#f0d28a}.n-warn .ic{background:#a86a00}
+.n-err{background:#fdf3f2;border-color:#eab5b1}.n-err .ic{background:var(--red)}
+.n-ok{background:#e9f6ee;border-color:#a9d6bc}.n-ok .ic{background:#13804a}
+/* footer */
+footer{background:#13211d;color:#d5dcd9;border-radius:8px;padding:32px 24px 20px}
+footer .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px}
+footer h5{margin:0 0 10px;color:#fff;font-size:.9rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer a{color:#d5dcd9}
+footer .legal{border-top:1px solid #2f413b;margin-top:24px;padding-top:14px;font-size:.8rem;color:#9fb0aa}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="sheet">
+<h1>Kilima Rail</h1>
+<p class="sub">Component sheet for the booking site</p>
+</header>
+
+<section>
+<h2>Navigation</h2>
+<div class="nav"><div class="in">
+<div class="logo"><i></i>Kilima Rail</div>
+<ul>
+<li><a href="#" aria-current="page">Book</a></li>
+<li><a href="#">Timetables</a></li>
+<li><a href="#">Tickets &amp; fares</a></li>
+<li><a href="#">Travel info</a></li>
+<li><a href="#">Help</a></li>
+</ul>
+<a href="#" class="btn a sm" style="color:var(--ink)">Sign in</a>
+</div></div>
+<p class="crumbs"><a href="#">Home</a> / <a href="#">Book</a> / Choose outbound</p>
+</section>
+
+<section>
+<h2>Buttons</h2>
+<div class="demo">
+<h3>Variants</h3>
+<div class="row">
+<button class="btn p">Search trains</button>
+<button class="btn a">Buy ticket</button>
+<button class="btn o">View timetable</button>
+<button class="btn t">Cancel</button>
+</div>
+<h3>Small and disabled</h3>
+<div class="row">
+<button class="btn p sm">Select</button>
+<button class="btn o sm">Details</button>
+<button class="btn p" disabled>Continue</button>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Journey search</h2>
+<div class="demo">
+<h3>Default</h3>
+<form onsubmit="return false">
+<div class="search">
+<div class="field"><label for="f1">From</label><input id="f1" value="Kilima Central" autocomplete="off"></div>
+<div class="field"><label for="t1">To</label><input id="t1" value="Marlow Bay"></div>
+<div class="field"><label for="d1">Date</label><input id="d1" type="date" value="2026-12-18"></div>
+<div class="field"><label for="p1">Passengers</label><select id="p1"><option>1 adult</option><option>2 adults</option><option>2 adults, 1 child</option></select></div>
+</div>
+<div class="seg"><label><input type="radio" name="w1" checked> One way</label><label><input type="radio" name="w1"> Return</label></div>
+<button class="btn p">Search trains</button>
+</form>
+
+<h3>Error state</h3>
+<form onsubmit="return false" novalidate>
+<div class="summary" role="alert"><b>Please fix 2 problems</b>
+<ul><li><a href="#t2">Choose a destination</a></li><li><a href="#d2">Date must be today or later</a></li></ul></div>
+<div class="search">
+<div class="field"><label for="f2">From</label><input id="f2" value="Kilima Central"></div>
+<div class="field err"><label for="t2">To</label><input id="t2" aria-invalid="true" aria-describedby="e1" placeholder="Station name"><div class="msg" id="e1">Enter a destination station.</div></div>
+<div class="field err"><label for="d2">Date</label><input id="d2" type="date" value="2026-11-02" aria-invalid="true" aria-describedby="e2"><div class="msg" id="e2">This date has already passed.</div></div>
+<div class="field"><label for="p2">Passengers</label><select id="p2"><option>1 adult</option></select><div class="hint">Up to 9 per booking</div></div>
+</div>
+<div class="seg"></div>
+<button class="btn p">Search trains</button>
+</form>
+</div>
+</section>
+
+<section>
+<h2>Cards</h2>
+<div class="cards">
+<article class="card"><div class="img"><span>Scenic</span></div><div class="body"><h4>Coast Line to Marlow Bay</h4><p>Ninety minutes along the estuary, with a daily morning and evening service.</p><a href="#" class="btn o sm" style="align-self:flex-start">See route</a></div></article>
+<article class="card"><div class="img b"><span>Offer</span></div><div class="body"><h4>Off-peak Day Return</h4><p>Travel after 09:30 on weekdays and all day at weekends.</p><div class="price">£18.40 <small>from</small></div><a href="#" class="btn p sm" style="align-self:flex-start">Book now</a></div></article>
+<article class="card fare"><div class="body"><h4>Flexi Standard</h4><p>Change your departure free up to 10 minutes before the train leaves.</p><div class="price">£32.00 <small>per adult</small></div><a href="#" class="btn a sm" style="align-self:flex-start">Select fare</a></div></article>
+</div>
+</section>
+
+<section>
+<h2>Departures</h2>
+<div class="demo tw">
+<table>
+<caption>Kilima Central, departures</caption>
+<thead><tr><th>Time</th><th>Destination</th><th>Platform</th><th>Calling at</th><th>Status</th><th><span class="sr" style="position:absolute;left:-9999px">Action</span></th></tr></thead>
+<tbody>
+<tr><td>14:05</td><td>Marlow Bay</td><td>3</td><td>Harrow Vale, Selby Cross</td><td><span class="badge ok">On time</span></td><td><button class="btn p sm">Book</button></td></tr>
+<tr><td>14:20</td><td>Ordsall</td><td>1</td><td>All stations</td><td><span class="badge late">Delayed 8 min</span></td><td><button class="btn p sm">Book</button></td></tr>
+<tr><td>14:42</td><td>Fenmouth</td><td>5</td><td>Harrow Vale, Dunmere</td><td><span class="badge can">Cancelled</span></td><td><button class="btn o sm" disabled style="opacity:.5">Book</button></td></tr>
+<tr><td>15:05</td><td>Marlow Bay</td><td>3</td><td>Harrow Vale, Selby Cross</td><td><span class="badge ok">On time</span></td><td><button class="btn p sm">Book</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Notices</h2>
+<div class="notice n-info" role="status"><span class="ic">i</span><div><b>Timetable change from 5 January</b>Evening Coast Line services will leave ten minutes later.</div></div>
+<div class="notice n-warn"><span class="ic">!</span><div><b>Delays on the Ordsall branch</b>A signalling fault is causing delays of up to 15 minutes.</div></div>
+<div class="notice n-err" role="alert"><span class="ic">x</span><div><b>No services to Fenmouth today</b>Engineering works. A replacement bus runs from Platform 5.</div></div>
+<div class="notice n-ok"><span class="ic">&#10003;</span><div><b>Booking confirmed</b>Your tickets have been emailed. Reference KR7Q2M.</div></div>
+</section>
+
+<section>
+<h2>Footer</h2>
+<footer>
+<div class="cols">
+<div><div class="logo" style="color:#fff"><i></i>Kilima Rail</div><p style="font-size:.9rem">Regional train services across the Kilima valley and coast.</p></div>
+<div><h5>Travel</h5><ul><li><a href="#">Timetables</a></li><li><a href="#">Fares</a></li><li><a href="#">Railcards</a></li></ul></div>
+<div><h5>Help</h5><ul><li><a href="#">Contact us</a></li><li><a href="#">Refunds</a></li><li><a href="#">Accessibility</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+</div>
+<div class="legal">&copy; 2026 Kilima Rail Ltd. <a href="#">Privacy</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Cookies</a></div>
+</footer>
+</section>
+</div>
+</body>
+</html>

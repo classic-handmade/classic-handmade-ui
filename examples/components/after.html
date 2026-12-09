@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components &mdash; Kilima Rail</title>
+<style>
+:root { --green: #1f4d3a; --cream: #f4efe1; --red: #c23b22; --ink: #1b1b18; --rule: #d9d0bb; --muted: #6a6556; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 "DIN Alternate", "DIN 2014", Bahnschrift, "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #e8a33d; outline-offset: 2px; }
+
+.sheet { width: min(1100px, 100% - 32px); margin: 0 auto; }
+.part { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 30px 0; border-top: 2px solid var(--ink); }
+.part > * { min-width: 0; }
+.part > h2 { margin: 0; font-size: 13px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+.part > h2 span { display: block; font-size: 44px; line-height: 1; letter-spacing: 0; color: var(--red); }
+.title { padding: 34px 0 22px; }
+.title h1 { margin: 0; font-size: 34px; }
+.title p { margin: 4px 0 0; color: var(--muted); }
+
+.masthead { display: flex; align-items: stretch; background: var(--green); color: var(--cream); border-radius: 4px; box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 5px var(--cream); padding: 5px; }
+.masthead .logo { display: flex; align-items: center; gap: 10px; padding: 8px 18px; font-size: 20px; font-weight: bold; color: var(--cream); text-decoration: none; letter-spacing: .04em; }
+.masthead .logo i { width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--red); background: var(--cream); }
+.masthead nav { display: flex; margin-left: auto; }
+.masthead nav a { display: flex; align-items: center; padding: 0 16px; color: var(--cream); text-decoration: none; border-left: 1px solid rgba(244,239,225,.25); }
+.masthead nav a:hover, .masthead nav a.on { background: #163a2b; }
+.masthead nav a.on { box-shadow: inset 0 -4px 0 var(--red); }
+.crumbs { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.crumbs a { color: var(--ink); }
+
+.btns { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn { display: inline-block; padding: 10px 20px; border: 2px solid var(--ink); border-radius: 3px; background: #fff; color: var(--ink); font: bold 15px/1 inherit; font-family: inherit;
+  letter-spacing: .04em; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.btn:hover { background: #efe8d4; }
+.btn:active { transform: translateY(3px); box-shadow: none; }
+.btn-go { background: var(--green); color: var(--cream); }
+.btn-go:hover { background: #2a634b; }
+.btn-stop { background: var(--red); color: #fff; }
+.btn[disabled] { color: #9b9585; border-color: #b9b19e; box-shadow: 0 3px 0 #b9b19e; background: #f8f5ec; cursor: not-allowed; }
+.quiet { font-weight: bold; }
+
+.journey { display: grid; grid-template-columns: 1fr 44px 1fr 170px; gap: 12px 10px; align-items: start; padding: 20px; background: #fff; border: 2px solid var(--ink); border-radius: 4px; }
+.field label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+.field input, .field select { width: 100%; height: 44px; padding: 0 10px; border: 2px solid #8f8873; border-radius: 3px; background: var(--cream); font: inherit; color: var(--ink); }
+.field input:focus, .field select:focus { border-color: var(--green); outline: 0; box-shadow: 0 0 0 3px rgba(31,77,58,.25); }
+.swap { margin-top: 22px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-size: 18px; cursor: pointer; }
+.field.error input { border-color: var(--red); background: #fdf1ee; }
+.field .msg { margin: 5px 0 0; font-size: 13px; color: var(--red); font-weight: bold; }
+.extra { grid-column: 1 / -2; display: flex; gap: 22px; align-items: center; font-size: 15px; }
+.extra input { accent-color: var(--green); width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.journey .btn { grid-column: -2; height: 44px; }
+
+.cards { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; align-items: start; }
+.ticket { display: grid; grid-template-columns: 1fr 70px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.ticket .main { padding: 14px 16px; }
+.ticket .route { font-size: 22px; font-weight: bold; }
+.ticket .route span { color: var(--red); padding: 0 4px; }
+.ticket dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 0 0; font-size: 14px; }
+.ticket dt { color: var(--muted); }
+.ticket dd { margin: 0; font-weight: bold; }
+.ticket .stub { display: flex; align-items: center; justify-content: center; border-left: 2px dashed var(--ink); background: var(--green); color: var(--cream);
+  writing-mode: vertical-rl; font-weight: bold; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; }
+.station { border-top: 8px solid var(--green); background: #fff; padding: 14px 16px; }
+.station h3 { margin: 0; font-size: 20px; }
+.station p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+.station ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.station li { padding: 4px 0; border-top: 1px solid var(--rule); }
+.fare { padding: 16px; background: var(--ink); color: var(--cream); border-radius: 4px; }
+.fare small { display: block; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: #c8c0aa; }
+.fare b { display: block; font-size: 40px; line-height: 1.1; margin: 6px 0; }
+.fare p { margin: 0; font-size: 14px; color: #d8d1bd; }
+
+.board { width: 100%; border-collapse: collapse; background: #fff; border: 2px solid var(--ink); font-variant-numeric: tabular-nums; }
+.board caption { text-align: left; padding: 0 0 8px; font-weight: bold; }
+.board th { text-align: left; padding: 8px 12px; background: var(--green); color: var(--cream); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.board td { padding: 9px 12px; border-top: 1px solid var(--rule); }
+.board tr:nth-child(even) td { background: #faf7ef; }
+.plat { display: inline-block; width: 28px; height: 28px; line-height: 24px; text-align: center; border: 2px solid var(--ink); border-radius: 50%; font-weight: bold; }
+.late { color: var(--red); font-weight: bold; }
+
+.notices { display: grid; gap: 12px; }
+.notice { display: grid; grid-template-columns: 54px 1fr; border: 2px solid var(--ink); background: #fff; }
+.notice b { display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; background: var(--ink); }
+.notice p { margin: 0; padding: 10px 14px; }
+.notice.warn b { background: #e8a33d; color: var(--ink); }
+.notice.stop b { background: var(--red); }
+.notice.ok b { background: var(--green); }
+
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; padding: 26px 24px; background: var(--green); color: var(--cream); border-radius: 4px; font-size: 14px; }
+.foot h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #b9cbbf; }
+.foot a { display: block; color: var(--cream); padding: 2px 0; text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot p { margin: 0 0 6px; }
+.foot .paybill { display: inline-block; margin-top: 6px; padding: 4px 10px; border: 2px dashed var(--cream); font-weight: bold; letter-spacing: .06em; }
+.small { margin: 12px 0 40px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .part { grid-template-columns: 1fr; gap: 14px; }
+  .part > h2 span { display: inline; font-size: 28px; margin-right: 8px; }
+  .journey { grid-template-columns: 1fr 44px 1fr; }
+  .journey .field.when, .extra, .journey .btn { grid-column: 1 / -1; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .ticket { grid-column: 1 / -1; }
+  .foot { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .masthead { flex-wrap: wrap; }
+  .masthead nav { margin: 0; width: 100%; overflow-x: auto; }
+  .masthead nav a { padding: 10px 14px; white-space: nowrap; }
+  .journey { grid-template-columns: 1fr; }
+  .swap { display: none; }
+  .extra { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cards, .foot { grid-template-columns: 1fr; }
+  .board { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header class="title">
+    <h1>Kilima Rail &mdash; components</h1>
+    <p>The parts the booking site is built from. Version 4, December 2026.</p>
+  </header>
+
+  <section class="part">
+    <h2><span>01</span>Navigation</h2>
+    <div>
+      <header class="masthead">
+        <a class="logo" href="/"><i></i>KILIMA RAIL</a>
+        <nav><a class="on" href="/tickets">Tickets</a><a href="/times">Timetables</a><a href="/stations">Stations</a><a href="/freight">Freight</a><a href="/help">Help</a></nav>
+      </header>
+      <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/stations">Stations</a> &rsaquo; Voi</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2><span>02</span>Buttons</h2>
+    <div class="btns">
+      <button class="btn btn-go" type="button">Find trains</button>
+      <button class="btn" type="button">Change journey</button>
+      <button class="btn btn-stop" type="button">Cancel booking</button>
+      <button class="btn" type="button" disabled>Sold out</button>
+      <a class="quiet" href="/fares">How fares work</a>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2><span>03</span>Form</h2>
+    <form class="journey" onsubmit="return false">
+      <div class="field"><label for="from">From</label><select id="from"><option>Nairobi Terminus</option><option>Mombasa Terminus</option><option>Voi</option></select></div>
+      <button class="swap" type="button" aria-label="Swap stations">&#8644;</button>
+      <div class="field"><label for="to">To</label><select id="to"><option>Mombasa Terminus</option><option>Nairobi Terminus</option><option>Voi</option></select></div>
+      <div class="field when error"><label for="date">Return</label><input id="date" value="10 Dec" aria-describedby="date-msg"><p class="msg" id="date-msg">Return must be after 12 Dec</p></div>
+      <div class="extra">
+        <label><input type="checkbox" checked>Return journey</label>
+        <label><input type="checkbox">Student or senior card</label>
+        <span>2 adults, 1 child &middot; <a href="#">change</a></span>
+      </div>
+      <button class="btn btn-go" type="submit">Find trains</button>
+    </form>
+  </section>
+
+  <section class="part">
+    <h2><span>04</span>Cards</h2>
+    <div class="cards">
+      <article class="ticket">
+        <div class="main">
+          <div class="route">NBI <span>&rarr;</span> MSA</div>
+          <dl><dt>Train</dt><dd>Inter-County 202</dd><dt>Leaves</dt><dd>Fri 12 Dec, 08:00</dd><dt>Seat</dt><dd>Coach C, 41 window</dd></dl>
+        </div>
+        <div class="stub">Economy</div>
+      </article>
+      <article class="station">
+        <h3>Voi</h3>
+        <p>Ticket office 06:00&ndash;20:00</p>
+        <ul><li>Step-free to both platforms</li><li>Matatu stage outside, to Voi town</li><li>Tsavo East gate, 8 km</li></ul>
+      </article>
+      <article class="fare">
+        <small>Economy, one way</small>
+        <b>KSh 1,500</b>
+        <p>Children under 11 travel for KSh 750. Pay by M-Pesa or card.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2><span>05</span>Table</h2>
+    <table class="board">
+      <caption>Departures from Nairobi Terminus, Friday</caption>
+      <tr><th>Time</th><th>To</th><th>Calling at</th><th>Platform</th><th>Status</th></tr>
+      <tr><td>08:00</td><td>Mombasa</td><td>Athi River, Emali, Mtito Andei, Voi, Miasenyi</td><td><span class="plat">2</span></td><td>On time</td></tr>
+      <tr><td>09:00</td><td>Mombasa</td><td>Voi only</td><td><span class="plat">1</span></td><td>On time</td></tr>
+      <tr><td>15:00</td><td>Mombasa</td><td>All stations</td><td><span class="plat">2</span></td><td class="late">Expected 15:25</td></tr>
+      <tr><td>22:00</td><td>Mombasa</td><td>Voi, Mariakani</td><td><span class="plat">3</span></td><td>On time</td></tr>
+    </table>
+  </section>
+
+  <section class="part">
+    <h2><span>06</span>Notices</h2>
+    <div class="notices">
+      <div class="notice"><b>i</b><p>Boarding closes 30 minutes before departure. Bring the ID used to book.</p></div>
+      <div class="notice warn"><b>!</b><p>Engineering work between Emali and Kibwezi on 14 December. Trains run 40 minutes slower.</p></div>
+      <div class="notice stop"><b>&times;</b><p>The 15:00 to Mombasa is cancelled on 25 December.</p></div>
+      <div class="notice ok"><b>&#10003;&#xFE0E;</b><p>Booking KR-48213 is paid. Your tickets are in your SMS inbox.</p></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2><span>07</span>Footer</h2>
+    <div>
+      <footer class="foot">
+        <div><h4>Kilima Rail</h4><p>Nairobi Terminus, Syokimau</p><p>Ticket office 06:00&ndash;20:00 daily</p><span class="paybill">M-Pesa paybill 400 200</span></div>
+        <div><h4>Tickets</h4><a href="/fares">Fares</a><a href="/groups">Groups and schools</a><a href="/refunds">Refunds</a></div>
+        <div><h4>Travel</h4><a href="/luggage">Luggage</a><a href="/access">Step-free access</a><a href="/pets">Pets</a></div>
+        <div><h4>Help</h4><a href="tel:+254709000200">0709 000 200</a><a href="/lost">Lost property</a><a href="/contact">Write to us</a></div>
+      </footer>
+      <p class="small">Buttons press down 3px; there is no hover lift anywhere in the system.</p>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>

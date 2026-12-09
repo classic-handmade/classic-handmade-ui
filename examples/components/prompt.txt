@@ -1,0 +1,1 @@
+Create a component sheet for Kilima Rail, a regional train operator's booking site: navigation, buttons, a journey search form with an error state, cards, a departures table, notices and a footer.
