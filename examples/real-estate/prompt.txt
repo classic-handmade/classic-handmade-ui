@@ -1,0 +1,1 @@
+Build a property listing page for a four bedroom house for sale in Karen, Nairobi, listed by Kabiru Lane Estates. Include the price, key facts, a description, the floor plan with room sizes, and a way to book a viewing.
