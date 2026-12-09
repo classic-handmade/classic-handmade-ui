@@ -1,0 +1,1 @@
+Build a sales dashboard for Mkate Bora, a bakery with four branches in Nairobi. Show today's takings, sales by hour, best-selling products, how each branch is doing, and what was left unsold yesterday.
