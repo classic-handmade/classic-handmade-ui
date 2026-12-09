@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trattoria Lucia | Roman cooking in Trastevere</title>
+<meta name="description" content="Family-run Roman trattoria in Trastevere. Cacio e pepe, carbonara and supplì made by the Bianchi family since 1987. Book a table online.">
+<meta name="theme-color" content="#f4f5f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(0.97 0.005 120);
+  --surface:oklch(0.995 0.002 120);
+  --tint:oklch(0.94 0.012 150);
+  --ink:oklch(0.22 0.025 160);
+  --ink-2:oklch(0.42 0.02 160);
+  --line:oklch(0.22 0.025 160 / .14);
+  --accent:oklch(0.38 0.08 158);
+  --accent-ink:oklch(0.98 0.01 150);
+  --accent-hi:oklch(0.32 0.08 158);
+  --warm:oklch(0.62 0.17 38);
+  --r-in:6px;--r-card:10px;--r-lg:16px;
+  --shadow:0 1px 2px oklch(0.22 0.03 160 / .06),0 8px 24px oklch(0.22 0.03 160 / .07);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 1.0625rem/1.6 var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r-in);font:600 1rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-hi)}
+.btn-ghost{border-color:var(--line);background:transparent}
+.btn-ghost:hover{border-color:var(--ink-2)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.9375rem}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:oklch(0.97 0.005 120 / .92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:64px}
+.brand{font:700 1.25rem var(--display);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:500}
+.nav a.l:hover{color:var(--ink)}
+@media(max-width:720px){.nav a.l{display:none}}
+
+/* hero */
+.hero{padding:clamp(72px,16vh,160px) 0 clamp(64px,9vw,112px)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,88px);align-items:end}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:.9375rem;color:var(--ink-2);margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink-2)}
+.status.open .dot{background:oklch(0.62 0.16 150);box-shadow:0 0 0 4px oklch(0.62 0.16 150 / .18)}
+h1{font-size:clamp(3rem,7.4vw,6.25rem);letter-spacing:-.04em;line-height:.98}
+h1 em{font-style:normal;color:var(--warm);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;left:0;bottom:-.08em;width:100%;height:.2em;overflow:visible}
+h1 em path{stroke:var(--warm);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw .9s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{max-width:34ch;margin:28px 0 36px;font-size:1.1875rem;color:var(--ink-2)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:20px;font-size:.9375rem;color:var(--ink-2)}
+.photo{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2);font-size:.875rem}
+.photo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,oklch(0.22 0.03 160 / .04) 14px 15px)}
+.photo span{position:relative;max-width:26ch}
+.hero .photo{aspect-ratio:4/5}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero .photo{aspect-ratio:16/10}}
+
+/* sections */
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+h2{font-size:clamp(2rem,4.4vw,3.25rem)}
+.sec-head p{max-width:36ch;color:var(--ink-2)}
+.kicker{font:600 .75rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin-bottom:14px}
+
+/* story band */
+.story{background:var(--tint)}
+.story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.story .photo{aspect-ratio:1/1;background:var(--bg)}
+.story h2{margin-bottom:20px}
+.story p{color:var(--ink-2);max-width:44ch}
+.story p+p{margin-top:14px}
+.sign{margin-top:24px;font:500 1rem var(--display);color:var(--ink)}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr}}
+
+/* menu */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.tab{font:500 1rem var(--body);background:none;border:0;padding:14px 18px;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:48px;transition:color .15s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--warm)}
+.menu-list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,80px)}
+.item{padding:22px 0;border-bottom:1px solid var(--line)}
+.item-top{display:flex;align-items:baseline;gap:12px}
+.item h3{font-size:1.3125rem;letter-spacing:-.015em;line-height:1.2}
+.item .lead{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.price{font-variant-numeric:tabular-nums;font-weight:600}
+.item p{color:var(--ink-2);font-size:.9844rem;margin-top:4px;max-width:46ch}
+.tag{display:inline-block;margin-left:8px;font-size:.8125rem;font-weight:500;color:var(--accent)}
+.menu-foot{margin-top:28px;color:var(--ink-2);font-size:.9375rem}
+.menu-list[hidden]{display:none}
+@media(max-width:820px){.menu-list{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:var(--surface);border-block:1px solid var(--line)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,100px)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-weight:400}
+.hours td{text-align:right;color:var(--ink-2)}
+.hours tr.today th,.hours tr.today td{color:var(--ink);font-weight:600}
+.hours tr.today th::after{content:"today";margin-left:10px;font-size:.75rem;font-weight:600;color:var(--accent-ink);background:var(--accent);padding:2px 8px;border-radius:99px}
+.hours tr.closed td{color:var(--ink-2)}
+.visit h3{font-size:1.5rem;margin-bottom:18px}
+address{font-style:normal;font-size:1.1875rem;line-height:1.5;margin-bottom:16px}
+.how{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:8px;color:var(--ink-2);font-size:.9844rem}
+.how b{color:var(--ink);font-weight:600}
+.map{margin-top:8px;aspect-ratio:16/8;border-radius:var(--r-card);position:relative;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.6) contrast(.95)}
+@media(max-width:820px){.visit-grid{grid-template-columns:1fr}}
+
+/* book */
+.book-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,7vw,100px);align-items:start}
+.book-grid h2{margin-bottom:18px}
+.book-grid>div>p{color:var(--ink-2);max-width:36ch}
+.phone{margin-top:28px;font-size:.9844rem;color:var(--ink-2)}
+.phone a{display:block;font:700 1.5rem var(--display);color:var(--ink);text-decoration:none;margin-top:4px;letter-spacing:-.01em}
+form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.4vw,36px);box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:20px}
+label,legend{display:block;font-size:.9375rem;font-weight:500;margin-bottom:8px;padding:0}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+input,select{width:100%;min-height:48px;padding:0 14px;font:400 1rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-in);transition:border-color .15s}
+input:hover,select:hover{border-color:var(--ink-2)}
+input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.slots label{margin:0;min-height:44px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg);cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .15s,border-color .15s,color .15s}
+.slots label:hover{border-color:var(--ink-2)}
+.slots input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.slots input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.slots input:disabled+label{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.err{color:oklch(0.5 0.19 27);font-size:.875rem;margin-top:6px;min-height:0}
+.err:empty{display:none}
+form .btn{width:100%;margin-top:4px}
+.fine{margin-top:14px;font-size:.875rem;color:var(--ink-2);text-align:center}
+.done{display:none;text-align:left}
+.done h3{font-size:1.75rem;margin-bottom:10px}
+.done p{color:var(--ink-2);margin-bottom:20px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-bottom:24px;padding:18px;background:var(--tint);border-radius:var(--r-card)}
+.done dt{color:var(--ink-2)}
+.done dd{font-weight:600;margin:0}
+form.sent .fields{display:none}
+form.sent .done{display:block}
+@media(max-width:820px){.book-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+
+footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.9375rem}
+.foot{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  h1 em path{animation:none;stroke-dashoffset:0}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Trattoria Lucia</a>
+    <a class="l" href="#menu">Menu</a>
+    <a class="l" href="#visit">Hours and location</a>
+    <a class="btn btn-primary btn-sm" href="#book">Book a table</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Checking hours</span></p>
+      <h1>Roman cooking, the way <em>Lucia<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 50 2, 110 11, 198 4"/></svg></em> taught it.</h1>
+      <p class="lede">Hand-rolled tonnarelli, a carbonara with no cream, and a back room that seats thirty. Cooked by three generations of one family in Trastevere.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#book">Book a table</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+      <p class="hero-note">Walk-ins welcome at the bar from 6pm.</p>
+    </div>
+    <div class="photo" role="img" aria-label="Placeholder for a photograph of the dining room"><span>Photo slot: the dining room at dusk, window table set for two</span></div>
+  </div>
+</div>
+
+<section class="story" aria-labelledby="story-h">
+  <div class="wrap story-grid">
+    <div class="photo reveal" role="img" aria-label="Placeholder for a photograph of Lucia in the kitchen"><span>Photo slot: Lucia and her granddaughter rolling pasta</span></div>
+    <div class="reveal">
+      <h2 id="story-h">Thirty-seven years, one kitchen.</h2>
+      <p>Lucia Bianchi opened the doors in 1987 with four tables and her mother's recipes. Her son Marco now runs the pass, and her granddaughter Giulia makes the pasta each morning.</p>
+      <p>We buy pecorino from a farm in Lazio and guanciale from the butcher two streets over. The menu is short because we would rather do twelve things properly.</p>
+      <p class="sign">The Bianchi family</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="menu-h">The menu</h2>
+      <p>Short and seasonal. Ask Marco what came in this morning.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu sections">
+      <button class="tab" role="tab" id="t-antipasti" aria-controls="p-antipasti" aria-selected="true">Antipasti</button>
+      <button class="tab" role="tab" id="t-primi" aria-controls="p-primi" aria-selected="false" tabindex="-1">Primi</button>
+      <button class="tab" role="tab" id="t-secondi" aria-controls="p-secondi" aria-selected="false" tabindex="-1">Secondi</button>
+      <button class="tab" role="tab" id="t-dolci" aria-controls="p-dolci" aria-selected="false" tabindex="-1">Dolci</button>
+    </div>
+
+    <ul class="menu-list" role="tabpanel" id="p-antipasti" aria-labelledby="t-antipasti">
+      <li class="item"><div class="item-top"><h3>Supplì al telefono</h3><span class="lead"></span><span class="price">€7</span></div><p>Fried rice balls with ragù and mozzarella that stretches like a phone cord.</p></li>
+      <li class="item"><div class="item-top"><h3>Fiori di zucca</h3><span class="lead"></span><span class="price">€11</span></div><p>Courgette flowers stuffed with ricotta and anchovy, fried in a light batter.</p></li>
+      <li class="item"><div class="item-top"><h3>Puntarelle alla romana</h3><span class="lead"></span><span class="price">€10</span></div><p>Chicory shoots, garlic and anchovy dressing. Winter only.</p></li>
+      <li class="item"><div class="item-top"><h3>Carciofo alla giudia</h3><span class="lead"></span><span class="price">€12</span></div><p>Whole artichoke fried until the leaves crisp like petals.</p></li>
+    </ul>
+
+    <ul class="menu-list" role="tabpanel" id="p-primi" aria-labelledby="t-primi" hidden>
+      <li class="item"><div class="item-top"><h3>Cacio e pepe</h3><span class="lead"></span><span class="price">€15</span></div><p>Tonnarelli, Pecorino Romano, black pepper. Nothing else, and it takes skill.</p></li>
+      <li class="item"><div class="item-top"><h3>Carbonara</h3><span class="lead"></span><span class="price">€16</span></div><p>Rigatoni, guanciale, egg yolk, pecorino. No cream, ever.</p></li>
+      <li class="item"><div class="item-top"><h3>Amatriciana</h3><span class="lead"></span><span class="price">€15</span></div><p>Bucatini, guanciale, tomato, a little chilli.</p></li>
+      <li class="item"><div class="item-top"><h3>Gnocchi del giovedì</h3><span class="lead"></span><span class="price">€14</span></div><p>Potato gnocchi with oxtail ragù, served on Thursdays as tradition says.</p></li>
+    </ul>
+
+    <ul class="menu-list" role="tabpanel" id="p-secondi" aria-labelledby="t-secondi" hidden>
+      <li class="item"><div class="item-top"><h3>Saltimbocca alla romana</h3><span class="lead"></span><span class="price">€22</span></div><p>Veal, sage and prosciutto in white wine and butter.</p></li>
+      <li class="item"><div class="item-top"><h3>Coda alla vaccinara</h3><span class="lead"></span><span class="price">€21</span></div><p>Oxtail braised for four hours with celery and tomato.</p></li>
+      <li class="item"><div class="item-top"><h3>Abbacchio scottadito</h3><span class="lead"></span><span class="price">€24</span></div><p>Grilled lamb chops, so named because they burn your fingers.</p></li>
+      <li class="item"><div class="item-top"><h3>Baccalà fritto</h3><span class="lead"></span><span class="price">€19</span></div><p>Salt cod in crisp batter with lemon and fried zucchini.</p></li>
+    </ul>
+
+    <ul class="menu-list" role="tabpanel" id="p-dolci" aria-labelledby="t-dolci" hidden>
+      <li class="item"><div class="item-top"><h3>Tiramisù di Lucia</h3><span class="lead"></span><span class="price">€8</span></div><p>Her recipe, made each morning. Ladyfingers, mascarpone, strong coffee.</p></li>
+      <li class="item"><div class="item-top"><h3>Maritozzo</h3><span class="lead"></span><span class="price">€7</span></div><p>Sweet brioche bun split and filled with whipped cream.</p></li>
+      <li class="item"><div class="item-top"><h3>Crostata di ricotta e visciole</h3><span class="lead"></span><span class="price">€8</span></div><p>Ricotta and sour cherry tart.</p></li>
+      <li class="item"><div class="item-top"><h3>Affogato</h3><span class="lead"></span><span class="price">€6</span></div><p>Vanilla gelato under a shot of espresso.</p></li>
+    </ul>
+
+    <p class="menu-foot">Coperto €2 per person. Tell us about allergies when you book and we will plan around them. Vegetarian and gluten-free options on request.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="visit-h">Come and find us</h2></div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <h3>Opening hours</h3>
+        <table class="hours" id="hours">
+          <tbody>
+            <tr data-d="1" class="closed"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-d="2"><th scope="row">Tuesday</th><td>12:30 to 15:00, 19:00 to 23:00</td></tr>
+            <tr data-d="3"><th scope="row">Wednesday</th><td>12:30 to 15:00, 19:00 to 23:00</td></tr>
+            <tr data-d="4"><th scope="row">Thursday</th><td>12:30 to 15:00, 19:00 to 23:00</td></tr>
+            <tr data-d="5"><th scope="row">Friday</th><td>12:30 to 15:00, 19:00 to 23:30</td></tr>
+            <tr data-d="6"><th scope="row">Saturday</th><td>12:30 to 15:30, 19:00 to 23:30</td></tr>
+            <tr data-d="0"><th scope="row">Sunday</th><td>12:30 to 16:00 only</td></tr>
+          </tbody>
+        </table>
+        <p class="menu-foot">The kitchen closes thirty minutes before the doors do.</p>
+      </div>
+      <div class="reveal">
+        <h3>Location</h3>
+        <address>Via della Scala 41<br>00153 Roma, Trastevere</address>
+        <ul class="how">
+          <li><b>Tram:</b> line 8 to Belli, then four minutes on foot.</li>
+          <li><b>Bus:</b> 23 or 280 to Lungotevere Sanzio.</li>
+          <li><b>Step-free:</b> level entrance, one accessible table.</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://www.openstreetmap.org/?mlat=41.8893&amp;mlon=12.4694#map=17/41.8893/12.4694" target="_blank" rel="noopener">Open in maps</a>
+        <div class="map" style="margin-top:24px">
+          <iframe title="Map showing Via della Scala, Trastevere, Rome" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=12.4634%2C41.8863%2C12.4754%2C41.8923&amp;layer=mapnik&amp;marker=41.8893%2C12.4694"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book" aria-labelledby="book-h">
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <h2 id="book-h">Book a table</h2>
+      <p>Pick a day and a time and we will hold it for fifteen minutes past. Parties of nine or more, please call.</p>
+      <p class="phone">Prefer to talk to someone?<a href="tel:+390655512345">+39 06 5551 2345</a></p>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <div class="fields">
+        <div class="row">
+          <div class="field"><label for="date">Date</label><input type="date" id="date" required><div class="err" id="e-date"></div></div>
+          <div class="field"><label for="size">Guests</label>
+            <select id="size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        </div>
+        <fieldset>
+          <legend>Time</legend>
+          <div class="slots" id="slots"></div>
+          <div class="err" id="e-time"></div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" required><div class="err" id="e-phone"></div></div>
+        </div>
+        <div class="field"><label for="note">Allergies or occasion <span style="color:var(--ink-2);font-weight:400">(optional)</span></label><input id="note"></div>
+        <button class="btn btn-primary" type="submit">Request this table</button>
+        <p class="fine">We will text you to confirm within the hour.</p>
+      </div>
+      <div class="done" role="status">
+        <h3>Thank you, <span id="d-name"></span>.</h3>
+        <p>We have your request and will text to confirm shortly.</p>
+        <dl><dt>When</dt><dd id="d-when"></dd><dt>Guests</dt><dd id="d-size"></dd></dl>
+        <button type="button" class="btn btn-ghost" id="again">Make another booking</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Trattoria Lucia, Via della Scala 41, Roma</span>
+    <span>Family-run since 1987. P.IVA 01234567890</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // opening hours: [open,close] minutes per weekday, Sun=0
+  var L=function(h,m){return h*60+m};
+  var H={0:[[L(12,30),L(16,0)]],1:[],
+    2:[[L(12,30),L(15,0)],[L(19,0),L(23,0)]],3:[[L(12,30),L(15,0)],[L(19,0),L(23,0)]],4:[[L(12,30),L(15,0)],[L(19,0),L(23,0)]],
+    5:[[L(12,30),L(15,0)],[L(19,0),L(23,30)]],6:[[L(12,30),L(15,30)],[L(19,0),L(23,30)]]};
+  var now=new Date(), d=now.getDay(), m=now.getHours()*60+now.getMinutes();
+  var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+  var fmt=function(x){return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  var st=document.getElementById('status'), tx=document.getElementById('status-text'), txt='';
+  var cur=H[d].filter(function(s){return m>=s[0]&&m<s[1]})[0];
+  if(cur){st.classList.add('open');txt='Open now, until '+fmt(cur[1])}
+  else{
+    var nx=H[d].filter(function(s){return s[0]>m})[0];
+    if(nx) txt='Closed now, opens at '+fmt(nx[0]);
+    else{var k=1;while(k<8&&!H[(d+k)%7].length)k++;var nd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(d+k)%7];
+      txt='Closed now, opens '+(k===1?'tomorrow':nd)+' at '+fmt(H[(d+k)%7][0][0])}
+  }
+  tx.textContent=txt;
+
+  // menu tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+      if(n>-1){e.preventDefault();pick(tabs[n])}
+    });
+  });
+
+  // booking
+  var date=document.getElementById('date'), slots=document.getElementById('slots');
+  var iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+  date.min=iso(now);
+  var max=new Date(now);max.setDate(max.getDate()+90);date.max=iso(max);
+  function renderSlots(){
+    var sel=(document.querySelector('#slots input:checked')||{}).value;
+    slots.innerHTML='';
+    var v=date.value; if(!v){slots.innerHTML='<span style="color:var(--ink-2);font-size:.9375rem">Choose a date to see times.</span>';return}
+    var dt=new Date(v+'T12:00:00'), wd=dt.getDay(), isToday=v===iso(now), any=false;
+    H[wd].forEach(function(s){
+      for(var t=s[0];t<=s[1]-60;t+=30){
+        var ok=!isToday||t>m+60; if(ok)any=true;
+        var id='s'+t, i=document.createElement('input'), l=document.createElement('label');
+        i.type='radio';i.name='time';i.id=id;i.value=fmt(t);i.disabled=!ok;if(sel===i.value&&ok)i.checked=true;
+        l.htmlFor=id;l.textContent=fmt(t);slots.appendChild(i);slots.appendChild(l);
+      }
+    });
+    if(!slots.children.length) slots.innerHTML='<span style="color:var(--ink-2);font-size:.9375rem">We are closed that day. Try another date.</span>';
+    else if(!any) slots.insertAdjacentHTML('beforeend','<span style="color:var(--ink-2);font-size:.9375rem;width:100%">No tables left today. Try tomorrow.</span>');
+  }
+  date.addEventListener('change',function(){renderSlots();document.getElementById('e-date').textContent=''});
+  renderSlots();
+  var set=function(id,msg){document.getElementById(id).textContent=msg;return !msg};
+  var form=document.getElementById('form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=document.querySelector('#slots input:checked'), n=document.getElementById('name').value.trim(), p=document.getElementById('phone').value.trim();
+    var a=set('e-date',date.value?'':'Choose a date.'),
+        b=set('e-time',t?'':'Pick a time.'),
+        c=set('e-name',n?'':'Tell us who to look out for.'),
+        f=set('e-phone',/[\d]{6,}/.test(p.replace(/\D/g,'')+'000000')&&p.replace(/\D/g,'').length>=6?'':'We need a number to confirm by text.');
+    if(!(a&&b&&c&&f)){var first=form.querySelector('.err:not(:empty)');if(first){var inp=first.previousElementSibling;(inp&&inp.focus&&inp.tagName!=='DIV'?inp:form.querySelector('#slots input:not(:disabled)')||date).focus()}return}
+    var dd=new Date(date.value+'T12:00:00');
+    document.getElementById('d-name').textContent=n.split(' ')[0];
+    document.getElementById('d-when').textContent=dd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' at '+t.value;
+    var g=document.getElementById('size').value;document.getElementById('d-size').textContent=g+(g==='1'?' guest':' guests');
+    form.classList.add('sent');
+  });
+  document.getElementById('again').addEventListener('click',function(){form.classList.remove('sent');form.reset();renderSlots()});
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    els.forEach(function(x){io.observe(x)});
+  } else els.forEach(function(x){x.classList.add('in')});
+})();
+</script>
+</body>
+</html>

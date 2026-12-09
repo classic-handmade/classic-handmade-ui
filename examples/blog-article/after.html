@@ -3,78 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The rains came late &mdash; The Long Field</title>
+<title>Waiting on the Rain in Trans Nzoia &middot; The Long Field</title>
 <style>
-body { margin: 0; background: #fff; color: #222; font: 20px/1.65 "Iowan Old Style", "Baskerville", "GFS Baskerville", "Crimson Text", Georgia, serif; }
-a { color: #7d1f1f; text-decoration-color: rgba(125,31,31,.35); text-underline-offset: 3px; }
-a:hover { text-decoration-color: #7d1f1f; }
-a:focus-visible { outline: 2px solid #7d1f1f; outline-offset: 3px; }
-
-.flag { border-bottom: 1px solid #222; text-align: center; padding: 20px 0 10px; }
-.flag a { color: #222; text-decoration: none; font: italic 30px/1 "GFS Baskerville", Baskerville, Georgia, serif; }
-.flag nav { margin-top: 10px; font: 12px "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
-.flag nav a { font: inherit; margin: 0 12px; }
-.flag:after { content: ""; display: block; width: 100%; border-bottom: 3px solid #222; margin-top: 10px; position: relative; top: 14px; }
-
-article { max-width: 660px; margin: 48px auto 60px; padding: 0 20px; }
-.kicker { font: 12px "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #7d1f1f; margin: 0; }
-h1 { font-size: 50px; line-height: 1.05; font-weight: normal; margin: 10px 0 14px; }
-.dek { font-style: italic; font-size: 23px; line-height: 1.45; color: #555; margin: 0 0 18px; }
-.byline { font: 14px "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; color: #666; padding-bottom: 22px; border-bottom: 1px solid #ddd; margin: 0 0 26px; }
-.byline b { color: #222; letter-spacing: .04em; }
-
-article p { margin: 0 0 20px; }
-.first:first-letter { float: left; font-size: 92px; line-height: .78; padding: 8px 10px 0 0; color: #7d1f1f; }
-.first:first-line { font-variant: small-caps; letter-spacing: .04em; }
-
-.pull { margin: 34px -90px 34px 120px; padding: 0 0 0 26px; border-left: 3px solid #7d1f1f; font-size: 28px; line-height: 1.35; font-style: italic; color: #333; }
-
-figure { margin: 34px -120px; }
-.photo { height: 270px; background: linear-gradient(180deg, #c9b99a 0%, #b8a27a 55%, #6d6a3e 56%, #4f5130 100%); position: relative; }
-.photo:after { content: "Photo: maize fields outside Kitale, November"; position: absolute; left: 14px; bottom: 10px; font: 12px "Helvetica Neue", Arial, sans-serif; color: rgba(255,255,255,.85); }
-figcaption { max-width: 660px; margin: 8px auto 0; font: 14px/1.5 "Gill Sans", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; color: #666; }
-
-@media (max-width: 960px) {
-  .pull { margin: 30px 0; }
-  figure { margin: 30px -20px; }
-  figcaption { padding: 0 20px; }
+:root {
+  --soil: #1e1812;
+  --soil-2: #2a2219;
+  --line: #4a3d2c;
+  --ink: #ebe0c8;
+  --muted: #b8aa8e;
+  --maize: #e3a62a;
+  --rain: #8fb8bc;
+  --clay: #c2663a;
+  --slab: Rockwell, "Roboto Slab", "Courier New", Georgia, serif;
+  --text: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", "Segoe UI", sans-serif;
 }
-@media (max-width: 600px) {
-  body { font-size: 18px; }
-  h1 { font-size: 36px; }
-  .dek { font-size: 20px; }
-  .pull { font-size: 23px; }
-  .flag nav a { margin: 0 6px; letter-spacing: .12em; }
-  .photo { height: 200px; }
+* { box-sizing: border-box; }
+html { background: var(--soil); }
+body {
+  margin: 0; color: var(--ink); font: 17px/1.65 var(--text);
+  background:
+    radial-gradient(rgba(255,255,255,.025) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--soil);
+}
+a { color: var(--maize); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--maize); outline-offset: 3px; }
+.wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+
+.masthead { border-bottom: 3px double var(--line); padding: 26px 0 0; text-align: center; }
+.masthead .name { font: 700 clamp(34px, 7vw, 62px)/1 var(--slab); letter-spacing: .01em; margin: 0; }
+.masthead .name a { color: var(--ink); text-decoration: none; }
+.masthead .name span { color: var(--maize); }
+.tagline { margin: 8px 0 18px; font-style: italic; color: var(--muted); }
+.masthead nav { display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid var(--line); }
+.masthead nav a {
+  padding: 11px 16px; min-height: 40px; color: var(--ink); text-decoration: none;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+}
+.masthead nav a:hover, .masthead nav a[aria-current] { color: var(--maize); box-shadow: inset 0 -3px var(--maize); }
+
+.opener { padding: 52px 0 30px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+.dateline { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); margin: 0; font-weight: 700; }
+.dateline b { color: var(--maize); }
+h1 { font: 700 clamp(36px, 7.2vw, 76px)/1.02 var(--slab); margin: 0; max-width: 15ch; overflow-wrap: break-word; }
+.standfirst { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.45; color: var(--muted); max-width: 40em; margin: 6px 0 0; }
+.byline { margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.byline strong { color: var(--ink); }
+
+.plate { margin: 10px 0 0; }
+.plate .photo {
+  height: clamp(190px, 34vw, 380px); border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, #6d7f84 0%, #8a9a98 34%, #50422f 34.2%, #3a2f21 100%);
+  position: relative; overflow: hidden;
+}
+.plate .photo::before {
+  content: ""; position: absolute; inset: 34% 0 0 0;
+  background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(0,0,0,.28) 22px 26px, transparent 26px 60px);
+  transform: perspective(300px) rotateX(38deg); transform-origin: top;
+}
+.plate .photo span {
+  position: absolute; left: 12px; bottom: 10px; font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; background: var(--soil); padding: 3px 8px; color: var(--muted);
+}
+figcaption { font-size: 14px; color: var(--muted); padding-top: 9px; max-width: 60em; }
+
+.piece { display: grid; grid-template-columns: minmax(0, 680px) 260px; gap: 0 64px; padding: 36px 0 20px; justify-content: space-between; }
+.body p { margin: 0 0 1.15em; }
+.body > p:first-of-type::first-letter {
+  font: 700 5.2em/.8 var(--slab); float: left; color: var(--maize); padding: 6px 12px 0 0;
+}
+.body h2 { font: 700 28px/1.2 var(--slab); margin: 1.9em 0 .6em; }
+.body h2::before { content: ""; display: block; width: 44px; border-top: 4px solid var(--clay); margin-bottom: 14px; }
+blockquote.pull {
+  margin: 1.8em 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--maize);
+  font: italic 400 clamp(22px, 3vw, 28px)/1.35 var(--slab); color: var(--ink);
+}
+blockquote.pull cite { display: block; margin-top: 10px; font: normal 13px var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.margin { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.margin .note { border-top: 3px solid var(--clay); padding: 12px 0 22px; position: sticky; top: 16px; }
+.margin h3 { font: 700 12px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin: 0 0 10px; }
+.margin dl { margin: 0; }
+.margin dt { color: var(--maize); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 22px; font-family: var(--slab); line-height: 1.1; margin-top: 14px; }
+.margin dd { margin: 2px 0 0; }
+
+.gauge { margin: 2.2em 0; border: 1px solid var(--line); background: var(--soil-2); padding: 18px 18px 16px; box-shadow: inset 0 0 0 4px var(--soil-2), inset 0 0 0 5px var(--line); }
+.gauge h3 { font: 700 20px/1.2 var(--slab); margin: 0 0 4px; }
+.gauge .sub { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+.weeks { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; height: 190px; border-bottom: 2px solid var(--ink); background:
+  repeating-linear-gradient(to top, transparent 0 46px, rgba(235,224,200,.14) 46px 47px); }
+.week { position: relative; border: 0; padding: 0; background: none; cursor: pointer; min-width: 0; min-height: 40px; font: inherit; color: inherit; }
+.week .bar { position: absolute; left: 14%; right: 14%; bottom: 0; background: var(--rain); transition: background .12s; }
+.week .norm { position: absolute; left: 0; right: 0; height: 0; border-top: 3px solid var(--maize); }
+.week:hover .bar, .week[aria-pressed="true"] .bar { background: #c4e2e4; }
+.week[aria-pressed="true"] { background: rgba(227,166,42,.16); }
+.months { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.months span { grid-column: span 4; border-left: 1px solid var(--line); padding-left: 5px; }
+.months span:first-child { grid-column: span 5; }
+.months span:last-child { grid-column: span 4; }
+.readout { margin: 16px 0 0; min-height: 3.1em; font-size: 15.5px; border-top: 1px dotted var(--line); padding-top: 12px; }
+.readout b { font-family: var(--slab); color: var(--rain); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .k-rain { width: 14px; height: 14px; background: var(--rain); }
+.key .k-norm { width: 18px; border-top: 3px solid var(--maize); }
+.gauge details { margin-top: 14px; font-size: 14px; }
+.gauge summary { cursor: pointer; color: var(--maize); min-height: 40px; display: flex; align-items: center; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums lining-nums; font-size: 14px; min-width: 420px; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+
+.signoff { margin: 3em 0 0; padding-top: 18px; border-top: 3px double var(--line); font-size: 15px; color: var(--muted); }
+.signoff em { color: var(--ink); }
+
+.more { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.more h2 { grid-column: 1 / -1; font: 700 13px var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+.more a { display: block; text-decoration: none; color: var(--ink); padding: 14px 0; border-top: 1px solid var(--line); }
+.more a:hover strong { text-decoration: underline; text-decoration-color: var(--maize); text-decoration-thickness: 3px; }
+.more strong { display: block; font: 700 20px/1.25 var(--slab); }
+.more small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+
+footer { border-top: 3px double var(--line); margin-top: 30px; padding: 24px 0 40px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; }
+
+@media (max-width: 860px) {
+  .piece { grid-template-columns: minmax(0, 1fr); }
+  .margin { order: -1; margin-bottom: 26px; }
+  .margin .note { position: static; padding-bottom: 8px; }
+  .margin dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .more { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  body { font-size: 16.5px; }
+  .gauge { padding: 14px 10px; }
+  .masthead nav a { padding: 11px 10px; letter-spacing: .08em; }
+  .margin dl { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week .bar { transition: background .12s, height .3s; }
 }
 </style>
 </head>
 <body>
 
-<header class="flag">
-  <a href="/">The Long Field</a>
-  <nav><a href="/essays">Essays</a><a href="/dispatches">Dispatches</a><a href="/archive">Archive</a><a href="/subscribe">Subscribe</a></nav>
+<header class="masthead">
+  <div class="wrap">
+    <p class="name"><a href="#">The Long <span>Field</span></a></p>
+    <p class="tagline">Slow reporting from the places food comes from</p>
+    <nav aria-label="Sections">
+      <a href="#" aria-current="page">Dispatches</a>
+      <a href="#">Essays</a>
+      <a href="#">Field Notes</a>
+      <a href="#">Archive</a>
+      <a href="#">About</a>
+    </nav>
+  </div>
 </header>
 
-<article>
-  <p class="kicker">Dispatch &middot; Trans Nzoia</p>
-  <h1>The rains came late, and then all at once</h1>
-  <p class="dek">For maize farmers in the north rift, this season was decided in eleven days in November.</p>
-  <p class="byline">By <b>NJERI MWANGI</b> &middot; 9 December 2026 &middot; 12 minute read</p>
+<main class="wrap">
+  <article>
+    <div class="opener">
+      <p class="dateline">Dispatch No. 41 &middot; <b>Kitale, Trans Nzoia</b> &middot; 2 May 2026</p>
+      <h1>The rain that kept the planters waiting</h1>
+      <p class="standfirst">In Kenya&rsquo;s maize basket the long rains came five weeks late. Seed sat in sacks, loans came due, and a district that plans its year by the sky learned how little room it has for error.</p>
+      <p class="byline">Words by <strong>Wanjiru Cheruiyot</strong> &middot; Photographs by Otieno Barasa &middot; 11 minute read</p>
+      <figure class="plate">
+        <div class="photo" role="img" aria-label="Plain furrows under a grey sky, no seedlings yet"><span>Photo to come: dry furrows, Endebess</span></div>
+        <figcaption>Furrows ploughed in February on a farm near Endebess, still bare on 9 April. The soil was dry enough to lift as dust behind the tractor.</figcaption>
+      </figure>
+    </div>
 
-  <p class="first">Joseph Wekesa keeps his rain gauge on a fence post by the gate, and for most of October he checked it out of habit rather than hope. The short rains, which usually arrive in the second week of the month, did not come. By the end of October his maize stood knee-high and grey at the edges, and the neighbours had started to talk about replanting.</p>
+    <div class="piece">
+      <div class="body">
+        <p>Peter Kiplagat ploughed his eleven acres on the last Saturday of February, the way his father did, and then he waited. By the middle of March he had stopped looking at the Cherangany Hills each morning. By the first week of April he had started again, and told himself it was only habit.</p>
+        <p>Trans Nzoia grows more maize than almost any county in Kenya. The farms are large by the standards of the country, the soil is a deep red loam, and the long rains are meant to arrive between the second and third week of March. Planters here don&rsquo;t pray for rain so much as book it. The tractor hire, the seed, the casual labour and the DAP fertiliser are all lined up against a date. This year the date came and went.</p>
 
-  <p>Then, on the fourth of November, it rained for nine hours. It rained again the next day, and the day after that. In eleven days the gauge recorded more water than the whole of the previous October.</p>
+        <h2>Five dry weeks</h2>
+        <p>The Kenya Meteorological Department had warned in January that the onset would be &ldquo;delayed and uneven&rdquo; across the western highlands. Few farmers heard it, and fewer could have acted on it. Seed bought in February costs the same as seed bought in April, but it has to be stored, and a sack of certified hybrid left in a hot iron-roofed store loses germination by the week.</p>
+        <p>The first proper rain at the Kitale station fell on the night of 14 April. Before that, the weekly totals read like the ledger of a closed shop: 3 millimetres, 0, 6, 11. Compare it with a normal year and the gap is plain.</p>
 
-  <blockquote class="pull">&ldquo;You can&rsquo;t plan for a season like this. You can only decide what you&rsquo;ll do when it turns.&rdquo;</blockquote>
+        <figure class="gauge">
+          <h3>Weekly rainfall, Kitale, March to May</h3>
+          <p class="sub">Millimetres per week. Press a week to read it.</p>
+          <div class="weeks" id="weeks"></div>
+          <div class="months" aria-hidden="true"><span>March</span><span>April</span><span>May</span></div>
+          <p class="readout" id="readout" role="status">Week of 2 March: 3 mm fell, against a usual 24 mm.</p>
+          <p class="key"><span><i class="k-rain"></i>2026</span><span><i class="k-norm"></i>Usual week (30-year average)</span></p>
+          <details>
+            <summary>Show the figures as a table</summary>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Week of</th><th>2026 (mm)</th><th>Usual (mm)</th><th>Gap (mm)</th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <figcaption>Readings from the Kitale station as logged by the county agriculture office; usual values are a 30-year weekly mean.</figcaption>
+        </figure>
 
-  <p>What happened next is the story of the season across the north rift: farmers who had held their nerve, and their seed, did well. Those who replanted early, on the advice of a forecast that turned out to be wrong, watched their second crop wash out of the furrows.</p>
+        <p>The shape matters more than any single number. March, usually the month the ground drinks, gave less than a fifth of its share. April&rsquo;s second half then delivered almost all at once, and by May the totals ran above normal. A late season that arrives in a rush is not the same as a normal season shifted along the calendar.</p>
 
-  <figure>
-    <div class="photo"></div>
-    <figcaption>Fields along the Kitale&ndash;Endebess road in the second week of November. Most were planted in September; a few were replanted twice.</figcaption>
-  </figure>
-</article>
+        <blockquote class="pull">&ldquo;You plant late, you are planting against the end of the rain. Every week you wait, you take a bag off the harvest.&rdquo;<cite>Peter Kiplagat, farmer, Endebess</cite></blockquote>
 
+        <h2>The arithmetic of a week</h2>
+        <p>Agronomists at the Kenya Agricultural and Livestock Research Organisation in Kitale put a rough figure on it: for the hybrids most farmers here grow, each week of planting delay past the optimum costs somewhere between two and four per cent of yield. Five weeks is a sizeable bite. Nobody was surprised that the cost fell hardest on the smallest farms, which could not afford to replant when the first seedlings, sown on a false start of drizzle in late March, shrivelled.</p>
+        <p>Replanting means buying seed again. A 10 kg pack of hybrid maize seed that sold for KSh 1,850 in February was KSh 2,100 at the agrovet on Kitale&rsquo;s Kenyatta Street by the third week of April. Many farmers paid it by M-Pesa, borrowed from a chama, or took the seed on credit against the harvest. The stockists keep a notebook for this. By the end of April, one of them showed me, it ran to fourteen pages.</p>
+
+        <h2>What the wait does to a household</h2>
+        <p>Grace Wafula, who farms four acres at Kwanza with her husband, spent the dry weeks doing what rural households do when the land cannot use them: she took work elsewhere. Three days a week she picked tea leaves on a neighbour&rsquo;s plot for KSh 450 a day, money that would normally have gone into school fees for the second term. &ldquo;The children don&rsquo;t know about the rain,&rdquo; she said. &ldquo;They only know when we are late with the fees.&rdquo;</p>
+        <p>The wider market watched too. A 90 kg bag of maize at the Kitale market that stood near KSh 3,400 in January had crept to KSh 4,100 by late April, as traders priced in a thinner harvest in November. Millers in Eldoret said they were not yet worried. Farmers said that was easy for millers to say.</p>
+
+        <h2>Ready for next year, or not</h2>
+        <p>Not every farmer I met was glum. A few had moved to early-maturing varieties that tolerate a short season; a cooperative near Saboti has begun pooling seed and renting a shared store with a thermometer on the door. Peter planted on 19 April, five weeks behind his father&rsquo;s calendar. When we spoke he was cautiously cheerful. The rain was falling steadily; the seedlings were through in nine days.</p>
+        <p>He still looks at the hills in the morning. He says it has stopped feeling like habit and started feeling like work.</p>
+
+        <p class="signoff"><em>Wanjiru Cheruiyot</em> is The Long Field&rsquo;s western Kenya correspondent. This dispatch was reported over eleven days in March and April. Figures were checked against county records; where a number is a farmer&rsquo;s own estimate, we have said so. Corrections to <a href="#">corrections@thelongfield.example</a>.</p>
+      </div>
+
+      <aside class="margin" aria-label="Key figures">
+        <div class="note">
+          <h3>The season in numbers</h3>
+          <dl>
+            <dt>5 weeks</dt><dd>Delay of the long rains against the usual mid-March onset.</dd>
+            <dt>2&ndash;4%</dt><dd>Yield lost for each week planting slips past the optimum, per KALRO agronomists.</dd>
+            <dt>KSh 4,100</dt><dd>A 90 kg bag of maize at Kitale market, late April. It was about KSh 3,400 in January.</dd>
+            <dt>19 April</dt><dd>When Peter Kiplagat finally planted.</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">Also from the field</h2>
+    <a href="#"><strong>The seed store at Saboti</strong><small>Dispatch No. 38 &middot; 11 min</small></a>
+    <a href="#"><strong>Who keeps the rain records?</strong><small>Essay &middot; 8 min</small></a>
+    <a href="#"><strong>A season on credit, in fourteen pages</strong><small>Field Notes &middot; 5 min</small></a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>&copy; 2026 The Long Field. Published from Nairobi.</span>
+  <span><a href="#">Subscribe by email</a> &middot; <a href="#">RSS</a> &middot; <a href="#">Send us a story</a></span>
+</footer>
+
+<script>
+const weeks = [
+  ["2 Mar", 3, 24], ["9 Mar", 0, 26], ["16 Mar", 6, 31], ["23 Mar", 11, 33], ["30 Mar", 5, 36],
+  ["6 Apr", 2, 42], ["13 Apr", 38, 48], ["20 Apr", 71, 52], ["27 Apr", 64, 50],
+  ["4 May", 58, 46], ["11 May", 49, 43], ["18 May", 40, 38], ["25 May", 35, 34]
+];
+const chartMax = 80;
+const chart = document.getElementById("weeks");
+const readout = document.getElementById("readout");
+const rows = document.getElementById("rows");
+
+function showWeek(i) {
+  const [label, mm, usual] = weeks[i];
+  const diff = mm - usual;
+  const gap = diff === 0 ? "exactly the usual amount" : Math.abs(diff) + " mm " + (diff < 0 ? "below" : "above") + " usual";
+  readout.innerHTML = "Week of " + label + ": <b>" + mm + " mm</b> fell, against a usual " + usual + " mm, " + gap + ".";
+  chart.querySelectorAll(".week").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+}
+
+weeks.forEach(([label, mm, usual], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "week";
+  b.setAttribute("aria-label", "Week of " + label + ", " + mm + " millimetres");
+  b.setAttribute("aria-pressed", i === 0);
+  b.innerHTML = '<span class="bar" style="height:' + (mm / chartMax * 100) + '%"></span>' +
+    '<span class="norm" style="bottom:' + (usual / chartMax * 100) + '%"></span>';
+  b.addEventListener("click", () => showWeek(i));
+  chart.appendChild(b);
+
+  const d = mm - usual;
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + label + "</td><td>" + mm + "</td><td>" + usual + "</td><td>" + (d > 0 ? "+" : d < 0 ? "&minus;" : "") + Math.abs(d) + "</td>";
+  rows.appendChild(tr);
+});
+</script>
 </body>
 </html>

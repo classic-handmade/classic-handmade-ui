@@ -3,83 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lakeside JS &mdash; Kisumu, 6&ndash;7 March 2027</title>
+<title>Lakeside JS 2027 &middot; Kisumu, 18&ndash;19 March</title>
 <style>
-:root { --red: #e8402a; --blue: #1c3faa; --cream: #f4ecd8; --ink: #141414; }
+:root {
+  --lake: #0c3b8c;
+  --deep: #07225a;
+  --sun: #ffb21a;
+  --coral: #ff5a36;
+  --sand: #f6ecd6;
+  --ink: #14182b;
+  --reed: #2f7a4d;
+  --display: Impact, Haettenschweiler, "Franklin Gothic Condensed", "Arial Narrow Bold", sans-serif;
+  --text: "Trebuchet MS", "Segoe UI", Verdana, Tahoma, sans-serif;
+  --mono: "Lucida Console", Consolas, "Courier New", monospace;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 var(--text); color: var(--ink); background: var(--sand); }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.dark :focus-visible, .board :focus-visible { outline-color: var(--sun); }
+.wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: .95; margin: 0; }
+.label { font: 700 13px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
 
-.poster { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 6px solid var(--ink); }
-.left { background: var(--red); padding: 30px 36px; position: relative; overflow: hidden; color: var(--cream); }
-.left:after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--blue); mix-blend-mode: multiply; }
-.left h1 { margin: 0; font: 150px/.82 "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif; text-transform: uppercase; letter-spacing: -.01em; position: relative; z-index: 1; }
-.left h1 span { color: var(--ink); }
-.left .when { position: relative; z-index: 1; margin-top: 24px; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; }
-.left .when b { display: block; font-size: 44px; line-height: 1; }
+.sign { background: var(--lake); color: #fff; border-bottom: 6px solid var(--sun); position: relative; overflow: hidden; }
+.sign .wrap { padding: 28px 0 0; }
+.sign h1 { font-size: clamp(64px, 17vw, 190px); color: var(--sun); line-height: .82; margin-top: 18px; }
+.sign h1 span { display: block; color: #fff; }
+.sign .lede { max-width: 34em; font-size: 19px; margin: 22px 0 28px; }
+.sign .when { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--mono); font-size: 15px; color: #cfe0ff; }
+.waves { display: block; width: 100%; height: 46px; margin-top: 30px; }
+.sign nav { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.3); margin-top: 6px; }
+.sign nav a { text-decoration: none; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; padding: 10px 0; border-bottom: 3px solid transparent; }
+.sign nav a:hover { border-bottom-color: var(--sun); }
+.sign nav a.buy { background: var(--coral); color: #fff; padding: 10px 16px; border-radius: 2px; margin-left: auto; box-shadow: 0 2px 0 #a8341a; }
+.sign nav a.buy:hover { border-bottom-color: transparent; background: #ff6e4d; }
+.sun { position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; background: var(--coral); opacity: .9; }
+.sun::after { content: ""; position: absolute; inset: 40px; border-radius: 50%; background: var(--sun); }
+.sign .wrap > * { position: relative; }
 
-.right { padding: 30px 36px; display: flex; flex-direction: column; }
-.right nav { display: flex; gap: 20px; font-weight: bold; text-transform: uppercase; font-size: 14px; letter-spacing: .06em; margin-bottom: 26px; }
-.right nav a { text-decoration: none; border-bottom: 3px solid transparent; }
-.right nav a:hover { border-color: var(--red); }
-.right p.pitch { font-size: 24px; line-height: 1.3; margin: 0 0 22px; font-weight: bold; }
-.right p.pitch em { font-style: normal; background: var(--ink); color: var(--cream); padding: 0 6px; }
+section { padding: 64px 0; }
+section h2 { font-size: clamp(40px, 8vw, 72px); color: var(--lake); }
+.kicker { color: var(--coral); margin-bottom: 10px; }
 
-.ticket { margin-top: auto; display: flex; background: var(--ink); color: var(--cream); }
-.ticket .main { flex: 1; padding: 16px 20px; }
-.ticket .main b { font: 34px/1 "Anton", Impact, sans-serif; display: block; }
-.ticket .stub { width: 150px; border-left: 3px dashed var(--cream); display: flex; align-items: center; justify-content: center; background: var(--red); text-decoration: none; font: 24px "Anton", Impact, sans-serif; text-transform: uppercase; color: var(--cream); }
-.ticket .stub:hover { background: #ff5a42; }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+.about p { margin: 0 0 1em; max-width: 36em; }
+.facts { margin: 0; border-top: 4px double var(--ink); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(20,24,43,.35); }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; text-align: right; font-family: var(--mono); font-size: 15px; }
 
-.schedule { display: grid; grid-template-columns: 220px 1fr; padding: 30px 36px; gap: 30px; }
-.schedule h2 { margin: 0; font: 56px/.9 "Anton", Impact, sans-serif; text-transform: uppercase; color: var(--blue); }
-.slots { margin: 0; padding: 0; list-style: none; }
-.slots li { display: grid; grid-template-columns: 80px 1fr 170px; padding: 10px 0; border-top: 2px solid var(--ink); align-items: baseline; }
-.slots time { font-weight: bold; font-variant-numeric: tabular-nums; }
-.slots .talk { font-size: 19px; font-weight: bold; }
-.slots .who { font-size: 14px; text-align: right; }
-.slots .break { color: #6d6555; font-style: italic; }
+.dark { background: var(--deep); color: #fff; }
+.dark h2 { color: var(--sun); }
+.board { background: #04132f; border: 3px solid #3a5aa0; border-radius: 4px; box-shadow: inset 0 0 0 2px #04132f, inset 0 0 0 3px #1c3a7a, 0 3px 0 #000; margin-top: 26px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; margin-top: 26px; }
+.tabs, .rooms { display: flex; gap: 4px; flex-wrap: wrap; }
+.tabs button { font: 400 26px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 12px 22px 10px; min-height: 44px; background: #17306b; color: #bcd0ff; border: 2px solid #3a5aa0; border-bottom: 0; border-radius: 6px 6px 0 0; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: #04132f; color: var(--sun); position: relative; top: 2px; padding-bottom: 12px; }
+.rooms button { font: 700 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; min-height: 40px; padding: 0 14px; background: transparent; color: #fff; border: 1px solid #7f9bd6; border-radius: 2px; cursor: pointer; }
+.rooms button[aria-pressed="true"] { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.boardhead, .slot { display: grid; grid-template-columns: 92px 120px 1fr 52px; gap: 0 18px; align-items: baseline; padding: 14px 20px; }
+.boardhead { color: #8fb0f5; font: 700 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; border-bottom: 2px solid #3a5aa0; }
+.slot { border-bottom: 1px dashed #28458a; }
+.slot:last-child { border-bottom: 0; }
+.slot time { font: 400 28px/1 var(--mono); color: var(--sun); font-variant-numeric: tabular-nums; }
+.slot .room { font: 700 12px/1.3 var(--text); letter-spacing: .12em; text-transform: uppercase; color: #9fe0b5; }
+.slot .room.ws { color: #ffb4a0; }
+.slot h3 { font: 700 19px/1.3 var(--text); text-transform: none; letter-spacing: 0; color: #fff; }
+.slot p { margin: 2px 0 0; color: #bcd0ff; font-size: 15px; }
+.slot.break h3 { font-weight: 400; font-style: italic; color: #bcd0ff; }
+.slot .save { justify-self: end; width: 44px; height: 44px; background: transparent; border: 1px solid #3a5aa0; border-radius: 2px; color: #bcd0ff; font-size: 20px; cursor: pointer; }
+.slot .save[aria-pressed="true"] { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.slot .save:hover { border-color: var(--sun); }
+.empty { padding: 36px 20px; color: #bcd0ff; }
+.mine { margin: 18px 0 0; font-size: 15px; color: #bcd0ff; min-height: 1.6em; }
+.mine button { font: inherit; color: var(--sun); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 8px 0; }
 
-@media (max-width: 900px) {
-  .poster, .schedule { grid-template-columns: 1fr; }
-  .left, .right, .schedule { padding: 24px 20px; }
-  .left h1 { font-size: 96px; }
-  .right nav { flex-wrap: wrap; gap: 12px 18px; }
-  .schedule h2 { font-size: 44px; }
-  .slots li { grid-template-columns: 64px 1fr; }
-  .slots .who { grid-column: 2; text-align: left; }
-  .ticket .stub { width: 110px; }
+.speakers { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 4px double var(--ink); }
+.speaker { padding: 18px 18px 18px 0; border-bottom: 1px solid rgba(20,24,43,.35); }
+.speaker:nth-child(n) { border-right: 0; }
+.speaker .ph { height: 120px; margin-bottom: 12px; background: repeating-linear-gradient(135deg, #e3d4ad 0 8px, #ebdfbf 8px 16px); border: 1px solid #b9a671; display: grid; place-items: end start; padding: 6px 8px; font: 11px var(--mono); color: #4d4422; }
+.speaker h3 { font: 700 17px/1.3 var(--text); text-transform: none; letter-spacing: 0; }
+.speaker p { margin: 2px 0 0; font-size: 14px; color: #4b4f63; line-height: 1.4; }
+
+.passes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; align-items: start; }
+.pass { background: #fff; border: 2px solid var(--ink); border-radius: 4px; position: relative; box-shadow: 4px 4px 0 var(--ink); }
+.pass header { background: var(--lake); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; }
+.pass.sup header { background: var(--coral); }
+.pass.stu header { background: var(--reed); }
+.pass header span { font: 700 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+.pass .body { padding: 16px; }
+.price { font: 400 54px/1 var(--display); margin: 0; }
+.price small { font: 700 14px var(--text); letter-spacing: .08em; margin-right: 4px; }
+.pass ul { padding-left: 18px; margin: 12px 0 0; font-size: 15px; }
+.pass .stub { border-top: 2px dashed var(--ink); margin: 0 -2px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font: 13px var(--mono); position: relative; }
+.pass .stub::before, .pass .stub::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--sand); border: 2px solid var(--ink); }
+.pass .stub::before { left: -12px; clip-path: inset(0 0 0 50%); }
+.pass .stub::after { right: -12px; clip-path: inset(0 50% 0 0); }
+.pass .pick { font: 700 14px var(--text); letter-spacing: .08em; text-transform: uppercase; min-height: 40px; padding: 0 14px; background: var(--ink); color: #fff; border: 0; border-radius: 2px; cursor: pointer; }
+.pass .pick:hover { background: var(--lake); }
+
+form.order { margin-top: 36px; background: var(--deep); color: #fff; padding: 28px; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+form.order h3 { grid-column: 1 / -1; font-size: 34px; color: var(--sun); }
+form.order label { display: block; font: 700 13px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+form.order input, form.order select { width: 100%; min-height: 46px; font: 17px var(--text); padding: 0 12px; border: 2px solid #7f9bd6; border-radius: 2px; background: #fff; color: var(--ink); box-shadow: inset 0 2px 3px rgba(0,0,0,.18); }
+form.order input[aria-invalid="true"] { border-color: var(--coral); border-width: 3px; }
+.hint { font-size: 14px; color: #bcd0ff; margin-top: 6px; }
+.err { color: #ffb4a0; font-size: 15px; margin-top: 6px; font-weight: 700; }
+.total { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid #3a5aa0; padding-top: 18px; }
+.total output { font: 400 40px/1 var(--display); color: var(--sun); font-variant-numeric: tabular-nums; }
+.btn { font: 400 24px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; min-height: 50px; padding: 0 26px; background: var(--coral); color: #fff; border: 0; border-radius: 2px; box-shadow: 0 3px 0 #a8341a; cursor: pointer; }
+.btn:hover { background: #ff6e4d; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8341a; }
+.btn[disabled] { opacity: .7; cursor: progress; }
+.receipt { grid-column: 1 / -1; background: var(--sand); color: var(--ink); padding: 18px 20px; border-left: 8px solid var(--reed); font-family: var(--mono); font-size: 15px; }
+.receipt:empty { display: none; }
+.receipt strong { font-family: var(--text); }
+
+.venue { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.venue h3 { font-size: 26px; color: var(--ink); margin-bottom: 8px; }
+.venue p { margin: 0 0 1.2em; }
+.faq dt { font-weight: 700; margin-top: 18px; }
+.faq dd { margin: 4px 0 0; }
+
+footer { background: var(--ink); color: #c9cde0; padding: 34px 0; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; }
+footer b { font: 400 28px var(--display); color: var(--sun); letter-spacing: .03em; }
+
+@media (max-width: 860px) {
+  .about, .venue { grid-template-columns: 1fr; gap: 28px; }
+  .passes { grid-template-columns: 1fr; }
+  .speakers { grid-template-columns: repeat(2, 1fr); }
+  .sign nav a.buy { margin-left: 0; }
+  .sun { width: 200px; height: 200px; right: -50px; top: -50px; }
+  .sun::after { inset: 28px; }
+}
+@media (max-width: 620px) {
+  section { padding: 44px 0; }
+  .boardhead { display: none; }
+  .slot { grid-template-columns: 1fr 48px; gap: 4px 12px; padding: 16px 14px; }
+  .slot time { grid-column: 1; font-size: 24px; }
+  .slot .room { grid-column: 1; }
+  .slot .what { grid-column: 1; }
+  .slot .save { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  form.order { grid-template-columns: 1fr; padding: 20px 16px; }
+  .tabs button { font-size: 22px; padding: 12px 14px 10px; }
+}
+@media (max-width: 400px) { .speakers { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .pass .pick, .sign nav a { transition: background-color .15s, border-color .15s; }
+  .waves path.a { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateX(-40px); } }
 }
 </style>
 </head>
 <body>
 
-<section class="poster">
-  <div class="left">
-    <h1>Lake<br>side<br><span>JS</span></h1>
-    <p class="when"><b>6&ndash;7 March 2027</b>Kisumu &middot; Ciala Resort</p>
+<header class="sign">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label">A conference for people who write JavaScript</p>
+    <h1>Lakeside <span>JS 2027</span></h1>
+    <p class="lede">Two days on the shore of Lake Victoria. Twelve talks, four workshops, one fish lunch. Thursday 18 and Friday 19 March, in Kisumu.</p>
+    <div class="when"><span>18&ndash;19 MAR 2027</span><span>LAKE BASIN CONFERENCE HALL</span><span>KISUMU, KENYA</span></div>
+    <svg class="waves" viewBox="0 0 1040 46" preserveAspectRatio="none" aria-hidden="true">
+      <path class="a" d="M-40 24 q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V46 H-40Z" fill="#07225a"/>
+      <path d="M0 34 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V46 H0Z" fill="#ffb21a" opacity=".9"/>
+    </svg>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#getting-there">Getting there</a>
+      <a class="buy" href="#tickets">Buy a ticket</a>
+    </nav>
   </div>
-  <div class="right">
-    <nav><a href="#talks">Talks</a><a href="#workshops">Workshops</a><a href="#travel">Getting there</a><a href="#cfp">Speak</a></nav>
-    <p class="pitch">Two days of JavaScript by the lake. <em>Twenty talks</em>, four workshops, one boat trip, and fish at Dunga beach on Saturday night.</p>
-    <p>Single track, so you never miss anything. Talks are 25 minutes with time for questions. Students and first-time attendees get 40% off.</p>
-    <div class="ticket">
-      <div class="main">Early bird until 31 Jan<b>KSh 6,500</b></div>
-      <a class="stub" href="/tickets">Tickets</a>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="label kicker">What this is</p>
+      <h2>Small room, big lake</h2>
+      <p style="margin-top:22px">Lakeside JS started in 2024 as a Saturday meetup above a cafe in Milimani. This year it is a proper two-day conference, still capped at 280 people so you can actually talk to the speakers.</p>
+      <p>The talks are about shipping JavaScript where bandwidth is patchy and phones are the main computer: offline-first apps, M-Pesa integrations, Node on a cheap VPS, and how to keep a bundle under 100 KB.</p>
+      <p>Everyone on stage was picked from an anonymous call for proposals. Seven of the twelve speakers live in Kenya or Uganda.</p>
     </div>
+    <dl class="facts">
+      <div><dt>Dates</dt><dd>Thu 18 &ndash; Fri 19 Mar</dd></div>
+      <div><dt>Doors</dt><dd>08:00 both days</dd></div>
+      <div><dt>Capacity</dt><dd>280 seats</dd></div>
+      <div><dt>Rooms</dt><dd>Main hall, Workshop room</dd></div>
+      <div><dt>Language</dt><dd>English, some Kiswahili</dd></div>
+      <div><dt>Wi-Fi</dt><dd>Fibre, 200 Mbps</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="schedule" id="talks">
-  <h2>Sat<br>6 Mar</h2>
-  <ul class="slots">
-    <li><time>09:00</time><span class="talk">Rendering on a 2G connection</span><span class="who">Faith Achieng, Safaricom</span></li>
-    <li><time>09:40</time><span class="talk">What we learned shipping offline-first to 40,000 farmers</span><span class="who">Brian Kiprop, iProcure</span></li>
-    <li><time>10:20</time><span class="break">Tea and mandazi on the terrace</span><span></span></li>
-    <li><time>10:50</time><span class="talk">Signals without the framework</span><span class="who">Lerato Mokoena, Johannesburg</span></li>
-  </ul>
+<section id="schedule" class="dark">
+  <div class="wrap">
+    <p class="label kicker" style="color:var(--sun)">Departures</p>
+    <h2>The schedule</h2>
+    <div class="controls">
+      <div class="tabs" role="group" aria-label="Day">
+        <button type="button" data-day="1" aria-pressed="true">Thu 18</button>
+        <button type="button" data-day="2" aria-pressed="false">Fri 19</button>
+      </div>
+      <div class="rooms" role="group" aria-label="Room">
+        <button type="button" data-room="all" aria-pressed="true">All rooms</button>
+        <button type="button" data-room="main" aria-pressed="false">Main hall</button>
+        <button type="button" data-room="ws" aria-pressed="false">Workshop</button>
+        <button type="button" data-room="saved" aria-pressed="false">My list</button>
+      </div>
+    </div>
+    <div class="board">
+      <div class="boardhead" aria-hidden="true"><span>Time</span><span>Room</span><span>Talk</span><span></span></div>
+      <div id="slots"></div>
+    </div>
+    <p class="mine" id="mine" role="status"></p>
+  </div>
 </section>
 
+<section id="speakers">
+  <div class="wrap">
+    <p class="label kicker">On stage</p>
+    <h2>Who is speaking</h2>
+    <div class="speakers" id="speakerlist"></div>
+  </div>
+</section>
+
+<section id="tickets" style="background:#efe0bd">
+  <div class="wrap">
+    <p class="label kicker">Boarding passes</p>
+    <h2>Tickets</h2>
+    <p style="max-width:36em;margin:18px 0 0">Both days, lunch and tea included. Pay by M-Pesa and your ticket arrives by email within a minute. Early prices hold until 31 January.</p>
+    <div class="passes">
+      <article class="pass stu">
+        <header><span>Student</span><span>No. 01</span></header>
+        <div class="body">
+          <p class="price"><small>KSh</small>2,500</p>
+          <ul><li>Both days, all talks</li><li>Lunch and tea</li><li>Bring a valid student ID</li></ul>
+        </div>
+        <div class="stub"><span>KSM &rarr; JS</span><button class="pick" type="button" data-tier="student">Choose</button></div>
+      </article>
+      <article class="pass">
+        <header><span>Regular</span><span>No. 02</span></header>
+        <div class="body">
+          <p class="price"><small>KSh</small>6,500</p>
+          <ul><li>Both days, all talks</li><li>One workshop seat</li><li>Lunch, tea and the lakeside supper</li></ul>
+        </div>
+        <div class="stub"><span>KSM &rarr; JS</span><button class="pick" type="button" data-tier="regular">Choose</button></div>
+      </article>
+      <article class="pass sup">
+        <header><span>Company</span><span>No. 03</span></header>
+        <div class="body">
+          <p class="price"><small>KSh</small>12,000</p>
+          <ul><li>Everything in Regular</li><li>Both workshops</li><li>KRA-compliant eTIMS receipt with your PIN</li></ul>
+        </div>
+        <div class="stub"><span>KSM &rarr; JS</span><button class="pick" type="button" data-tier="company">Choose</button></div>
+      </article>
+    </div>
+
+    <form class="order" id="order" novalidate>
+      <h3>Reserve with M-Pesa</h3>
+      <div>
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="tier">Ticket</label>
+        <select id="tier" name="tier">
+          <option value="student">Student &ndash; KSh 2,500</option>
+          <option value="regular" selected>Regular &ndash; KSh 6,500</option>
+          <option value="company">Company &ndash; KSh 12,000</option>
+        </select>
+      </div>
+      <div>
+        <label for="qty">How many</label>
+        <input id="qty" name="qty" type="number" min="1" max="10" value="1">
+      </div>
+      <div>
+        <label for="phone">M-Pesa number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" aria-describedby="phonehint">
+        <div class="hint" id="phonehint">We send a payment prompt to this phone.</div>
+        <div class="err" id="phoneerr" role="alert"></div>
+      </div>
+      <div>
+        <label for="pin">KRA PIN <span style="font-weight:400;letter-spacing:0;text-transform:none">(company tickets)</span></label>
+        <input id="pin" name="pin" placeholder="A001234567B" autocapitalize="characters">
+        <div class="err" id="pinerr" role="alert"></div>
+      </div>
+      <div class="total">
+        <div><span class="label">Total</span><br><output id="total" for="tier qty">KSh 6,500</output></div>
+        <button class="btn" id="paybtn" type="submit">Send M-Pesa prompt</button>
+      </div>
+      <div class="receipt" id="receipt" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section id="getting-there">
+  <div class="wrap venue">
+    <div>
+      <p class="label kicker">Getting there</p>
+      <h2>The venue</h2>
+      <p style="margin-top:22px"><strong>Lake Basin Conference Hall</strong><br>Oginga Odinga Street, Kisumu<br>Ten minutes on foot from the lakefront.</p>
+      <h3>By air</h3>
+      <p>Kisumu International Airport is 20 minutes away. Several daily flights from Nairobi.</p>
+      <h3>By road</h3>
+      <p>Nairobi to Kisumu is about seven hours by bus. Matatus run from Kisumu bus park to town every few minutes.</p>
+      <h3>Where to sleep</h3>
+      <p>Write to <a href="mailto:stay@lakesidejs.example">stay@lakesidejs.example</a> for the group rate at three hotels on Jomo Kenyatta Highway.</p>
+    </div>
+    <dl class="faq">
+      <dt>Can I get a refund?</dt>
+      <dd>Yes, in full until 28 February. After that you can hand your ticket to someone else.</dd>
+      <dt>Will the talks be recorded?</dt>
+      <dd>Main hall talks go on YouTube two weeks later. Workshops are not recorded.</dd>
+      <dt>Is there a code of conduct?</dt>
+      <dd>Yes. It is on the back of your badge and we enforce it.</dd>
+      <dt>Do you do speaker travel?</dt>
+      <dd>We cover bus or flight and two nights for every speaker outside Kisumu.</dd>
+      <dt>Can I pay by card?</dt>
+      <dd>Not on this page yet. Write to us for an invoice and bank transfer.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Lakeside JS</b><br>Organised by volunteers in Kisumu.</div>
+    <div>hello@lakesidejs.example<br>+254 700 000 000</div>
+  </div>
+</footer>
+
+<script>
+const talks = [
+  { id: 1, day: 1, time: '08:00', room: 'main', title: 'Doors, tea and mandazi', who: '', brk: true },
+  { id: 2, day: 1, time: '09:00', room: 'main', title: 'Offline first is the only first', who: 'Achieng Odhiambo, Kisumu' },
+  { id: 3, day: 1, time: '09:00', room: 'ws', title: 'Workshop: a service worker you can explain', who: 'Brian Otieno, Eldoret' },
+  { id: 4, day: 1, time: '10:15', room: 'main', title: 'Talking to Daraja without losing your mind', who: 'Wanjiru Kamau, Nairobi' },
+  { id: 5, day: 1, time: '11:30', room: 'main', title: 'A bundle under 100 KB, on purpose', who: 'Moses Wekesa, Kampala' },
+  { id: 6, day: 1, time: '13:00', room: 'main', title: 'Fish lunch on the lawn', who: '', brk: true },
+  { id: 7, day: 1, time: '14:30', room: 'main', title: 'Teaching JavaScript to 400 students at once', who: 'Dr. Faith Akinyi, Maseno' },
+  { id: 8, day: 1, time: '14:30', room: 'ws', title: 'Workshop: Node, SQLite and one cheap VPS', who: 'Kevin Mutua, Nairobi' },
+  { id: 9, day: 1, time: '16:00', room: 'main', title: 'Lightning talks, five minutes each', who: 'Eight volunteers from the floor' },
+  { id: 10, day: 2, time: '08:00', room: 'main', title: 'Doors, tea and mandazi', who: '', brk: true },
+  { id: 11, day: 2, time: '09:00', room: 'main', title: 'TypeScript for teams that cannot afford a rewrite', who: 'Grace Nyambura, Nakuru' },
+  { id: 12, day: 2, time: '09:00', room: 'ws', title: 'Workshop: testing a checkout flow end to end', who: 'Peter Omondi, Kisumu' },
+  { id: 13, day: 2, time: '10:15', room: 'main', title: 'Accessible forms in Kiswahili and English', who: 'Zawadi Hassan, Mombasa' },
+  { id: 14, day: 2, time: '11:30', room: 'main', title: 'What our servers did during the 2022 election', who: 'Samuel Kiprono, Eldoret' },
+  { id: 15, day: 2, time: '13:00', room: 'main', title: 'Fish lunch on the lawn', who: '', brk: true },
+  { id: 16, day: 2, time: '14:30', room: 'main', title: 'Maintaining an open source library alone', who: 'Linet Auma, Kisumu' },
+  { id: 17, day: 2, time: '16:00', room: 'main', title: 'Closing panel: where the next 10,000 developers come from', who: 'Four speakers and you' },
+  { id: 18, day: 2, time: '17:30', room: 'main', title: 'Lakeside supper at the pier', who: '', brk: true }
+];
+const roomName = { main: 'Main hall', ws: 'Workshop' };
+const people = [
+  ['Achieng Odhiambo', 'Staff engineer, builds field-agent apps for farm co-ops'],
+  ['Wanjiru Kamau', 'Payments developer at a Nairobi fintech'],
+  ['Moses Wekesa', 'Front-end lead, Kampala'],
+  ['Dr. Faith Akinyi', 'Lecturer in computer science, Maseno University'],
+  ['Brian Otieno', 'Freelance web developer, Eldoret'],
+  ['Kevin Mutua', 'Runs three production apps on one server'],
+  ['Zawadi Hassan', 'Accessibility consultant, Mombasa'],
+  ['Linet Auma', 'Maintainer of a small date library']
+];
+
+let day = 1, room = 'all';
+let saved = new Set(JSON.parse(localStorage.getItem('lakesidejs-saved') || '[]'));
+
+const slotsEl = document.getElementById('slots');
+const mineEl = document.getElementById('mine');
+
+function renderSlots() {
+  const list = talks.filter(t => t.day === day && (
+    room === 'all' || (room === 'saved' ? saved.has(t.id) : t.room === room || t.brk)));
+  if (!list.length) {
+    slotsEl.innerHTML = '<p class="empty">Nothing in your list for this day. Press the star next to a talk to add it.</p>';
+  } else {
+    slotsEl.innerHTML = list.map(t => t.brk
+      ? `<div class="slot break"><time>${t.time}</time><span class="room">&nbsp;</span><div class="what"><h3>${t.title}</h3></div><span></span></div>`
+      : `<div class="slot"><time>${t.time}</time><span class="room ${t.room}">${roomName[t.room]}</span>
+          <div class="what"><h3>${t.title}</h3><p>${t.who}</p></div>
+          <button class="save" type="button" data-id="${t.id}" aria-pressed="${saved.has(t.id)}" aria-label="Save &ldquo;${t.title}&rdquo; to my list">${saved.has(t.id) ? '&#9733;' : '&#9734;'}&#xFE0E;</button></div>`).join('');
+  }
+  mineEl.innerHTML = saved.size
+    ? `${saved.size} talk${saved.size > 1 ? 's' : ''} in your list. <button type="button" id="clear">Clear list</button>`
+    : 'Star the talks you want to see and they stay here in this browser.';
+}
+
+function setPressed(group, attr, value) {
+  group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === value));
+}
+
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  day = +b.dataset.day; setPressed(e.currentTarget, 'day', String(day)); renderSlots();
+});
+document.querySelector('.rooms').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  room = b.dataset.room; setPressed(e.currentTarget, 'room', room); renderSlots();
+});
+slotsEl.addEventListener('click', e => {
+  const b = e.target.closest('.save'); if (!b) return;
+  const id = +b.dataset.id;
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  localStorage.setItem('lakesidejs-saved', JSON.stringify([...saved]));
+  renderSlots();
+  slotsEl.querySelector(`[data-id="${id}"]`)?.focus();
+});
+mineEl.addEventListener('click', e => {
+  if (e.target.id !== 'clear') return;
+  saved.clear(); localStorage.removeItem('lakesidejs-saved'); renderSlots();
+});
+
+document.getElementById('speakerlist').innerHTML = people.map(([n, r]) =>
+  `<div class="speaker"><div class="ph">photo ${n.split(' ').pop().toLowerCase()}.jpg</div><h3>${n}</h3><p>${r}</p></div>`).join('');
+
+const prices = { student: 2500, regular: 6500, company: 12000 };
+const form = document.getElementById('order');
+const fmt = n => 'KSh ' + n.toLocaleString('en-KE');
+
+function updateTotal() {
+  const qty = Math.max(1, Math.min(10, +form.qty.value || 1));
+  document.getElementById('total').textContent = fmt(prices[form.tier.value] * qty);
+}
+form.tier.addEventListener('change', updateTotal);
+form.qty.addEventListener('input', updateTotal);
+document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+  form.tier.value = b.dataset.tier; updateTotal(); form.name.focus();
+  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+
+function normalisePhone(raw) {
+  const d = raw.replace(/[\s\-()]/g, '');
+  const m = d.match(/^(?:\+?254|0)([17]\d{8})$/);
+  return m ? '254' + m[1] : null;
+}
+
+function showFieldError(input, box, msg) {
+  box.textContent = msg;
+  input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+function bookTicket(e) {
+  e.preventDefault();
+  const receipt = document.getElementById('receipt');
+  const phone = normalisePhone(form.phone.value);
+  const needsPin = form.tier.value === 'company';
+  const pinOk = !needsPin || /^[AP]\d{9}[A-Z]$/i.test(form.pin.value.trim());
+  showFieldError(form.phone, document.getElementById('phoneerr'),
+    phone ? '' : 'That does not look like a Safaricom or Airtel number. Try 0712 345 678.');
+  showFieldError(form.pin, document.getElementById('pinerr'),
+    pinOk ? '' : 'A KRA PIN is one letter, nine digits and a letter, like A001234567B.');
+  if (!form.name.value.trim() || !form.email.value.includes('@')) {
+    receipt.innerHTML = '<strong>Check your name and email.</strong> We need both to send the ticket. Nothing you typed was cleared.';
+    return;
+  }
+  if (!phone || !pinOk) { receipt.textContent = ''; (phone ? form.pin : form.phone).focus(); return; }
+
+  const btn = document.getElementById('paybtn');
+  btn.disabled = true; btn.textContent = 'Sending prompt…';
+  receipt.innerHTML = `Sending an M-Pesa prompt to +${phone}… Your seats are held while we wait.`;
+  setTimeout(() => {
+    const qty = Math.max(1, Math.min(10, +form.qty.value || 1));
+    const ref = 'LJS' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    receipt.innerHTML = `<strong>Check your phone, ${form.name.value.trim().split(' ')[0]}.</strong><br>
+      Enter your M-Pesa PIN to pay ${fmt(prices[form.tier.value] * qty)} to Lakeside JS (till 5012345).<br>
+      Reference ${ref}. We email ${form.email.value.trim()} once it goes through.`;
+    btn.disabled = false; btn.textContent = 'Send M-Pesa prompt';
+  }, 900);
+}
+form.addEventListener('submit', bookTicket);
+
+renderSlots();
+</script>
 </body>
 </html>

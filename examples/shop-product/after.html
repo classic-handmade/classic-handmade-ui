@@ -3,121 +3,376 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kirinyaga AA &mdash; Kettle &amp; Crane Roasters</title>
+<title>Kirinyaga AA, single-origin Kenyan coffee | Kettle &amp; Crane Roasters</title>
 <style>
-:root { --kraft: #c9a57a; --ink: #1d1b18; --orange: #d4572a; }
-body { margin: 0; color: var(--ink); background: #efe9df; font: 16px/1.55 "Avenir Next", Avenir, "TeX Gyre Adventor", "Century Gothic", sans-serif; }
-a { color: var(--ink); }
-a:focus-visible, .add:focus-visible, .qty:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+:root {
+  --cherry: #b8281a;
+  --cherry-deep: #8f1d12;
+  --ground: #eeebe3;
+  --ink: #1f1a17;
+  --soft: #5a504a;
+  --label: #f6efe0;
+  --line: #bdb4a6;
+  --heading: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  --text: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 var(--text); color: var(--ink); background: var(--ground); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.split { display: grid; grid-template-columns: minmax(320px, 5fr) 6fr; }
 
-.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; border-bottom: 2px solid var(--ink); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.bar .logo { font: bold 18px Georgia, serif; letter-spacing: 0; text-transform: none; text-decoration: none; }
-.bar nav a { margin-left: 24px; text-decoration: none; }
-.bar nav a:hover { text-decoration: underline; }
-.basket { border: 2px solid var(--ink); padding: 4px 10px; }
+.stage { background: var(--cherry); color: var(--label); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 28px 32px; overflow: hidden;
+  background-image: radial-gradient(rgba(0,0,0,.09) 1px, transparent 1.4px); background-size: 7px 7px; }
+.stage a { text-decoration: none; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+.stage a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.bag { margin: auto; width: min(300px, 70%); position: relative; }
+.bag-top { height: 26px; background: var(--cherry-deep); border-bottom: 3px dashed rgba(246,239,224,.5); margin: 0 6px; }
+.bag-body { background: #d9c7a3; background-image: linear-gradient(90deg, rgba(0,0,0,.1), transparent 14%, transparent 86%, rgba(0,0,0,.12)); padding: 22px 20px 28px; box-shadow: 0 2px 0 rgba(255,255,255,.35) inset, 0 6px 0 rgba(0,0,0,.22); color: var(--ink); }
+.tag { background: var(--label); border: 2px solid var(--ink); padding: 14px 14px 12px; text-align: center; }
+.tag .maker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; margin: 0; }
+.tag h2 { font: 58px/.9 var(--heading); letter-spacing: .01em; margin: 8px 0 2px; text-transform: uppercase; color: var(--cherry); }
+.tag .sub { font: 22px/1 var(--heading); letter-spacing: .08em; margin: 0 0 10px; }
+.tag dl { margin: 0; border-top: 1px solid var(--ink); font-size: 13px; text-align: left; }
+.tag dl div { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted var(--ink); }
+.tag dt { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; padding-top: 2px; }
+.tag dd { margin: 0; font-variant-numeric: tabular-nums; }
+.stamp { position: absolute; right: -18px; bottom: 54px; transform: rotate(-9deg); border: 3px solid var(--cherry-deep); color: var(--cherry-deep); background: var(--label); padding: 4px 10px; font: 17px/1.1 var(--heading); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+.stage-foot { font-size: 14px; margin: 0; max-width: 34ch; }
 
-.product { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
-.shelf { background: #d9cbb4; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); }
+.content { padding: 28px 7vw 60px 6vw; max-width: 780px; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px double var(--ink); padding-bottom: 10px; }
+.shopname { font: 22px/1 var(--heading); letter-spacing: .1em; text-transform: uppercase; }
+.bar nav { display: flex; gap: 18px; font-size: 15px; }
+.basket-link { font: inherit; background: none; border: 0; border-bottom: 2px solid var(--cherry); padding: 8px 0; cursor: pointer; color: var(--ink); }
+.basket-link:hover { background: var(--cherry); color: var(--label); }
 
-.bag { width: 270px; height: 370px; background: var(--kraft) repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 4px);
-  border-radius: 6px 6px 3px 3px; position: relative; box-shadow: 8px 10px 0 rgba(29,27,24,.18); }
-.bag:before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 28px; border-bottom: 2px dashed rgba(0,0,0,.2); }
-.label { position: absolute; left: 26px; right: 26px; top: 76px; background: #f8f4ec; border: 2px solid var(--ink); padding: 16px 14px; text-align: center; }
-.label .roaster { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
-.label .origin { font: bold 30px/1 Georgia, serif; margin: 10px 0 4px; }
-.label .grade { font: italic 15px Georgia, serif; }
-.label hr { border: 0; border-top: 1px solid var(--ink); margin: 12px 0; }
-.label .meta { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.8; }
-.sticker { position: absolute; right: -18px; bottom: 18px; width: 84px; height: 84px; border-radius: 50%; background: var(--orange); color: #fff;
-  display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 11px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; transform: rotate(12deg); }
+.crumbs { font-size: 14px; color: var(--soft); margin: 22px 0 0; }
+h1 { font: 92px/.88 var(--heading); text-transform: uppercase; margin: 8px 0 12px; letter-spacing: .005em; }
+h1 span { color: var(--cherry); }
+.lede { font-size: 20px; line-height: 1.5; margin: 0 0 8px; max-width: 34em; }
+.lede::first-letter { font: 64px/.8 var(--heading); float: left; padding: 6px 8px 0 0; color: var(--cherry); }
 
-.detail { padding: 44px 56px; }
-.crumbs { font-size: 13px; color: #6b645a; margin: 0 0 18px; }
-h1 { font: bold 44px/1.05 Georgia, serif; margin: 0 0 6px; }
-.price { font-size: 22px; margin: 0 0 20px; }
-.price small { font-size: 14px; color: #6b645a; }
-.notes { display: flex; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
-.notes li { border: 1.5px solid var(--ink); padding: 3px 10px; font-size: 13px; }
-.intro { font: 18px/1.6 Georgia, serif; margin: 0 0 26px; max-width: 470px; }
+h3 { font: 15px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; display: flex; gap: 12px; align-items: center; }
+h3::after { content: ""; flex: 1; border-top: 1px solid var(--ink); }
 
-form { border-top: 2px solid var(--ink); padding-top: 20px; }
-fieldset { border: 0; padding: 0; margin: 0 0 18px; }
-legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
-.grind label { display: inline-block; margin: 0 6px 6px 0; }
-.grind input { position: absolute; opacity: 0; }
-.grind span { display: inline-block; padding: 6px 12px; border: 1.5px solid #8c8478; cursor: pointer; }
-.grind input:checked + span { background: var(--ink); color: #efe9df; border-color: var(--ink); }
-.grind input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
-.buy { display: flex; gap: 12px; }
-.qty { width: 56px; padding: 10px; border: 2px solid var(--ink); font: inherit; text-align: center; background: #fff; }
-.add { flex: 1; max-width: 300px; background: var(--orange); color: #fff; border: 2px solid var(--ink); font-weight: bold; font-size: 15px; font-family: inherit; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
-.add:hover { background: #c04a20; }
-.add:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+.profile { margin: 34px 0; }
+.scale { display: grid; grid-template-columns: 110px 1fr 28px; gap: 4px 12px; align-items: center; margin: 0; font-size: 15px; }
+.scale dt { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.scale dd { margin: 0; }
+.track { height: 12px; background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 10%); border: 1px solid var(--ink); position: relative; }
+.track i { position: absolute; inset: 0 auto 0 0; background: var(--cherry); }
+.scale .n { font-variant-numeric: tabular-nums; text-align: right; }
+.notes { margin: 18px 0 0; font-style: italic; font-size: 18px; }
 
-.spec { width: 100%; max-width: 470px; margin-top: 26px; border-collapse: collapse; font-size: 14px; }
-.spec th { text-align: left; font-weight: normal; color: #6b645a; width: 130px; }
-.spec th, .spec td { padding: 6px 0; border-bottom: 1px solid #cfc4b2; }
+.buy { background: var(--label); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 22px 24px 24px; margin: 38px 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: bold; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt label { display: block; border: 1.5px solid var(--ink); background: #fffaf0; padding: 8px 10px; min-height: 52px; line-height: 1.25; }
+.opt label b { display: block; font-size: 16px; }
+.opt label small { color: var(--soft); font-size: 13px; }
+.opt input:checked + label { background: var(--ink); color: var(--label); }
+.opt input:checked + label small { color: #d9cfbd; }
+.opt input:focus-visible + label { outline: 3px solid var(--cherry); outline-offset: 2px; }
+.opt input:hover + label { background: #f1e3c4; }
+.opt input:checked:hover + label { background: var(--ink); }
+.sizes .opt label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sizes .opt label b { display: inline; }
+.fieldwrap.bad .opts label { border-color: var(--cherry-deep); border-width: 2px; }
+.err { color: var(--cherry-deep); font-weight: bold; margin: 8px 0 0; font-size: 15px; }
+.err:empty { display: none; }
+
+.row { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; }
+.qty label { display: block; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: bold; margin-bottom: 8px; }
+.qty div { display: flex; border: 1.5px solid var(--ink); background: #fffaf0; }
+.qty button { width: 44px; height: 46px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--ink); }
+.qty button:hover { background: #f1e3c4; }
+.qty input { width: 48px; text-align: center; border: 0; border-inline: 1.5px solid var(--ink); font: inherit; background: transparent; -moz-appearance: textfield; }
+.qty input::-webkit-inner-spin-button { appearance: none; }
+.price { margin-left: auto; text-align: right; }
+.price small { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.price strong { font: 40px/1 var(--heading); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.add { width: 100%; margin-top: 18px; min-height: 54px; font: 24px/1 var(--heading); letter-spacing: .1em; text-transform: uppercase; color: var(--label); cursor: pointer;
+  background: linear-gradient(var(--cherry), var(--cherry-deep)); border: 2px solid var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 3px 0 var(--ink); }
+.add:hover { background: var(--cherry-deep); }
+.add:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.buy-note { font-size: 14px; color: var(--soft); margin: 12px 0 0; }
+.done { margin: 12px 0 0; font-weight: bold; }
+.done:empty { display: none; }
+
+.story { column-count: 2; column-gap: 32px; margin-bottom: 34px; }
+.story p { margin: 0 0 1em; break-inside: avoid-column; }
+.ledger { width: 100%; border-collapse: collapse; font-size: 16px; border-left: 3px solid var(--cherry); }
+.ledger th, .ledger td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ledger th { width: 36%; font-weight: normal; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; padding-top: 11px; }
+.ledger td { font-variant-numeric: tabular-nums; }
+.brew { margin: 34px 0; }
+footer { border-top: 3px double var(--ink); padding-top: 14px; font-size: 14px; color: var(--soft); }
+
+.drawer { position: fixed; inset: 0 0 0 auto; width: min(400px, 100%); background: var(--label); border-left: 2px solid var(--ink); padding: 22px 22px 26px; transform: translateX(105%); visibility: hidden; display: flex; flex-direction: column; z-index: 5; }
+.drawer.open { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .drawer { transition: transform .18s ease-out, visibility .18s; } }
+.drawer header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px double var(--ink); padding-bottom: 8px; }
+.drawer h2 { font: 30px/1 var(--heading); letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+.close { background: none; border: 1.5px solid var(--ink); min-height: 40px; padding: 0 12px; font: inherit; cursor: pointer; }
+.close:hover { background: var(--ink); color: var(--label); }
+.lines { list-style: none; margin: 0; padding: 0; flex: 1; overflow: auto; }
+.lines li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px dotted var(--ink); }
+.lines .what { font-weight: bold; }
+.lines small { color: var(--soft); font-size: 14px; }
+.lines .amt { font-variant-numeric: tabular-nums; text-align: right; }
+.lines button { grid-column: 1; justify-self: start; background: none; border: 0; padding: 8px 0 0; color: var(--cherry-deep); text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; }
+.empty { padding: 20px 0; color: var(--soft); }
+.total { display: flex; justify-content: space-between; font-size: 20px; border-top: 2px solid var(--ink); padding-top: 12px; font-variant-numeric: tabular-nums; }
+.pay { display: block; width: 100%; margin-top: 12px; min-height: 48px; border: 2px solid var(--ink); background: var(--ink); color: var(--label); font: 20px/1 var(--heading); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.pay[disabled] { background: var(--line); color: var(--soft); border-color: var(--soft); cursor: not-allowed; }
+.pay-msg { font-size: 14px; margin: 10px 0 0; }
 
 @media (max-width: 860px) {
-  .bar { padding: 12px 20px; flex-wrap: wrap; gap: 8px; }
-  .bar nav a { margin: 0 16px 0 0; }
-  .product { grid-template-columns: 1fr; }
-  .shelf { min-height: 460px; border-right: 0; border-bottom: 2px solid var(--ink); }
-  .detail { padding: 28px 20px; }
-  h1 { font-size: 34px; }
-  .notes { flex-wrap: wrap; }
+  .split { display: block; }
+  .stage { position: static; height: auto; padding: 18px 20px 30px; }
+  .bag { margin: 22px auto 14px; width: 250px; }
+  .stamp { right: -10px; }
+  .content { padding: 20px 20px 48px; }
+  h1 { font-size: clamp(52px, 17vw, 80px); }
+  .story { column-count: 1; }
+}
+@media (max-width: 480px) {
+  .bar { flex-wrap: wrap; gap: 4px; }
+  .bar nav { gap: 14px; }
+  .buy { padding: 18px 16px 20px; box-shadow: 4px 4px 0 var(--ink); }
+  .scale { grid-template-columns: 84px 1fr 24px; gap: 4px 8px; }
+  .price { margin-left: 0; text-align: left; flex-basis: 100%; }
+  .ledger th { width: 40%; }
 }
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <a class="logo" href="/">Kettle &amp; Crane</a>
-  <nav><a href="/coffee">Coffee</a><a href="/brewing">Brewing kit</a><a href="/subscriptions">Subscriptions</a><a class="basket" href="/basket">Basket (1)</a></nav>
-</header>
-
-<main class="product">
-  <div class="shelf">
+<div class="split">
+  <aside class="stage">
+    <a href="#top">&larr; All single origins</a>
     <div class="bag">
-      <div class="label">
-        <div class="roaster">Kettle &amp; Crane &middot; Roasted in Nairobi</div>
-        <div class="origin">Kirinyaga</div>
-        <div class="grade">AA &middot; washed</div>
-        <hr>
-        <div class="meta">Rung&rsquo;eto factory<br>SL28 &amp; SL34 &middot; 1,750 m<br>Roasted 2 Dec &middot; 250 g</div>
+      <div class="bag-top"></div>
+      <div class="bag-body">
+        <div class="tag">
+          <p class="maker">Kettle &amp; Crane Roasters</p>
+          <h2>Kirinyaga</h2>
+          <p class="sub">AA &middot; Single origin</p>
+          <dl>
+            <div><dt>Farm</dt><dd>Kamwangi FCS</dd></div>
+            <div><dt>Altitude</dt><dd>1,750 m</dd></div>
+            <div><dt>Process</dt><dd>Washed</dd></div>
+            <div><dt>Net weight</dt><dd>250 g</dd></div>
+          </dl>
+        </div>
       </div>
-      <div class="sticker">New<br>harvest</div>
+      <div class="stamp">Roasted<br>Mon 7 Dec</div>
     </div>
-  </div>
+    <p class="stage-foot">Roasted in small batches at our shed in Kilimani, Nairobi, and packed the same day.</p>
+  </aside>
 
-  <div class="detail">
-    <p class="crumbs"><a href="/coffee">Coffee</a> / Single origin</p>
-    <h1>Kirinyaga AA</h1>
-    <p class="price">KSh 1,400 <small>/ 250 g</small></p>
-    <ul class="notes"><li>Blackcurrant</li><li>Grapefruit</li><li>Brown sugar</li></ul>
-    <p class="intro">Bright and juicy, the way Kenyan coffee should be. We roast it light so the fruit comes through &mdash; best as a pour-over, surprisingly good as a flat white.</p>
+  <main class="content" id="top">
+    <div class="bar">
+      <span class="shopname">Kettle &amp; Crane</span>
+      <nav>
+        <a href="#profile">In the cup</a>
+        <a href="#brew">Brewing</a>
+        <button type="button" class="basket-link" id="open-basket">Basket (<span id="count">0</span>)</button>
+      </nav>
+    </div>
 
-    <form>
-      <fieldset class="grind">
-        <legend>Grind</legend>
-        <label><input type="radio" name="grind" checked><span>Whole bean</span></label>
-        <label><input type="radio" name="grind"><span>Filter</span></label>
-        <label><input type="radio" name="grind"><span>Espresso</span></label>
-        <label><input type="radio" name="grind"><span>French press</span></label>
+    <p class="crumbs">Coffee / Single origin / Kenya</p>
+    <h1>Kirinyaga <span>AA</span></h1>
+    <p class="lede">Blackcurrant, rhubarb and brown sugar from the southern slopes of Mount Kenya. A bright, juicy coffee that holds up as filter, and a fine one for espresso if you like it sharp.</p>
+
+    <section class="profile" id="profile">
+      <h3>In the cup</h3>
+      <dl class="scale">
+        <dt>Acidity</dt><dd><div class="track"><i style="width:85%"></i></div></dd><dd class="n">8.5</dd>
+        <dt>Sweetness</dt><dd><div class="track"><i style="width:70%"></i></div></dd><dd class="n">7</dd>
+        <dt>Body</dt><dd><div class="track"><i style="width:60%"></i></div></dd><dd class="n">6</dd>
+        <dt>Fruit</dt><dd><div class="track"><i style="width:90%"></i></div></dd><dd class="n">9</dd>
+        <dt>Bitterness</dt><dd><div class="track"><i style="width:20%"></i></div></dd><dd class="n">2</dd>
+      </dl>
+      <p class="notes">Blackcurrant &middot; rhubarb &middot; brown sugar &middot; a little black tea on the finish</p>
+    </section>
+
+    <form class="buy" id="buy" novalidate>
+      <fieldset class="fieldwrap" id="grind-field" aria-describedby="grind-err">
+        <legend>1. How will you brew it?</legend>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="grind" id="g1" value="Whole bean"><label for="g1"><b>Whole bean</b><small>Grind it yourself</small></label></div>
+          <div class="opt"><input type="radio" name="grind" id="g2" value="Espresso"><label for="g2"><b>Espresso</b><small>Fine, like table salt</small></label></div>
+          <div class="opt"><input type="radio" name="grind" id="g3" value="Moka pot"><label for="g3"><b>Moka pot</b><small>Fine to medium</small></label></div>
+          <div class="opt"><input type="radio" name="grind" id="g4" value="Filter / V60"><label for="g4"><b>Filter / V60</b><small>Medium, like sand</small></label></div>
+          <div class="opt"><input type="radio" name="grind" id="g5" value="Chemex"><label for="g5"><b>Chemex</b><small>Medium-coarse</small></label></div>
+          <div class="opt"><input type="radio" name="grind" id="g6" value="French press"><label for="g6"><b>French press</b><small>Coarse, like sea salt</small></label></div>
+        </div>
+        <p class="err" id="grind-err" role="alert"></p>
       </fieldset>
-      <div class="buy">
-        <input class="qty" type="number" value="1" min="1" aria-label="Quantity">
-        <button class="add" type="submit">Add to basket</button>
+
+      <fieldset class="sizes">
+        <legend>2. Bag size</legend>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="size" id="s1" value="250" checked><label for="s1"><b>250 g</b><span>KSh 1,450</span></label></div>
+          <div class="opt"><input type="radio" name="size" id="s2" value="1000"><label for="s2"><b>1 kg</b><span>KSh 5,200</span></label></div>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <div class="qty">
+          <label for="qty">Quantity</label>
+          <div>
+            <button type="button" id="less" aria-label="One fewer">&minus;</button>
+            <input id="qty" type="number" min="1" max="12" value="1" inputmode="numeric">
+            <button type="button" id="more" aria-label="One more">+</button>
+          </div>
+        </div>
+        <div class="price"><small>Price</small><strong id="price">KSh 1,450</strong></div>
       </div>
+      <button type="submit" class="add">Add to basket</button>
+      <p class="done" id="done" role="status"></p>
+      <p class="buy-note">Ground to order on the day we roast. Nairobi orders placed before 11 am go out the same afternoon. Pay with M-Pesa at checkout.</p>
     </form>
 
-    <table class="spec">
-      <tr><th>Producer</th><td>Rung&rsquo;eto Farmers&rsquo; Co-op</td></tr>
-      <tr><th>Process</th><td>Fully washed, dried on raised beds</td></tr>
-      <tr><th>Ships</th><td>Roasted Mondays &amp; Thursdays, delivered in 2 days</td></tr>
-    </table>
-  </div>
-</main>
+    <section class="story">
+      <h3 style="column-span:all">Where it comes from</h3>
+      <p>Kirinyaga is a county of terraced smallholdings, red volcanic soil and morning mist. Most families here farm a few hundred trees, SL28 and SL34 mainly, and bring their cherry to the nearest cooperative factory by the afternoon.</p>
+      <p>AA is the grade for the largest beans, screen 17 and above. Size does not make a coffee good, but it does make it roast evenly, and this lot is a joy to roast. We take it a touch lighter than a Nairobi dark roast so the blackcurrant survives.</p>
+      <p>Cherry is hand-picked, pulped the same day, fermented overnight and washed in clean river water, then dried on raised beds for about two weeks. We buy the lot through the Nairobi auction and pay the growers above the going price.</p>
+    </section>
 
+    <table class="ledger">
+      <tbody>
+        <tr><th scope="row">Region</th><td>Kirinyaga County, Kenya</td></tr>
+        <tr><th scope="row">Cooperative</th><td>Kamwangi Farmers&rsquo; Cooperative Society</td></tr>
+        <tr><th scope="row">Varieties</th><td>SL28, SL34, Ruiru 11</td></tr>
+        <tr><th scope="row">Altitude</th><td>1,700&ndash;1,800 m above sea level</td></tr>
+        <tr><th scope="row">Roast</th><td>Light-medium, 12 days off roast at its best</td></tr>
+        <tr><th scope="row">Cupping score</th><td>87.5</td></tr>
+      </tbody>
+    </table>
+
+    <section class="brew" id="brew">
+      <h3>A recipe to start with</h3>
+      <table class="ledger">
+        <tbody>
+          <tr><th scope="row">V60</th><td>15 g coffee, 250 g water at 94&deg;C, 3 min 00 s</td></tr>
+          <tr><th scope="row">Espresso</th><td>18 g in, 38 g out, 28 s</td></tr>
+          <tr><th scope="row">French press</th><td>30 g coffee, 500 g water, 4 min then plunge</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>Kettle &amp; Crane Roasters &middot; Kilimani, Nairobi &middot; hello@kettleandcrane.example &middot; 0712 000 000</footer>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <header><h2 id="drawer-title">Your basket</h2><button type="button" class="close" id="close-basket">Close</button></header>
+  <ul class="lines" id="lines"></ul>
+  <div class="total"><span>Total</span><strong id="total">KSh 0</strong></div>
+  <button type="button" class="pay" id="pay" disabled>Pay with M-Pesa</button>
+  <p class="pay-msg" id="pay-msg" role="status"></p>
+</aside>
+
+<script>
+const prices = { 250: 1450, 1000: 5200 };
+const basket = [];
+
+const form = document.getElementById('buy');
+const qty = document.getElementById('qty');
+const fmt = n => 'KSh ' + n.toLocaleString('en-KE');
+
+function chosenSize() { return form.elements.size.value; }
+function chosenGrind() { return form.elements.grind.value; }
+function sizeLabel(s) { return s === '1000' ? '1 kg' : s + ' g'; }
+
+function readQty() {
+  const n = parseInt(qty.value, 10);
+  return Number.isNaN(n) ? 1 : Math.min(12, Math.max(1, n));
+}
+
+function showPrice() {
+  document.getElementById('price').textContent = fmt(prices[chosenSize()] * readQty());
+}
+
+function showError(msg) {
+  document.getElementById('grind-field').classList.toggle('bad', !!msg);
+  document.getElementById('grind-err').textContent = msg;
+}
+
+function addToBasket(e) {
+  e.preventDefault();
+  document.getElementById('done').textContent = '';
+  if (!chosenGrind()) {
+    showError('Pick a grind first, so we know how to prepare it. Choose whole bean if you are unsure.');
+    document.getElementById('g1').focus();
+    return;
+  }
+  showError('');
+  const size = chosenSize(), grind = chosenGrind(), n = readQty();
+  const same = basket.find(l => l.size === size && l.grind === grind);
+  if (same) same.qty = Math.min(12, same.qty + n);
+  else basket.push({ size, grind, qty: n });
+  drawBasket();
+  document.getElementById('done').textContent = 'Added: ' + n + ' × ' + sizeLabel(size) + ', ' + grind.toLowerCase() + '. Basket total ' + fmt(basketTotal()) + '.';
+}
+
+function basketTotal() {
+  return basket.reduce((sum, l) => sum + prices[l.size] * l.qty, 0);
+}
+
+function drawBasket() {
+  const list = document.getElementById('lines');
+  list.innerHTML = '';
+  if (!basket.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.style.display = 'block';
+    li.textContent = 'Nothing in your basket yet. Choose a grind and a bag size, then add the coffee here.';
+    list.append(li);
+  }
+  basket.forEach((l, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="what"></span><span class="amt"></span><small></small><button type="button">Remove</button>';
+    li.querySelector('.what').textContent = l.qty + ' × Kirinyaga AA, ' + sizeLabel(l.size);
+    li.querySelector('.amt').textContent = fmt(prices[l.size] * l.qty);
+    li.querySelector('small').textContent = 'Ground for: ' + l.grind;
+    li.querySelector('button').addEventListener('click', () => { basket.splice(i, 1); drawBasket(); });
+    list.append(li);
+  });
+  document.getElementById('count').textContent = basket.reduce((s, l) => s + l.qty, 0);
+  document.getElementById('total').textContent = fmt(basketTotal());
+  document.getElementById('pay').disabled = !basket.length;
+  document.getElementById('pay-msg').textContent = '';
+}
+
+function openBasket(open) {
+  const d = document.getElementById('drawer');
+  d.classList.toggle('open', open);
+  (open ? document.getElementById('close-basket') : document.getElementById('open-basket')).focus();
+}
+
+function startPayment() {
+  document.getElementById('pay-msg').textContent = 'Checkout is not connected on this page yet. Your basket of ' + fmt(basketTotal()) + ' is kept.';
+}
+
+form.addEventListener('submit', addToBasket);
+form.addEventListener('change', e => { if (e.target.name === 'grind') showError(''); showPrice(); });
+qty.addEventListener('input', showPrice);
+qty.addEventListener('blur', () => { qty.value = readQty(); showPrice(); });
+document.getElementById('less').addEventListener('click', () => { qty.value = Math.max(1, readQty() - 1); showPrice(); });
+document.getElementById('more').addEventListener('click', () => { qty.value = Math.min(12, readQty() + 1); showPrice(); });
+document.getElementById('open-basket').addEventListener('click', () => openBasket(true));
+document.getElementById('close-basket').addEventListener('click', () => openBasket(false));
+document.getElementById('pay').addEventListener('click', startPayment);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('drawer').classList.contains('open')) openBasket(false); });
+
+drawBasket();
+</script>
 </body>
 </html>

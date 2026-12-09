@@ -3,75 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A letter from Kibera Library Trust</title>
+<title>Fill the shelves by 31 December | Kibera Library Trust</title>
 <style>
-body { margin: 0; background: #e9e4d8; color: #2a2622; font: 19px/1.7 "Caslon", "Big Caslon", "Cardo", "Crimson Text", Georgia, serif; }
-a { color: #1f4f7a; }
-a:focus-visible, .give:focus-visible { outline: 2px solid #1f4f7a; outline-offset: 3px; }
+:root {
+  --blue: #1b3590;
+  --blue-deep: #132668;
+  --sun: #ffd23f;
+  --clay: #c8431e;
+  --ink: #17192b;
+  --paper: #f7f5ee;
+  --muted: #4b4e63;
+  --line: #cfcab9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 17px/1.65 "Source Sans 3", "Source Sans Pro", "Segoe UI", Verdana, sans-serif;
+  display: grid; grid-template-columns: minmax(340px, 38%) 1fr;
+}
+h1, h2, .num, .tag {
+  font-family: Impact, Haettenschweiler, "Franklin Gothic Condensed", "Arial Narrow Bold", sans-serif;
+  font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.side :focus-visible { outline-color: var(--sun); }
 
-.top { max-width: 700px; margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; font: 13px "Helvetica Neue", "TeX Gyre Heros", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6d6458; }
-.top a { color: #6d6458; text-decoration: none; }
+.side {
+  position: sticky; top: 0; height: 100vh; overflow: auto;
+  background: var(--blue); color: #fff; padding: 28px 32px 24px;
+  display: flex; flex-direction: column; gap: 18px;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px);
+}
+.brand { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--sun); margin: 0; }
+.side h1 { font-size: clamp(44px, 5.6vw, 78px); line-height: .95; margin: 0; color: #fff; }
+.side h1 em { font-style: normal; color: var(--sun); }
+.toc { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
+.toc a { color: #fff; padding: 6px 0; }
 
-.letter { max-width: 700px; margin: 0 auto 50px; background: #fffdf7; padding: 56px 70px 48px; box-shadow: 0 1px 0 #cfc7b6, 0 3px 0 #f6f1e6, 0 4px 0 #cfc7b6, 0 12px 30px rgba(60,45,20,.12); position: relative; }
-.letter:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, #b8352b 0 30px, #fffdf7 30px 38px, #1f4f7a 38px 68px, #fffdf7 68px 76px); }
+.shelves { margin-top: auto; }
+.shelf { display: flex; align-items: flex-end; gap: 2px; height: 74px; padding: 0 6px; border-bottom: 9px solid #7a4a22; box-shadow: 0 1px 0 rgba(255,255,255,.15); margin-bottom: 14px; }
+.spine { flex: 1 1 0; min-width: 0; border-radius: 1px 1px 0 0; background: rgba(255,255,255,.14); border: 1px dashed rgba(255,255,255,.35); border-bottom: 0; }
+.spine.full { border: 0; box-shadow: inset 2px 0 0 rgba(255,255,255,.28), inset -1px 0 0 rgba(0,0,0,.2); }
+.spine.c0 { background: var(--sun); } .spine.c1 { background: #f08a3c; } .spine.c2 { background: #e8e2cf; } .spine.c3 { background: var(--clay); }
+.tally { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0; }
+.tally .num { font-size: 52px; line-height: 1; color: var(--sun); font-variant-numeric: tabular-nums; }
+.tally span:last-child { font-size: 15px; }
+.counts { display: flex; gap: 22px; margin: 6px 0 0; font-size: 14px; }
+.counts b { font-size: 17px; font-variant-numeric: tabular-nums; }
 
-.letterhead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 34px; }
-.letterhead .org { font-size: 22px; font-variant: small-caps; letter-spacing: .06em; line-height: 1.2; }
-.letterhead .org small { display: block; font-variant: normal; font-size: 14px; font-style: italic; letter-spacing: 0; color: #6d6458; }
-.letterhead .date { font-size: 15px; color: #6d6458; text-align: right; }
+.main { padding: 44px clamp(20px, 5vw, 72px) 40px; max-width: 820px; }
+.tag { display: inline-block; background: var(--clay); color: #fff; padding: 3px 12px 2px; font-size: 18px; transform: rotate(-1.5deg); margin: 0 0 18px; }
+.letter p { max-width: 62ch; margin: 0 0 1.1em; }
+.letter .lede { font: 400 clamp(22px, 2.6vw, 28px)/1.4 Georgia, "Times New Roman", serif; max-width: 30ch; }
+.letter .lede::first-line { font-weight: 700; }
+.sign { font: italic 22px/1.2 Georgia, serif; margin-top: 1.4em !important; }
+.sign small { display: block; font: 14px/1.5 "Source Sans 3", "Segoe UI", sans-serif; color: var(--muted); }
 
-.letter p { margin: 0 0 18px; }
-.letter .hand { font-style: italic; }
+.rooms { margin: 36px 0; border-top: 4px solid var(--ink); }
+.rooms h2 { font-size: 30px; margin: 14px 0 4px; }
+.rooms table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rooms th, .rooms td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; vertical-align: top; }
+.rooms th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rooms td:last-child, .rooms th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
 
-.ways { margin: 26px 0; border-top: 1px solid #d8cfbd; border-bottom: 1px solid #d8cfbd; padding: 14px 0; }
-.ways label { display: flex; gap: 14px; align-items: baseline; padding: 6px 0; cursor: pointer; }
-.ways input { accent-color: #b8352b; transform: translateY(2px); }
-.ways b { min-width: 110px; font-variant-numeric: lining-nums tabular-nums; }
-.ways span { color: #5a5249; font-size: 17px; }
-.give { display: inline-block; margin-top: 8px; padding: 10px 24px; background: #b8352b; color: #fff; border: 0; font: 17px Georgia, serif; letter-spacing: .02em; cursor: pointer; border-radius: 2px; box-shadow: 0 2px 0 #8c261e; }
-.give:hover { background: #a22e25; }
-.give:active { transform: translateY(2px); box-shadow: none; }
+.quote { margin: 36px 0; padding: 0 0 0 20px; border-left: 6px solid var(--sun); box-shadow: -6px 0 0 var(--blue) inset; }
+.quote { border-left: 6px solid var(--blue); }
+.quote p { font: italic 23px/1.4 Georgia, serif; margin: 0 0 6px; max-width: 34ch; }
+.quote footer { font-size: 14px; color: var(--muted); }
 
-.sign { margin-top: 30px; }
-.sign .scrawl { font: italic 34px/1 "Snell Roundhand", "Apple Chancery", "URW Chancery L", "Lora", cursive; color: #1f4f7a; transform: rotate(-3deg); display: inline-block; margin: 4px 0 4px; }
-.letter .ps { font-size: 16px; color: #5a5249; border-top: 1px dotted #bfb39b; padding-top: 14px; margin-top: 26px; }
+.give { background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); padding: 22px 24px 26px; margin-top: 40px; scroll-margin-top: 20px; }
+.give h2 { font-size: 40px; margin: 0 0 2px; line-height: 1; }
+.give > p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding: 0; margin-bottom: 8px; }
+.amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.amounts label { display: block; position: relative; cursor: pointer; }
+.amounts input { position: absolute; opacity: 0; inset: 0; }
+.amounts span { display: block; border: 2px solid var(--ink); padding: 8px 12px; min-height: 64px; background: var(--paper); }
+.amounts b { display: block; font: 400 26px/1.1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-variant-numeric: tabular-nums; }
+.amounts small { font-size: 13px; line-height: 1.3; display: block; color: var(--muted); }
+.amounts input:checked + span { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px var(--sun); }
+.amounts input:checked + span small { color: #e4e8ff; }
+.amounts input:focus-visible + span { outline: 3px solid var(--clay); outline-offset: 3px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+.field input[type=text], .field input[type=tel], .field input[type=number] {
+  width: 100%; font: inherit; padding: 10px 12px; min-height: 44px; border: 2px solid #6b6e80; background: var(--paper); border-radius: 2px; box-shadow: inset 0 2px 3px rgba(0,0,0,.08);
+}
+.field input[aria-invalid=true] { border-color: var(--clay); background: #fff4ef; }
+.hint { font-size: 14px; color: var(--muted); margin: 3px 0 0; }
+.err { color: #a22d0e; font-weight: 600; font-size: 14px; margin: 4px 0 0; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.how { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.how label { display: flex; gap: 8px; align-items: center; border: 2px solid var(--line); padding: 10px 12px; min-height: 48px; cursor: pointer; background: var(--paper); }
+.how input { accent-color: var(--blue); width: 18px; height: 18px; }
+.how label:has(input:checked) { border-color: var(--ink); background: #fff; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin-bottom: 18px; }
+.check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--blue); }
+.btn {
+  font: 400 26px/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--clay); color: #fff; border: 0; border-bottom: 4px solid #8a2a0f; padding: 14px 26px 12px; min-height: 52px; cursor: pointer; width: 100%; border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn:hover { background: #b53a18; }
+.btn:active { border-bottom-width: 1px; transform: translateY(3px); }
+.btn:disabled { background: #7b7e90; border-bottom-color: #565968; cursor: progress; }
+.btn:focus-visible { outline-color: var(--ink); }
+.receipt { border: 2px dashed var(--ink); padding: 18px 20px; background: #fffbe8; }
+.receipt h3 { font: 400 32px/1 Impact, Haettenschweiler, sans-serif; text-transform: uppercase; margin: 0 0 8px; }
+.receipt p { margin: 0 0 8px; }
+.receipt button { font: inherit; background: none; border: 0; padding: 8px 0; text-decoration: underline; cursor: pointer; }
+[hidden] { display: none !important; }
 
-@media (max-width: 760px) {
-  body { font-size: 17px; }
-  .top { padding: 18px 16px; }
-  .letter { margin: 0 10px 30px; padding: 40px 22px 32px; }
-  .letterhead { flex-direction: column; gap: 10px; }
-  .letterhead .date { text-align: left; }
-  .ways label { flex-wrap: wrap; gap: 4px 14px; }
+.pay { margin-top: 34px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+.pay p { margin: 0 0 6px; }
+.pay b { color: var(--ink); font-variant-numeric: tabular-nums; }
+footer.foot { margin-top: 28px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  body { display: block; }
+  .side { position: static; height: auto; padding: 22px 18px 20px; }
+  .shelves { margin-top: 8px; }
+  .shelf { height: 56px; }
+  .main { padding: 28px 18px 32px; }
+  .toc { display: none; }
+}
+@media (max-width: 440px) {
+  .twocol, .how { grid-template-columns: 1fr; }
+  .give { padding: 18px 16px 22px; box-shadow: 4px 4px 0 var(--blue); }
+  .rooms th:nth-child(2), .rooms td:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spine { transition: background .2s; }
+  .btn { transition: background .15s; }
 }
 </style>
 </head>
 <body>
 
-<div class="top"><a href="/">Kibera Library Trust</a><span>Registered charity &middot; <a href="/accounts">Our accounts</a></span></div>
+<aside class="side">
+  <p class="brand">Kibera Library Trust</p>
+  <h1>Fill the shelves <em>by 31&nbsp;December</em></h1>
+  <nav class="toc" aria-label="On this page">
+    <a href="#letter">The letter</a>
+    <a href="#rooms">Where it goes</a>
+    <a href="#give">Give</a>
+  </nav>
 
-<main class="letter">
-  <div class="letterhead">
-    <div class="org">Kibera Library Trust<small>Olympic Estate, Kibera, Nairobi</small></div>
-    <div class="date">December 2026</div>
+  <div class="shelves">
+    <div id="shelves" role="img" aria-label="Three shelves of 20 book spines. 37 of the 60 are filled, each one standing for KSh 20,000 raised."></div>
+    <p class="tally"><span class="num" id="raised">KSh 742,000</span><span>of KSh 1,200,000 raised</span></p>
+    <p class="counts"><span><b id="donors">318</b> donors</span><span><b>22</b> days left</span></p>
   </div>
+</aside>
 
-  <p>Dear friend,</p>
-  <p>Every afternoon at four, the library fills up. Children come straight from school because it&rsquo;s the only quiet, lit room on their street where they can do homework. Last month we counted 1,140 visits in a single week.</p>
-  <p class="hand">We have 38 chairs.</p>
-  <p>This year we want to open the upstairs room, buy 600 new books chosen by the children themselves, and keep the lights on until eight during exams. We need to raise KSh 1.8 million to do it, and we&rsquo;re a little over halfway there.</p>
+<main class="main">
+  <article class="letter" id="letter">
+    <p class="tag">End-of-year appeal</p>
+    <p class="lede">Last January, a Class 7 pupil in Gatwekera read her first whole book in English. She was twelve, and it took her three weeks.</p>
+    <p>She read it at our reading room, because there are no books at home and the school library has one copy of each set book for 140 pupils. When it closes at 6 pm, the rooms close too. There is nowhere else in Kibera to sit with a book that is quiet and has light.</p>
+    <p>We run three small libraries, all in rooms the community gave us, staffed by neighbours who trained as library assistants. Last year 9,400 children and young people borrowed from them. This year the shelves are thin. Many of the readers are held together with tape, and the KCSE revision papers have been photocopied so many times the diagrams are grey.</p>
+    <p>By 31 December we want to raise KSh 1,200,000. It buys 1,600 new books, 12 solid shelving units, solar lamps for the evening shift and wages for our six library assistants through the January term, when the pupils come back and the queues start.</p>
+    <p>Every shilling is counted on the shelf beside this letter. Every donor gets a receipt and, in March, a note on exactly which books their gift bought.</p>
+    <p class="sign">Asante sana,<small>Wanjiru Achieng, Director<br>Kibera Library Trust</small></p>
+  </article>
 
-  <form class="ways">
-    <label><input type="radio" name="amt"><b>KSh 500</b><span>pays for two new books</span></label>
-    <label><input type="radio" name="amt" checked><b>KSh 2,000</b><span>keeps the lights on for a week of exam evenings</span></label>
-    <label><input type="radio" name="amt"><b>KSh 10,000</b><span>buys four chairs and a table for upstairs</span></label>
-    <button class="give" type="submit">Give by M&#8209;Pesa or card</button>
-  </form>
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <h2 id="rooms-h">Where the money goes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>What it covers</th><th>KSh</th></tr></thead>
+        <tbody>
+          <tr><td>New books</td><td>1,600 titles: readers, set books, Kiswahili fiction</td><td>480,000</td></tr>
+          <tr><td>Shelving</td><td>12 units across the three rooms</td><td>156,000</td></tr>
+          <tr><td>Solar lamps</td><td>Evening study hours until 8 pm</td><td>84,000</td></tr>
+          <tr><td>Library assistants</td><td>Six wages, January to April</td><td>420,000</td></tr>
+          <tr><td>Audit and running costs</td><td>Rent, repairs, bank charges</td><td>60,000</td></tr>
+        </tbody>
+        <tfoot><tr><th colspan="2">Total</th><td><b>1,200,000</b></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
 
-  <p>Thank you for reading this far, and for anything you can give.</p>
-  <div class="sign">With thanks,<br><span class="scrawl">Grace Atieno</span><br>Grace Atieno, Librarian</div>
-  <p class="ps"><b>P.S.</b> If you&rsquo;re in Nairobi, come and see us on a Saturday morning. Story time is at ten, and the children will want to show you the reading corner they painted.</p>
+  <blockquote class="quote">
+    <p>Before, I did my homework on the road under a streetlight. Now I have a table and a lamp, and Mama Grace to help me with the hard words.</p>
+    <footer>Brian, 14, Kianda reading room</footer>
+  </blockquote>
+
+  <section class="give" id="give" aria-labelledby="give-h">
+    <h2 id="give-h">Buy a book. Or sixteen.</h2>
+    <p>One book costs about KSh 300. Give once, now, by M-Pesa or card.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Your gift</legend>
+        <div class="amounts">
+          <label><input type="radio" name="amt" value="500"><span><b>KSh 500</b><small>1 or 2 readers</small></span></label>
+          <label><input type="radio" name="amt" value="1500" checked><span><b>KSh 1,500</b><small>5 books</small></span></label>
+          <label><input type="radio" name="amt" value="3000"><span><b>KSh 3,000</b><small>A week of lamp light, plus 4 books</small></span></label>
+          <label><input type="radio" name="amt" value="7500"><span><b>KSh 7,500</b><small>A full shelf of 25</small></span></label>
+          <label><input type="radio" name="amt" value="other"><span><b>Other</b><small>You choose</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="otherField" hidden>
+        <label for="other">Amount in KSh</label>
+        <input type="number" id="other" min="100" step="50" inputmode="numeric" placeholder="e.g. 2000" aria-describedby="otherErr">
+        <p class="err" id="otherErr" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend>Pay with</legend>
+        <div class="how">
+          <label><input type="radio" name="how" value="mpesa" checked> M-Pesa</label>
+          <label><input type="radio" name="how" value="card"> Visa or Mastercard</label>
+        </div>
+      </fieldset>
+
+      <div class="twocol">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name" aria-describedby="nameErr">
+          <p class="err" id="nameErr" hidden></p>
+        </div>
+        <div class="field" id="phoneField">
+          <label for="phone">M-Pesa number</label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxx" aria-describedby="phoneHint phoneErr">
+          <p class="hint" id="phoneHint">A prompt for your PIN will come to this phone.</p>
+          <p class="err" id="phoneErr" hidden></p>
+        </div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="note"> <span>Send me the March note on which books my gift bought.</span></label>
+
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="go">Give KSh 1,500</button>
+    </form>
+
+    <div class="receipt" id="done" role="status" hidden></div>
+  </section>
+
+  <div class="pay">
+    <p>Prefer to pay by hand? M-Pesa Paybill <b>400 200</b>, account <b>SHELVES</b>.</p>
+    <p>Bank transfer: Kibera Library Trust, Kenya Commercial Bank, Adams Arcade branch, account <b>1100 482 931</b>.</p>
+    <p>Kibera Library Trust is registered with the NGO Coordination Board. Gifts of KSh 5,000 and over get a tax exemption certificate on request.</p>
+  </div>
+  <footer class="foot">Kibera Library Trust &middot; Laini Saba Road, off Olympic Estate, Nairobi &middot; 0700 123 456 &middot; hello@kiberalibrary.example</footer>
 </main>
 
+<script>
+const GOAL = 1200000, SPINE = 20000;
+let raised = 742000, donors = 318;
+
+const form = document.getElementById('form');
+const go = document.getElementById('go');
+const fmt = n => 'KSh ' + Number(n).toLocaleString('en-KE');
+const $ = id => document.getElementById(id);
+
+function drawShelves() {
+  const box = $('shelves');
+  const filled = Math.floor(raised / SPINE);
+  box.innerHTML = '';
+  let n = 0;
+  for (let row = 0; row < 3; row++) {
+    const shelf = document.createElement('div');
+    shelf.className = 'shelf';
+    for (let i = 0; i < 20; i++, n++) {
+      const s = document.createElement('span');
+      const h = 58 + ((n * 37) % 42);
+      s.style.height = h + '%';
+      s.className = 'spine' + (n < filled ? ' full c' + (n % 4) : '');
+      shelf.appendChild(s);
+    }
+    box.appendChild(shelf);
+  }
+  box.setAttribute('aria-label', 'Three shelves of 20 book spines. ' + filled + ' of 60 are filled, each one standing for KSh 20,000 raised.');
+  $('raised').textContent = fmt(raised);
+  $('donors').textContent = donors;
+}
+
+function chosenAmount() {
+  const v = form.amt.value;
+  return v === 'other' ? Number($('other').value) || 0 : Number(v);
+}
+
+function updateForm() {
+  const isOther = form.amt.value === 'other';
+  $('otherField').hidden = !isOther;
+  const mpesa = form.how.value === 'mpesa';
+  $('phoneField').querySelector('label').textContent = mpesa ? 'M-Pesa number' : 'Phone (for your receipt)';
+  $('phoneHint').hidden = !mpesa;
+  const a = chosenAmount();
+  go.textContent = a ? 'Give ' + fmt(a) : 'Give';
+}
+
+function showError(id, msg, inputId) {
+  const e = $(id);
+  e.textContent = msg; e.hidden = false;
+  if (inputId) $(inputId).setAttribute('aria-invalid', 'true');
+}
+
+function clearErrors() {
+  document.querySelectorAll('.err').forEach(e => { e.hidden = true; e.textContent = ''; });
+  document.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
+}
+
+function validPhone(p) {
+  return /^(?:\+?254|0)?[17]\d{8}$/.test(p.replace(/[\s-]/g, ''));
+}
+
+function giveNow(e) {
+  e.preventDefault();
+  clearErrors();
+  const amount = chosenAmount();
+  const name = $('name').value.trim();
+  const phone = $('phone').value;
+  let bad = null;
+
+  if (!amount || amount < 100) { showError('otherErr', 'The smallest gift we can take is KSh 100.', 'other'); $('otherField').hidden = false; bad = bad || 'other'; }
+  if (!name) { showError('nameErr', 'Please add your name so we can send a receipt.', 'name'); bad = bad || 'name'; }
+  if (!validPhone(phone)) {
+    showError('phoneErr', 'That number looks short. Try 0712 345 678 or +254 712 345 678.', 'phone');
+    bad = bad || 'phone';
+  }
+  if (bad) { $(bad).focus(); return; }
+
+  go.disabled = true;
+  go.textContent = form.how.value === 'mpesa' ? 'Sending M-Pesa prompt…' : 'Opening secure card page…';
+  setTimeout(() => finishGift(amount, name), 1400);
+}
+
+function finishGift(amount, name) {
+  raised += amount; donors += 1;
+  drawShelves();
+  const first = name.split(' ')[0];
+  const books = Math.max(1, Math.round(amount / 300));
+  const done = $('done');
+  done.innerHTML = '<h3>Asante, ' + first.replace(/</g, '&lt;') + '.</h3>' +
+    '<p>Your ' + fmt(amount) + ' will buy about ' + books + (books === 1 ? ' book' : ' books') + '. The shelf on the left has moved.</p>' +
+    '<p>' + (form.how.value === 'mpesa' ? 'Enter your M-Pesa PIN when the prompt arrives; your receipt follows by SMS.' : 'Your receipt is on its way by email and SMS.') + '</p>' +
+    '<button type="button" id="again">Make another gift</button>';
+  form.hidden = true; done.hidden = false;
+  $('again').addEventListener('click', () => {
+    form.hidden = true; done.hidden = true; form.hidden = false;
+    go.disabled = false; updateForm(); $('name').focus();
+  });
+  done.scrollIntoView({ block: 'nearest' });
+}
+
+form.addEventListener('change', updateForm);
+$('other').addEventListener('input', updateForm);
+form.addEventListener('submit', giveNow);
+drawShelves();
+updateForm();
+</script>
 </body>
 </html>
