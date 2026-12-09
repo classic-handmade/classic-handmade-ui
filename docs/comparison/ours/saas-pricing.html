@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly pricing &middot; invoicing and books for small Kenyan firms</title>
+<style>
+:root {
+  --paper: #f2efdf;
+  --paper-dark: #e7e3cf;
+  --ink: #1c2a48;
+  --muted: #55584e;
+  --rule: #b9c9c4;
+  --red: #a82d27;
+  --green: #1f5c45;
+  --slab: Rockwell, "Roboto Slab", "Courier New", Georgia, serif;
+  --text: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 17px/1.6 var(--text);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.page { width: min(1040px, 100% - 32px); margin: 0 auto; }
+
+.masthead { border-bottom: 3px double var(--ink); background: var(--paper); }
+.masthead .page { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding: 14px 0 10px; }
+.logo { font: 700 26px/1 var(--slab); letter-spacing: -.5px; text-decoration: none; }
+.logo span { color: var(--red); }
+.masthead nav a { margin-left: 18px; font-size: 15px; display: inline-block; padding: 8px 0; }
+
+.intro { display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding: 56px 0 32px; align-items: end; }
+.intro h1 { font: 700 clamp(36px, 6vw, 62px)/1.05 var(--slab); margin: 0 0 16px; letter-spacing: -1px; }
+.intro p { margin: 0; max-width: 56ch; background: var(--paper); padding: 2px 0; }
+.eyebrow { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+
+.billing { background: var(--paper); border: 1px solid var(--ink); padding: 14px 16px; box-shadow: 3px 3px 0 var(--ink); }
+.billing b { display: block; font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+.switch { display: flex; }
+.switch button {
+  flex: 1; min-height: 42px; font: 600 15px var(--text); color: var(--ink); cursor: pointer;
+  background: linear-gradient(#fbfaf2, #e4e0cb); border: 1px solid var(--ink);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
+}
+.switch button + button { border-left: 0; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: 0 2px 4px rgba(0,0,0,.35) inset; }
+.billing small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+.sheet {
+  position: relative; background: #fbf9ee; border: 1px solid var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,.2), 6px 6px 0 var(--paper-dark);
+  overflow-x: auto;
+}
+.sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 44px; width: 3px; border-left: 1px solid var(--red); border-right: 1px solid var(--red); pointer-events: none; z-index: 2; }
+.ledger { width: 100%; min-width: 760px; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.ledger th, .ledger td { padding: 10px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.ledger th:first-child, .ledger td:first-child { padding-left: 64px; width: 34%; }
+.ledger thead th { border-bottom: 2px solid var(--ink); vertical-align: bottom; padding-top: 22px; padding-bottom: 18px; }
+.plan-name { font: 700 22px/1.1 var(--slab); display: block; }
+.plan-for { display: block; font-size: 14px; color: var(--muted); margin: 4px 0 12px; font-weight: 400; line-height: 1.35; }
+.amount { font: 700 38px/1 var(--slab); display: block; }
+.amount sup { font-size: 14px; font-family: var(--text); vertical-align: top; position: relative; top: 5px; margin-right: 3px; letter-spacing: .06em; }
+.per { display: block; font-size: 13px; color: var(--muted); margin: 4px 0 14px; font-weight: 400; min-height: 18px; }
+.btn {
+  display: inline-block; min-height: 42px; padding: 9px 16px; font: 700 15px var(--text); text-decoration: none; color: var(--ink);
+  background: linear-gradient(#fbfaf2, #e4e0cb); border: 1px solid var(--ink); border-radius: 3px; box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(0,0,0,.25);
+}
+.btn:hover { background: #ebe7d2; }
+.btn:active { box-shadow: 0 2px 4px rgba(0,0,0,.3) inset; transform: translateY(1px); }
+.btn-primary { background: linear-gradient(#2a3d66, #1c2a48); color: var(--paper); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 2px rgba(0,0,0,.35); }
+.btn-primary:hover { background: #26375c; }
+.ledger tbody th { font-weight: 400; }
+.group th { font: 700 13px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--green); padding-top: 22px; background: transparent; }
+.yes { color: var(--green); font-weight: 700; }
+.no { color: var(--muted); }
+.ledger td small { display: block; color: var(--muted); font-size: 13px; line-height: 1.3; }
+
+.notes { display: grid; grid-template-columns: 5fr 4fr; gap: 56px; padding: 64px 0 32px; }
+.notes h2 { font: 700 28px/1.15 var(--slab); margin: 0 0 14px; }
+.notes p { background: var(--paper); margin: 0 0 12px; }
+.faq dt { font: 700 17px var(--slab); margin-top: 20px; background: var(--paper); }
+.faq dt:first-child { margin-top: 0; }
+.faq dd { margin: 4px 0 0; background: var(--paper); }
+.receipt {
+  align-self: start; background: #fffef8; border: 1px dashed var(--ink); padding: 22px 22px 18px; font: 14px/1.7 "Courier New", Courier, monospace;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2); transform: rotate(.8deg);
+}
+.receipt h3 { margin: 0 0 8px; font: 700 15px "Courier New", monospace; text-align: center; letter-spacing: .1em; }
+.receipt .line { display: flex; gap: 6px; }
+.receipt .line i { flex: 1; border-bottom: 1px dotted var(--ink); transform: translateY(-5px); }
+.receipt .total { border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 8px; font-weight: 700; }
+.receipt p { margin: 12px 0 0; font-size: 12px; text-align: center; color: var(--muted); background: none; }
+
+footer { margin-top: 48px; background: var(--ink); color: #e9e6d4; border-top: 4px solid var(--red); }
+footer .page { padding: 28px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 15px; }
+footer a { color: #e9e6d4; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  .intro, .notes { grid-template-columns: 1fr; gap: 28px; }
+  .intro { padding-top: 36px; }
+  .masthead nav a:first-child { margin-left: 0; }
+  .ledger th:first-child, .ledger td:first-child { position: sticky; left: 0; background: #fbf9ee; width: 170px; min-width: 170px; padding-left: 56px; z-index: 1; }
+  .receipt { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .switch button { transition: background-color .12s; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="page">
+    <a class="logo" href="#">Ledger<span>ly</span></a>
+    <nav>
+      <a href="#plans">Plans</a>
+      <a href="#questions">Questions</a>
+      <a href="#">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">Pricing &middot; all amounts in Kenya shillings</p>
+      <h1>Pay for the books, not the bother.</h1>
+      <p>Ledgerly sends eTIMS-ready invoices, matches your M-Pesa payments to them and keeps the books your accountant asks for in March. Three plans, priced in shillings, paid by M-Pesa or card.</p>
+    </div>
+    <div class="billing">
+      <b id="billing-label">Billing</b>
+      <div class="switch" role="group" aria-labelledby="billing-label">
+        <button type="button" data-mode="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-mode="yearly" aria-pressed="false">Yearly</button>
+      </div>
+      <small id="billing-note">Pay by the month. Stop whenever you like.</small>
+    </div>
+  </section>
+
+  <section id="plans" class="sheet" aria-label="Plan comparison">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">
+            <span class="plan-name">Duka</span>
+            <span class="plan-for">One person, a handful of clients</span>
+            <span class="amount" data-monthly="0" data-yearly="0"><sup>KSh</sup><em>0</em></span>
+            <span class="per">free, no card needed</span>
+            <a class="btn" href="#">Start free</a>
+          </th>
+          <th scope="col">
+            <span class="plan-name">Biashara</span>
+            <span class="plan-for">A shop, studio or consultancy with staff</span>
+            <span class="amount" data-monthly="1500" data-yearly="1250"><sup>KSh</sup><em>1,500</em></span>
+            <span class="per" data-per>per month</span>
+            <a class="btn btn-primary" href="#">Choose Biashara</a>
+          </th>
+          <th scope="col">
+            <span class="plan-name">Ofisi</span>
+            <span class="plan-for">Bookkeeping and accounting firms with many clients</span>
+            <span class="amount" data-monthly="4800" data-yearly="4000"><sup>KSh</sup><em>4,800</em></span>
+            <span class="per" data-per>per month</span>
+            <a class="btn" href="#">Choose Ofisi</a>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><th colspan="4" scope="colgroup">Invoicing</th></tr>
+        <tr><th scope="row">Invoices and quotes each month</th><td>10</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">KRA eTIMS-compliant invoices</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Send by WhatsApp, SMS or email</th><td>Email only</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Recurring invoices</th><td class="no">&ndash;</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+
+        <tr class="group"><th colspan="4" scope="colgroup">Getting paid</th></tr>
+        <tr><th scope="row">M-Pesa Till or Paybill matching</th><td class="no">&ndash;</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">STK push request on each invoice</th><td class="no">&ndash;</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Automatic reminders for late payers</th><td class="no">&ndash;</td><td>3 per invoice</td><td>Custom schedule</td></tr>
+
+        <tr class="group"><th colspan="4" scope="colgroup">Books and tax</th></tr>
+        <tr><th scope="row">Cashbook and expense tracking</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Bank statement import</th><td class="no">&ndash;</td><td>2 accounts <small>KCB, Equity, Co-op, NCBA</small></td><td>Unlimited</td></tr>
+        <tr><th scope="row">VAT and withholding tax summaries</th><td class="no">&ndash;</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Payroll with PAYE, NSSF and SHIF</th><td class="no">&ndash;</td><td>Up to 10 staff</td><td>Up to 50 staff per client</td></tr>
+
+        <tr class="group"><th colspan="4" scope="colgroup">People and support</th></tr>
+        <tr><th scope="row">Businesses under one login</th><td>1</td><td>1</td><td>25 <small>KSh 150 for each one after that</small></td></tr>
+        <tr><th scope="row">Accountant access, no extra seat</th><td class="no">&ndash;</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Support</th><td>Help centre</td><td>Email, replies in a day</td><td>Phone and WhatsApp, 8am&ndash;6pm</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="questions" class="notes">
+    <div>
+      <h2>Things small firms ask us</h2>
+      <dl class="faq">
+        <dt>Do I have to be registered for VAT?</dt>
+        <dd>No. Add your KRA PIN and turn VAT on only if you are registered. Turnover tax businesses get their own summary.</dd>
+        <dt>Can I pay with M-Pesa?</dt>
+        <dd>Yes. Our Paybill is shown at checkout and your receipt arrives by SMS. Cards work too, billed in shillings.</dd>
+        <dt>What happens to my invoices if I leave?</dt>
+        <dd>Export everything to Excel or PDF at any time. Invoices must be kept for five years, so we keep a read-only copy available for that long.</dd>
+        <dt>Is there a discount for yearly billing?</dt>
+        <dd>Yearly is two months free. Switch the toggle above to see the monthly equivalent.</dd>
+      </dl>
+    </div>
+    <aside class="receipt" aria-label="Sample bill for Biashara">
+      <h3>LEDGERLY RECEIPT</h3>
+      <div class="line"><span>Biashara, Jan</span><i></i><span>1,500.00</span></div>
+      <div class="line"><span>VAT 16%</span><i></i><span>240.00</span></div>
+      <div class="line"><span>Extra staff &times; 0</span><i></i><span>0.00</span></div>
+      <div class="line total"><span>Paid by M-Pesa</span><i></i><span>1,740.00</span></div>
+      <p>Prices above are before VAT. Thank you, asante sana.</p>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <p>Ledgerly Ltd, 4th Floor, Delta Corner Annex, Westlands, Nairobi</p>
+    <p><a href="tel:+254202000123">020 200 0123</a> &middot; <a href="mailto:habari@ledgerly.example">habari@ledgerly.example</a></p>
+  </div>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.switch button');
+const note = document.getElementById('billing-note');
+const notes = {
+  monthly: 'Pay by the month. Stop whenever you like.',
+  yearly: 'Pay for twelve months at once and get two free.'
+};
+
+function setBilling(mode) {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  document.querySelectorAll('.amount').forEach(el => {
+    const n = Number(el.dataset[mode]);
+    el.querySelector('em').textContent = n.toLocaleString('en-KE');
+  });
+  document.querySelectorAll('[data-per]').forEach(el => {
+    el.textContent = mode === 'yearly' ? 'per month, billed yearly' : 'per month';
+  });
+  note.textContent = notes[mode];
+}
+
+buttons.forEach(b => b.addEventListener('click', () => setBilling(b.dataset.mode)));
+</script>
+</body>
+</html>

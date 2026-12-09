@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mkate Bora - Sales today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6ECEE;
+  --panel:#F6F8F8;
+  --paper:#FCFBF6;
+  --ink:#1E1A17;
+  --ink-2:#55504A;
+  --line:#CBD4D7;
+  --crust:#B8641B;
+  --crust-d:#6F3A10;
+  --crumb:#E9C79A;
+  --teal:#1D5C5A;
+  --tomato:#B8322A;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font-family:var(--body);color:var(--ink);font-size:15px;line-height:1.45;padding:clamp(14px,3vw,36px);max-width:1280px;margin:0 auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.brand{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,48px);line-height:.95;letter-spacing:-.025em}
+.brand span{color:var(--crust)}
+.meta{font-family:var(--mono);font-size:13px;color:var(--ink-2);text-align:right}
+.meta b{color:var(--ink);font-weight:500}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+h2{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:2px}
+.sub{color:var(--ink-2);font-size:13.5px;margin-bottom:16px}
+
+/* receipt */
+.c-receipt{grid-column:span 4;background:none;border:0;padding:0}
+.receipt{
+  background:var(--paper);padding:24px 24px 34px;font-family:var(--mono);font-size:13px;
+  box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(30,26,23,.35);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100% repeat-x;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100% repeat-x;
+  height:100%;
+}
+.receipt h2{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.receipt .when{text-align:center;color:var(--ink-2);font-size:12px;margin-bottom:14px}
+.receipt .total-l{border-top:1.5px dashed var(--ink-2);padding-top:12px;color:var(--ink-2)}
+.receipt .total{font-family:var(--display);font-weight:800;font-size:clamp(44px,5.4vw,64px);letter-spacing:-.035em;line-height:1;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.receipt .total small{font-family:var(--mono);font-weight:400;font-size:14px;letter-spacing:0;margin-right:6px;color:var(--ink-2)}
+.delta{display:inline-block;font-size:12.5px;color:var(--teal);font-weight:500}
+.delta.down{color:var(--tomato)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
+.line + .line{border-top:1px dotted var(--line)}
+.tender{margin:14px 0 6px;display:flex;height:10px;border-radius:2px;overflow:hidden;gap:2px}
+.tender i{display:block;height:100%}
+.goal{margin-top:16px;border-top:1.5px dashed var(--ink-2);padding-top:12px}
+.goal .bar{height:8px;background:#E4E0D3;border-radius:1px;position:relative;margin:8px 0 6px}
+.goal .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.goal .bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--crust)}
+
+/* hours */
+.c-hours{grid-column:span 8}
+.hours-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.readout{font-family:var(--mono);font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:240px}
+.readout b{font-family:var(--display);font-size:20px;font-weight:700;margin-right:6px}
+.key{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);margin:4px 0 6px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;vertical-align:-2px;margin-right:6px}
+.key .k1::before{width:12px;height:12px;border-radius:6px 6px 1px 1px;background:var(--crust)}
+.key .k2::before{width:12px;height:12px;border-radius:6px 6px 1px 1px;border:1.5px dashed var(--crust)}
+.key .k3::before{width:14px;height:0;border-top:2.5px solid var(--ink);vertical-align:3px}
+.chart{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(3px,.8vw,10px);margin-top:8px;
+  background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+.hr{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:6px;border-radius:6px}
+.hr:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.plot{position:relative;height:230px;display:flex;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.loaf{display:block;width:100%;height:calc(var(--h)*100%);border-radius:999px 999px 2px 2px;background:linear-gradient(180deg,#D17B2A,var(--crust) 55%,#9B5116);position:relative;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*35ms);transition:filter .15s}
+.loaf::before{content:"";position:absolute;left:22%;right:22%;top:10%;height:min(22px,35%);
+  background:repeating-linear-gradient(115deg,transparent 0 4px,rgba(233,199,154,.85) 4px 6px);border-radius:3px;opacity:.9}
+.hr.now .loaf{background:linear-gradient(180deg,#E3A967,#D08A45 60%,#B9722F)}
+.hr.future .loaf{background:none;border:1.5px dashed var(--crust);border-bottom:0;opacity:.7}
+.hr.future .loaf::before{display:none}
+.hr:hover .loaf,.hr.on .loaf{filter:brightness(1.12) saturate(1.1)}
+.hr.on .lab{color:var(--ink);font-weight:600}
+.y{position:absolute;left:-3px;right:-3px;bottom:calc(var(--y)*100%);height:0;border-top:2.5px solid var(--ink);z-index:2}
+.lab{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:center}
+@keyframes rise{from{transform:scaleY(.04);opacity:0}to{transform:none;opacity:1}}
+
+/* products */
+.c-prod{grid-column:span 5}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;float:right;background:var(--paper)}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.prod{list-style:none;padding:0;margin:0}
+.prod li{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prod li:first-child{border-top:0}
+.rank{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.pname{font-weight:600}
+.pval{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.pbar{grid-column:2/4;height:7px;background:#DDE4E6;border-radius:4px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--crust);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.prod li:nth-child(1) .pbar i{background:var(--crust-d)}
+.other{margin-top:10px;font-size:13px;color:var(--ink-2)}
+
+/* branches */
+.c-br{grid-column:span 7}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.br{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.br-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.br-n{font-family:var(--display);font-weight:700;font-size:18px}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#D5E7E4;color:var(--teal)}
+.badge.behind{background:#F3D9D5;color:var(--tomato)}
+.br-v{font-family:var(--mono);font-size:22px;font-weight:500;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.br-v small{font-size:12px;color:var(--ink-2);margin-right:5px}
+.track{position:relative;height:10px;background:#DDE4E6;border-radius:5px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--teal)}
+.behind-t .track i{background:var(--tomato)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.br-f{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.legend2{font-size:12.5px;color:var(--ink-2);margin-top:12px}
+.legend2 u{display:inline-block;width:2px;height:12px;background:var(--ink);vertical-align:-2px;margin-right:5px;text-decoration:none}
+
+/* unsold */
+.c-un{grid-column:span 12}
+.un-wrap{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;align-items:start}
+.un-sum .big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;line-height:1}
+.un-sum p{color:var(--ink-2);margin-top:8px;max-width:30ch}
+.un-sum .tip{margin-top:16px;padding:12px 14px;background:var(--paper);border-left:4px solid var(--crust);border-radius:0 8px 8px 0;color:var(--ink);font-size:14px;max-width:none}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right;padding-right:0;padding-left:10px}
+td.n{font-weight:600}
+td.m{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:12px;min-width:120px;border-radius:3px;overflow:hidden;background:#DDE4E6}
+.stack i{display:block;height:100%}
+.stack .sold{background:#8E9A9C}
+.stack .left{background:repeating-linear-gradient(135deg,var(--tomato) 0 3px,#E7A39D 3px 6px)}
+.hot{color:var(--tomato);font-weight:600}
+
+@media (max-width:980px){
+  .c-receipt,.c-hours,.c-prod,.c-br{grid-column:span 12}
+  .receipt{height:auto}
+}
+@media (max-width:620px){
+  .branches{grid-template-columns:1fr}
+  .un-wrap{grid-template-columns:1fr}
+  .meta{text-align:left}
+  .card{padding:16px}
+  .plot{height:170px}
+  .lab{font-size:10px}
+  .lab.odd{visibility:hidden}
+  .readout{min-width:0;width:100%}
+  .hide-s{display:none}
+  .loaf::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .loaf{animation:none}
+  .pbar i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Mkate <span>Bora</span></div>
+  <div class="meta"><b>Wednesday 9 December 2026</b><br>Updated 15:40 &middot; 4 branches, Nairobi</div>
+</header>
+
+<main class="grid">
+
+  <section class="card c-receipt" aria-labelledby="t-take">
+    <div class="receipt">
+      <h2 id="t-take">Takings today</h2>
+      <div class="when">All branches &middot; 06:00 to 15:40</div>
+      <div class="total-l">Total so far</div>
+      <div class="total"><small>KES</small><span id="total"></span></div>
+      <div id="delta"></div>
+      <div class="tender" id="tenderbar" role="img" aria-label="Share of takings by payment method"></div>
+      <div id="tender"></div>
+      <div class="goal">
+        <div class="line"><span>Target for today</span><span id="target"></span></div>
+        <div class="bar"><i id="goalfill"></i><u id="goalpace"></u></div>
+        <div style="font-size:12px;color:var(--ink-2)" id="goaltext"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card c-hours" aria-labelledby="t-hours">
+    <div class="hours-top">
+      <div>
+        <h2 id="t-hours">Sales by hour</h2>
+        <p class="sub">Select an hour for the figures. Dashed loaves are yesterday's sales for hours still to come.</p>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+    </div>
+    <div class="key"><span class="k1">Today</span><span class="k2">Yesterday, rest of day</span><span class="k3">Yesterday, same hour</span></div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="card c-prod" aria-labelledby="t-prod">
+    <div class="seg" role="group" aria-label="Rank by">
+      <button type="button" aria-pressed="true" data-m="rev">Takings</button>
+      <button type="button" aria-pressed="false" data-m="qty">Units</button>
+    </div>
+    <h2 id="t-prod">Best sellers</h2>
+    <p class="sub">Since opening, all branches</p>
+    <ol class="prod" id="prod"></ol>
+    <div class="other" id="other"></div>
+  </section>
+
+  <section class="card c-br" aria-labelledby="t-br">
+    <h2 id="t-br">How each branch is doing</h2>
+    <p class="sub">Takings so far against each branch's daily target</p>
+    <div class="branches" id="branches"></div>
+    <p class="legend2"><u></u>Where a branch should be by 15:40 to hit target (70% of the day's sales are usually in by now)</p>
+  </section>
+
+  <section class="card c-un" aria-labelledby="t-un">
+    <h2 id="t-un">Left unsold yesterday</h2>
+    <p class="sub">Tuesday 8 December, counted at closing</p>
+    <div class="un-wrap">
+      <div class="un-sum">
+        <div class="big" id="un-cost"></div>
+        <p id="un-text"></p>
+        <p class="tip" id="un-tip"></p>
+      </div>
+      <table>
+        <thead><tr><th>Product</th><th>Sold vs left</th><th class="r">Left</th><th class="r hide-s">Of baked</th><th class="r">Cost</th><th class="hide-s">Most left at</th></tr></thead>
+        <tbody id="un"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const fmt = n => n.toLocaleString("en-KE");
+const $ = id => document.getElementById(id);
+
+/* ---------- data ---------- */
+const NOW_H = 15;                       // 15:40, so the 15:00 hour is still filling
+const hours = [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const today = [4200,11800,15600,9800,7400,8200,13900,12400,8100,7000];
+const yest  = [5000,10900,14200,10500,6800,7600,12100,11800,8600,7800,6400,7200,5100,2800,900];
+
+const pay = [["M-Pesa",61500,"#1D5C5A"],["Cash",29300,"#B8641B"],["Card",7600,"#1E1A17"]];
+const target = 140000, pace = 0.70;
+
+const branches = [
+  {n:"Westlands", v:34200, t:48000, y:33100},
+  {n:"Kilimani",  v:28600, t:40000, y:26400},
+  {n:"Eastleigh", v:22900, t:32000, y:24700},
+  {n:"Karen",     v:12700, t:20000, y:11100},
+];
+
+const products = [
+  {n:"Samosa",       q:260, p:50},
+  {n:"Meat pie",     q:98,  p:120},
+  {n:"Brown bread",  q:118, p:90},
+  {n:"White bread",  q:142, p:70},
+  {n:"Mandazi",      q:420, p:20},
+  {n:"Doughnut",     q:130, p:60},
+  {n:"Croissant",    q:48,  p:150},
+  {n:"Chapati",      q:190, p:30},
+];
+const otherRev = 23980;
+
+const unsold = [
+  {n:"Croissant",   baked:90,  left:27, c:65, at:"Karen"},
+  {n:"White bread", baked:320, left:41, c:42, at:"Karen"},
+  {n:"Brown bread", baked:180, left:22, c:55, at:"Kilimani"},
+  {n:"Doughnut",    baked:200, left:34, c:25, at:"Karen"},
+  {n:"Meat pie",    baked:160, left:18, c:58, at:"Westlands"},
+  {n:"Mandazi",     baked:700, left:96, c:9,  at:"Eastleigh"},
+  {n:"Samosa",      baked:420, left:12, c:22, at:"Eastleigh"},
+];
+
+/* ---------- takings receipt ---------- */
+const total = today.reduce((a,b)=>a+b,0);
+const yTo = yest.slice(0,today.length).reduce((a,b)=>a+b,0);
+const dPct = (total/yTo-1)*100;
+$("total").textContent = fmt(total);
+$("delta").innerHTML = `<span class="delta ${dPct<0?"down":""}">${dPct>=0?"Up":"Down"} ${Math.abs(dPct).toFixed(1)}% on yesterday by this time (KES ${fmt(yTo)})</span>`;
+$("tenderbar").innerHTML = pay.map(p=>`<i style="width:${p[1]/total*100}%;background:${p[2]}"></i>`).join("");
+$("tender").innerHTML = pay.map(p=>`<div class="line"><span><span style="display:inline-block;width:9px;height:9px;background:${p[2]};margin-right:8px"></span>${p[0]}</span><span>${fmt(p[1])}</span></div>`).join("");
+$("target").textContent = "KES " + fmt(target);
+$("goalfill").style.width = (total/target*100)+"%";
+$("goalpace").style.left = (pace*100)+"%";
+const gap = total - target*pace;
+$("goaltext").textContent = `${Math.round(total/target*100)}% of target. ${gap>=0?`KES ${fmt(Math.round(gap))} ahead of`:`KES ${fmt(Math.round(-gap))} behind`} the usual pace (orange mark).`;
+
+/* ---------- hourly chart ---------- */
+const max = Math.max(...today, ...yest) * 1.04;
+const hh = h => String(h).padStart(2,"0")+":00";
+const chart = $("chart");
+chart.innerHTML = hours.map((h,i)=>{
+  const t = today[i];
+  const cls = i<today.length-1 ? "" : (i===today.length-1 ? "now" : "future");
+  const v = t!==undefined ? t : yest[i];
+  return `<button type="button" class="hr ${cls}" data-i="${i}" aria-label="${hh(h)}: ${t!==undefined?"KES "+fmt(t):"not yet open"}, yesterday KES ${fmt(yest[i])}">
+    <span class="plot"><i class="loaf" style="--h:${v/max};--i:${i}"></i><b class="y" style="--y:${yest[i]/max}"></b></span>
+    <span class="lab ${h%2?"odd":""}">${h}</span></button>`;
+}).join("");
+
+const peak = today.indexOf(Math.max(...today));
+function show(i){
+  const t = today[i], y = yest[i];
+  let body;
+  if(t===undefined){
+    body = `<b>${hh(hours[i])}</b>Not trading yet<br>Yesterday: KES ${fmt(y)}`;
+  } else {
+    const d = (t/y-1)*100;
+    const partial = i===today.length-1 ? " (so far)" : "";
+    body = `<b>KES ${fmt(t)}</b>${hh(hours[i])}${partial}<br>Yesterday: KES ${fmt(y)}${i===today.length-1?"":` (${d>=0?"+":""}${d.toFixed(0)}%)`}`;
+  }
+  $("readout").innerHTML = body;
+  chart.querySelectorAll(".hr").forEach((b,j)=>b.classList.toggle("on",j===i));
+}
+chart.addEventListener("click",e=>{const b=e.target.closest(".hr"); if(b) show(+b.dataset.i)});
+chart.addEventListener("mouseover",e=>{const b=e.target.closest(".hr"); if(b) show(+b.dataset.i)});
+chart.addEventListener("focusin",e=>{const b=e.target.closest(".hr"); if(b) show(+b.dataset.i)});
+chart.addEventListener("mouseleave",()=>show(peak));
+show(peak);
+
+/* ---------- best sellers ---------- */
+let mode = "rev";
+function renderProd(){
+  const rows = products.map(p=>({...p, rev:p.q*p.p}))
+    .sort((a,b)=>b[mode]-a[mode]);
+  const top = rows[0][mode];
+  $("prod").innerHTML = rows.map((p,i)=>`<li>
+    <span class="rank">${i+1}</span><span class="pname">${p.n}</span>
+    <span class="pval">${mode==="rev"?"KES "+fmt(p.rev):fmt(p.q)+" sold"}</span>
+    <span class="pbar"><i style="width:${p[mode]/top*100}%"></i></span></li>`).join("");
+  $("other").textContent = mode==="rev"
+    ? `Everything else: KES ${fmt(otherRev)} across 23 products.`
+    : `Ranked by units. Samosas lead, but meat pies bring in more per tray.`;
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  mode = b.dataset.m;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderProd();
+}));
+renderProd();
+
+/* ---------- branches ---------- */
+$("branches").innerHTML = branches.map(b=>{
+  const pct = b.v/b.t*100, ahead = b.v >= b.t*pace;
+  const d = (b.v/b.y-1)*100;
+  return `<div class="br ${ahead?"":"behind-t"}">
+    <div class="br-h"><span class="br-n">${b.n}</span><span class="badge ${ahead?"":"behind"}">${ahead?"On pace":"Behind pace"}</span></div>
+    <div class="br-v"><small>KES</small>${fmt(b.v)}</div>
+    <div class="track" role="img" aria-label="${Math.round(pct)}% of target"><i style="width:${Math.min(pct,100)}%"></i><u style="left:${pace*100}%"></u></div>
+    <div class="br-f"><span>${Math.round(pct)}% of ${fmt(b.t)}</span><span>${d>=0?"+":""}${d.toFixed(1)}% on yesterday</span></div>
+  </div>`;
+}).join("");
+
+/* ---------- unsold ---------- */
+const uCost = unsold.reduce((a,u)=>a+u.left*u.c,0);
+const uLeft = unsold.reduce((a,u)=>a+u.left,0);
+$("un-cost").textContent = "KES " + fmt(uCost);
+$("un-text").textContent = `${fmt(uLeft)} items went unsold yesterday, valued at what they cost to make.`;
+$("un-tip").textContent = "Croissants had the worst day: 3 in 10 were left. Karen bakes the most extra, so start there when you set today's trays.";
+unsold.sort((a,b)=>b.left*b.c-a.left*a.c);
+$("un").innerHTML = unsold.map(u=>{
+  const pct = u.left/u.baked*100;
+  return `<tr>
+    <td class="n">${u.n}</td>
+    <td><div class="stack" role="img" aria-label="${u.baked-u.left} sold, ${u.left} left of ${u.baked} baked"><i class="sold" style="width:${100-pct}%"></i><i class="left" style="width:${pct}%"></i></div></td>
+    <td class="r m">${u.left}</td>
+    <td class="r m hide-s ${pct>=20?"hot":""}">${Math.round(pct)}%</td>
+    <td class="r m">KES ${fmt(u.left*u.c)}</td>
+    <td class="hide-s">${u.at}</td></tr>`;
+}).join("");
+</script>
+</body>
+</html>

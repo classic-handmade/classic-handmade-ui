@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanjiru &amp; Oduya, Advocates &middot; Nairobi</title>
+<style>
+:root {
+  --paper: #f4eddc;
+  --paper-2: #ebe2cb;
+  --ink: #221c18;
+  --muted: #5d5247;
+  --oxblood: #7a1f24;
+  --oxblood-dark: #5c1519;
+  --rule: #b9aa8c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  background-image: radial-gradient(rgba(90,60,20,.06) 1px, transparent 1px);
+  background-size: 5px 5px;
+  font: 17px/1.6 var(--serif);
+}
+a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+.label { font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--oxblood); }
+
+.page { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1120px; margin: 0 auto; }
+
+.rail { position: sticky; top: 0; align-self: start; height: 100vh; padding: 40px 28px 28px 24px; border-right: 3px double var(--ink); display: flex; flex-direction: column; }
+.firm { font-size: 31px; line-height: 1.05; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+.firm span { display: block; font-style: italic; font-weight: 400; font-size: 26px; color: var(--oxblood); }
+.est { margin: 10px 0 0; font: 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.rail nav { margin-top: 36px; border-top: 1px solid var(--ink); }
+.rail nav a { display: flex; justify-content: space-between; padding: 10px 2px; min-height: 42px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font: 600 14px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.rail nav a:hover { background: var(--paper-2); color: var(--oxblood); }
+.rail nav a i { font: italic 15px var(--serif); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.rail address { margin-top: auto; font-style: normal; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+main { padding: 40px 36px 60px; min-width: 0; }
+section { padding: 52px 0 12px; }
+section + section { border-top: 1px solid var(--ink); margin-top: 44px; }
+h2 { font-size: 34px; line-height: 1.15; margin: 6px 0 8px; font-weight: 700; }
+.lede { max-width: 58ch; color: var(--muted); margin: 0 0 28px; }
+
+.intro { padding-top: 0; }
+.intro h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; margin: 12px 0 22px; letter-spacing: -.02em; font-weight: 700; max-width: 14ch; }
+.intro h1 em { color: var(--oxblood); }
+.intro p { max-width: 56ch; font-size: 19px; }
+.intro p:first-of-type::first-letter { float: left; font-size: 3.4em; line-height: .85; padding: 4px 8px 0 0; color: var(--oxblood); font-weight: 700; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 24px; }
+
+.btn { display: inline-block; min-height: 44px; padding: 11px 22px; font: 600 14px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--oxblood-dark); border-radius: 2px; cursor: pointer; }
+.btn-primary { color: #fff6e8; background: linear-gradient(#8c2a2f, var(--oxblood)); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 3px rgba(0,0,0,.3); }
+.btn-primary:hover { background: var(--oxblood-dark); color: #fff6e8; }
+.btn-primary:active { box-shadow: 0 2px 4px rgba(0,0,0,.35) inset; }
+
+.areas { list-style: none; margin: 0; padding: 0; counter-reset: area; border-top: 3px double var(--ink); }
+.areas li { counter-increment: area; display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.areas li::before { content: counter(area, upper-roman); grid-row: span 2; font-size: 30px; line-height: 1; font-style: italic; color: var(--oxblood); }
+.areas h3 { margin: 0; font-size: 21px; }
+.areas p { margin: 0; color: var(--muted); max-width: 62ch; }
+.areas .act { font: 13px/1.4 var(--sans); letter-spacing: .04em; color: var(--ink); }
+
+.schedule { background: #fbf6e8; border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--rule); padding: 28px 30px 24px; }
+.schedule header { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+.schedule header h3 { margin: 4px 0 0; font-size: 24px; font-variant: small-caps; letter-spacing: .08em; }
+.schedule h4 { margin: 24px 0 6px; font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--oxblood); }
+.fees { list-style: none; margin: 0; padding: 0; }
+.fees li { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; }
+.fees li::after { content: ""; order: 2; flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(-4px); min-width: 12px; }
+.fees .what { order: 1; }
+.fees .what small { display: block; font: 13px/1.35 var(--sans); color: var(--muted); }
+.fees .price { order: 3; font-variant-numeric: tabular-nums lining-nums; font-weight: 700; white-space: nowrap; }
+.fine { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+
+.partners { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.partner figure { margin: 0 0 14px; }
+.portrait { aspect-ratio: 4 / 5; border: 1px solid var(--ink); padding: 8px; background: #fbf6e8; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.portrait div { height: 100%; display: grid; place-items: center; text-align: center; font: 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: repeating-linear-gradient(135deg, #d9cdb0 0 8px, #e4dac2 8px 16px); }
+.partner figcaption { font: italic 13px var(--serif); color: var(--muted); margin-top: 6px; }
+.partner h3 { margin: 0; font-size: 24px; }
+.partner .role { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); margin: 2px 0 10px; }
+.partner p { margin: 0 0 10px; }
+.partner dl { margin: 12px 0 0; font-size: 14px; border-top: 1px solid var(--rule); }
+.partner dt, .partner dd { display: inline; }
+.partner dt { font: 600 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.partner dd { margin: 0; }
+.partner dl div { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+blockquote { margin: 36px 0 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--oxblood); font-size: 22px; line-height: 1.4; font-style: italic; max-width: 40ch; }
+blockquote cite { display: block; margin-top: 8px; font: 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--muted); }
+
+form { background: #fbf6e8; border: 1px solid var(--ink); border-top: 8px solid var(--oxblood); padding: 26px 30px 28px; box-shadow: 4px 4px 0 var(--rule); }
+.formhead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+.formhead strong { font-size: 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 16px; }
+label, legend { display: block; margin-bottom: 4px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+input, select, textarea { width: 100%; min-height: 44px; padding: 9px 11px; font: 17px var(--serif); color: var(--ink); background: #fffdf6; border: 1px solid #6b5f50; border-radius: 2px; box-shadow: 0 1px 3px rgba(60,40,10,.18) inset; }
+textarea { min-height: 110px; resize: vertical; }
+fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slots label { margin: 0; cursor: pointer; }
+.slots input { position: absolute; opacity: 0; width: 1px; min-height: 0; }
+.slots span { display: block; text-align: center; padding: 9px 4px; min-height: 52px; border: 1px solid #6b5f50; background: #fffdf6; font: 600 13px/1.3 var(--sans); letter-spacing: .02em; text-transform: none; }
+.slots span b { display: block; font: 700 17px var(--serif); }
+.slots label:hover span { background: var(--paper-2); }
+.slots input:checked + span { background: var(--oxblood); color: #fff6e8; border-color: var(--oxblood-dark); box-shadow: 0 2px 4px rgba(0,0,0,.35) inset; }
+.slots input:focus-visible + span { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+.small { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.error { color: #8a1018; font: 600 14px var(--sans); margin: 0 0 12px; min-height: 0; }
+.receipt { display: none; margin-top: 20px; padding: 18px 22px; border: 2px dashed var(--oxblood); background: #fffdf6; }
+.receipt.shown { display: block; }
+.receipt h3 { margin: 0 0 6px; font-size: 20px; }
+.receipt p { margin: 0 0 6px; }
+
+footer { border-top: 3px double var(--ink); margin-top: 56px; padding-top: 16px; font: 13px/1.6 var(--sans); color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .rail nav a, .slots span { transition: background-color .15s; }
+}
+
+@media (max-width: 860px) {
+  .page { display: block; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 3px double var(--ink); padding: 24px 20px 0; }
+  .firm br { display: none; }
+  .rail nav { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .rail nav a i { display: none; }
+  .rail address { display: none; }
+  main { padding: 28px 20px 48px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .partners, .row { grid-template-columns: 1fr; }
+  .areas li { grid-template-columns: 40px 1fr; }
+  .schedule, form { padding: 20px 16px; }
+  .fees li { flex-wrap: wrap; }
+  .fees li::after { display: none; }
+  .fees .price { margin-left: auto; }
+  h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="rail">
+    <p class="firm">Wanjiru <span>&amp; Oduya</span></p>
+    <p class="est">Advocates &middot; Est. 2009</p>
+    <nav aria-label="Sections">
+      <a href="#practice">Practice <i>i.</i></a>
+      <a href="#fees">Fees <i>ii.</i></a>
+      <a href="#partners">Partners <i>iii.</i></a>
+      <a href="#consult">Consult <i>iv.</i></a>
+    </nav>
+    <address>
+      4th Floor, Kinyanjui House<br>
+      Kimathi Street, Nairobi CBD<br>
+      Mon&ndash;Fri, 8.30am&ndash;5.30pm<br>
+      <a href="tel:+254202345678">020 234 5678</a>
+    </address>
+  </aside>
+
+  <main>
+    <section class="intro" id="top">
+      <span class="label">Advocates of the High Court of Kenya</span>
+      <h1>Plain advice on land, family and <em>business.</em></h1>
+      <p>We are two partners and four associates on Kimathi Street. We act for families trying to settle an estate, for buyers who want to know the title is clean before the money moves, and for small companies that need their contracts to hold.</p>
+      <p>You will know the price before we start, and you will deal with a partner, not a call centre.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#consult">Ask for a consultation</a>
+        <a href="#fees">Read our fee schedule</a>
+      </div>
+    </section>
+
+    <section id="practice">
+      <span class="label">Practice areas</span>
+      <h2>What we take instructions on</h2>
+      <p class="lede">Six kinds of work, which together make up nearly everything we do. If yours is not listed, ask; we will say so honestly if someone else would serve you better.</p>
+      <ol class="areas">
+        <li><h3>Land and conveyancing</h3><p>Sale and purchase, official searches at the Ardhi registry, charges, leases, and boundary and title disputes before the Environment and Land Court.</p><span class="act">Land Registration Act, 2012</span></li>
+        <li><h3>Succession and estates</h3><p>Petitions for grant of probate or letters of administration, objections, and the quieter work of getting a family to agree on a distribution.</p><span class="act">Law of Succession Act, Cap. 160</span></li>
+        <li><h3>Employment and labour</h3><p>Unfair termination, redundancy, contracts and settlement agreements, for employees and for employers. Claims go to the Employment and Labour Relations Court.</p><span class="act">Employment Act, 2007</span></li>
+        <li><h3>Company and commercial</h3><p>Incorporation, shareholder agreements, supply and distribution contracts, debt recovery and demand letters.</p><span class="act">Companies Act, 2015</span></li>
+        <li><h3>Family law</h3><p>Divorce, child custody and maintenance, marriage registration and prenuptial agreements.</p><span class="act">Matrimonial Property Act, 2013</span></li>
+        <li><h3>Tenancy and landlord matters</h3><p>Tenancy agreements, rent arrears, notices to vacate, and appearances before the Business Premises Rent Tribunal.</p><span class="act">Landlord and Tenant (Shops, Hotels and Catering Establishments) Act, Cap. 301</span></li>
+      </ol>
+    </section>
+
+    <section id="fees">
+      <span class="label">Fees</span>
+      <h2>What it costs, before we begin</h2>
+      <p class="lede">Fixed fees where the work can be measured; hourly where it cannot. Court filing fees, stamp duty and registration charges are paid at cost and shown on your invoice.</p>
+      <div class="schedule">
+        <header>
+          <span class="label">Schedule of fees &middot; Effective 1 January 2026</span>
+          <h3>Wanjiru &amp; Oduya, Advocates</h3>
+        </header>
+
+        <h4>Consultation</h4>
+        <ul class="fees">
+          <li><span class="what">First meeting, 45 minutes<small>Credited against your fees if you instruct us</small></span><span class="price">KSh 3,500</span></li>
+          <li><span class="what">Written opinion on a single question</span><span class="price">KSh 12,000</span></li>
+        </ul>
+
+        <h4>Fixed fees</h4>
+        <ul class="fees">
+          <li><span class="what">Demand letter</span><span class="price">KSh 8,000</span></li>
+          <li><span class="what">Title search and due diligence<small>Per parcel, includes registry search and report</small></span><span class="price">KSh 25,000</span></li>
+          <li><span class="what">Private company incorporation<small>Excludes eCitizen registration fees</small></span><span class="price">KSh 35,000</span></li>
+          <li><span class="what">Tenancy agreement, residential</span><span class="price">KSh 10,000</span></li>
+          <li><span class="what">Uncontested probate or administration<small>From filing to confirmation of grant</small></span><span class="price">from KSh 90,000</span></li>
+        </ul>
+
+        <h4>By scale or by the hour</h4>
+        <ul class="fees">
+          <li><span class="what">Sale or purchase of land<small>Per the Advocates Remuneration Order</small></span><span class="price">scale fee</span></li>
+          <li><span class="what">Partner, per hour</span><span class="price">KSh 16,000</span></li>
+          <li><span class="what">Associate advocate, per hour</span><span class="price">KSh 8,500</span></li>
+        </ul>
+        <p class="fine">Prices exclude VAT at 16%. Pay by M-Pesa (Paybill 522 522, account: your invoice number), bank transfer or cheque. An eTIMS receipt accompanies every payment.</p>
+      </div>
+    </section>
+
+    <section id="partners">
+      <span class="label">The partners</span>
+      <h2>Who you will be dealing with</h2>
+      <div class="partners">
+        <article class="partner">
+          <figure><div class="portrait"><div>Photograph<br>4 &times; 5</div></div><figcaption>Grace Wanjiru, in chambers.</figcaption></figure>
+          <h3>Grace Wanjiru</h3>
+          <p class="role">Senior partner &middot; Land and succession</p>
+          <p>Grace has practised for twenty-one years, most of them in the Environment and Land Court. She is the person to see if a title is in doubt or a family cannot agree on a shamba.</p>
+          <dl>
+            <div><dt>Admitted</dt> <dd>2004, Advocate of the High Court</dd></div>
+            <div><dt>Education</dt> <dd>LL.B. University of Nairobi; Kenya School of Law</dd></div>
+            <div><dt>Member</dt> <dd>Law Society of Kenya</dd></div>
+          </dl>
+        </article>
+        <article class="partner">
+          <figure><div class="portrait"><div>Photograph<br>4 &times; 5</div></div><figcaption>Otieno Oduya, at the Milimani courts.</figcaption></figure>
+          <h3>Otieno Oduya</h3>
+          <p class="role">Partner &middot; Employment and commercial</p>
+          <p>Otieno came to the firm from a Westlands company secretary&rsquo;s office and still drafts contracts like someone who has had to enforce them. He appears often before the Employment and Labour Relations Court.</p>
+          <dl>
+            <div><dt>Admitted</dt> <dd>2011, Advocate of the High Court</dd></div>
+            <div><dt>Education</dt> <dd>LL.B. Moi University; Kenya School of Law</dd></div>
+            <div><dt>Member</dt> <dd>Law Society of Kenya; CIArb Kenya</dd></div>
+          </dl>
+        </article>
+      </div>
+      <blockquote>We would rather tell you a case is not worth bringing than take your retainer.<cite>Grace Wanjiru</cite></blockquote>
+    </section>
+
+    <section id="consult">
+      <span class="label">Consultation</span>
+      <h2>Ask to see a partner</h2>
+      <p class="lede">Tell us briefly what has happened. We reply within one working day to confirm the time, and tell you which documents to bring.</p>
+      <form id="request" novalidate>
+        <div class="formhead"><strong>Request for consultation</strong><span class="label">Fee KSh 3,500, payable at the meeting</span></div>
+        <p class="error" id="error" role="alert"></p>
+        <div class="row">
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="phone">Phone (M-Pesa number is fine)</label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="0712 345 678" autocomplete="tel"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="area">Kind of matter</label>
+            <select id="area" name="area">
+              <option value="">Choose one&hellip;</option>
+              <option>Land and conveyancing</option>
+              <option>Succession and estates</option>
+              <option>Employment and labour</option>
+              <option>Company and commercial</option>
+              <option>Family law</option>
+              <option>Tenancy and landlord matters</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Preferred time</legend>
+          <div class="slots">
+            <label><input type="radio" name="slot" value="Tue 10 Dec, 9.00am"><span>Tue 10 Dec<b>9.00am</b></span></label>
+            <label><input type="radio" name="slot" value="Tue 10 Dec, 2.30pm"><span>Tue 10 Dec<b>2.30pm</b></span></label>
+            <label><input type="radio" name="slot" value="Wed 11 Dec, 11.00am"><span>Wed 11 Dec<b>11.00am</b></span></label>
+            <label><input type="radio" name="slot" value="Thu 12 Dec, 9.00am"><span>Thu 12 Dec<b>9.00am</b></span></label>
+            <label><input type="radio" name="slot" value="Thu 12 Dec, 4.00pm"><span>Thu 12 Dec<b>4.00pm</b></span></label>
+            <label><input type="radio" name="slot" value="Fri 13 Dec, 10.30am"><span>Fri 13 Dec<b>10.30am</b></span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="matter">What happened, in a few lines</label><textarea id="matter" name="matter"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send request</button>
+        <p class="small">What you write here is confidential and is read only by the partners. Sending it does not make us your advocates until we confirm in writing.</p>
+        <div class="receipt" id="receipt" role="status" tabindex="-1"></div>
+      </form>
+    </section>
+
+    <footer>Wanjiru &amp; Oduya, Advocates &middot; 4th Floor, Kinyanjui House, Kimathi Street, P.O. Box 41207&ndash;00100 Nairobi &middot; info@wanjiruoduya.co.ke<br>Regulated by the Law Society of Kenya. Nothing on this page is legal advice.</footer>
+  </main>
+</div>
+
+<script>
+const form = document.getElementById('request');
+const errorBox = document.getElementById('error');
+const receipt = document.getElementById('receipt');
+
+function showError(message, field) {
+  errorBox.textContent = message;
+  field.focus();
+}
+
+function requestConsultation(event) {
+  event.preventDefault();
+  const data = new FormData(form);
+  const name = data.get('name').trim();
+  const phone = data.get('phone').replace(/[\s-]/g, '');
+  const email = data.get('email').trim();
+
+  if (!name) return showError('Please give us your name.', form.name);
+  if (!/^(\+254|0)[17]\d{8}$/.test(phone)) return showError('That phone number does not look right. Try 0712 345 678.', form.phone);
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) return showError('Check the email address.', form.email);
+  if (!data.get('area')) return showError('Choose the kind of matter, or "Not sure".', form.area);
+  if (!data.get('slot')) return showError('Pick a time that suits you.', form.slot[0]);
+
+  errorBox.textContent = '';
+  const first = name.split(' ')[0];
+  const ref = 'WO-' + String(Date.now()).slice(-5);
+  receipt.innerHTML = '<h3>Thank you, ' + first.replace(/</g, '&lt;') + '.</h3>' +
+    '<p>We have pencilled you in for <strong>' + data.get('slot') + '</strong> to discuss <em>' + data.get('area').toLowerCase() + '</em>.</p>' +
+    '<p>A partner will phone ' + form.phone.value.trim().replace(/</g, '&lt;') + ' within one working day to confirm. Your reference is <strong>' + ref + '</strong>.</p>';
+  receipt.classList.add('shown');
+  receipt.focus();
+  form.reset();
+}
+
+form.addEventListener('submit', requestConsultation);
+</script>
+</body>
+</html>

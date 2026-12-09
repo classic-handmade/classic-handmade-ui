@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanjiru &amp; Oduya Advocates, Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#ECE9F1; --paper:#FBFAFD; --ink:#1B1630; --jac:#5B3E96; --jac-d:#3F2A70; --acacia:#D9A441; --line:#CFC9DC; --mute:#5E5873;
+  --serif:'Young Serif',Georgia,serif; --sans:'Figtree',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acacia);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+
+header{position:sticky;top:0;z-index:5;background:var(--bone);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font:400 21px var(--serif);text-decoration:none}
+.brand i{font-style:normal;color:var(--jac)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--jac)}
+nav .btn{padding:8px 16px;font-size:14px}
+
+.btn{display:inline-block;background:var(--jac);color:#fff;border:0;padding:14px 24px;font:600 16px var(--sans);text-decoration:none;border-radius:3px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--jac-d)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+.hero{padding:84px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+h1{font:400 clamp(40px,5.6vw,72px)/1.04 var(--serif);letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--jac);background:linear-gradient(transparent 82%,var(--acacia) 82%,var(--acacia) 94%,transparent 94%)}
+.hero p.lead{font-size:20px;max-width:34em;margin:26px 0 34px;color:#38324D}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:22px;color:var(--mute);font-size:14px}
+
+/* Fee note: the signature */
+.note{background:var(--paper);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--jac);padding:28px 28px 22px;transform:rotate(1.2deg);position:relative}
+.note::before{content:"";position:absolute;inset:6px;border:1px dashed var(--line);pointer-events:none}
+.note h2{font:400 22px var(--serif);margin:6px 0 2px}
+.note .mono{color:var(--mute)}
+.note ul{list-style:none;padding:0;margin:18px 0 0}
+.note li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:15.5px}
+.note li::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-4px)}
+.note li span:first-child{order:1}
+.note li b{order:3;font:500 14.5px var(--mono)}
+.note .tot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:600}
+.note .tot b{font:500 17px var(--mono)}
+.stamp{position:absolute;right:20px;top:-18px;background:var(--acacia);padding:5px 12px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
+
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:44px}
+.head .mono{color:var(--jac);padding-top:10px}
+h2.t{font:400 clamp(30px,3.6vw,46px)/1.1 var(--serif);max-width:20em}
+
+/* practice areas */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.area{background:var(--paper);padding:28px 26px 30px;transition:background .25s}
+.area:hover{background:#fff}
+.area h3{font:400 22px/1.2 var(--serif);margin-bottom:10px}
+.area p{font-size:15.5px;color:#443E58}
+.area .mono{display:block;margin-top:16px;color:var(--jac);font-size:11.5px}
+
+/* fees */
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;text-align:left;color:var(--mute);padding:0 0 10px;border-bottom:2px solid var(--ink)}
+th:last-child,td:last-child{text-align:right}
+td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{font:500 15px var(--mono);white-space:nowrap;padding-left:12px}
+td small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.rules p{margin-bottom:16px}
+.rules h3{font:400 24px var(--serif);margin-bottom:14px}
+.rules .box{background:var(--ink);color:#EDE8F7;padding:24px;margin-top:26px;border-radius:3px}
+.rules .box b{color:var(--acacia)}
+
+/* partners */
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.p{display:grid;grid-template-columns:150px 1fr;gap:24px}
+.mug{aspect-ratio:3/4;background:var(--jac);color:var(--bone);display:grid;place-items:center;font:400 54px var(--serif);position:relative;overflow:hidden}
+.mug::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--acacia)}
+.p:nth-child(2) .mug{background:var(--ink)}
+.p h3{font:400 26px/1.15 var(--serif)}
+.p .mono{color:var(--jac);display:block;margin:6px 0 12px;font-size:11.5px}
+.p p{font-size:15.5px;color:#443E58;margin-bottom:10px}
+
+/* contact */
+.contact{background:var(--ink);color:#EDE8F7;border-top:0}
+.contact .head .mono{color:var(--acacia)}
+.cgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.cgrid dl{margin-top:28px}
+.cgrid dt{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--acacia);margin-top:18px}
+.cgrid dd{margin:2px 0 0}
+form{background:var(--paper);color:var(--ink);padding:32px;border-radius:3px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+label span{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:400 16px var(--sans);padding:11px 12px;border:1.5px solid #9C95B3;background:#fff;border-radius:3px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--jac);outline:3px solid #D8CCF2;outline-offset:0}
+textarea{min-height:110px;resize:vertical}
+.err{color:#A3261F;font-size:14px;margin-top:4px;display:none}
+.bad .err{display:block}.bad input,.bad select,.bad textarea{border-color:#A3261F}
+.done{display:none;background:var(--paper);color:var(--ink);padding:36px;border-radius:3px;border-left:8px solid var(--acacia)}
+.done h3{font:400 28px var(--serif);margin-bottom:10px}
+.done .ref{font:500 22px var(--mono);color:var(--jac);margin:12px 0}
+footer{background:var(--ink);color:#A9A2C0;padding:28px 0 40px;font-size:14px;border-top:1px solid #34294F}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rise{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  nav a:not(.btn){display:none}
+  .hero .wrap,.fees,.partners,.cgrid{grid-template-columns:1fr}
+  .head{grid-template-columns:1fr;gap:6px}
+  .areas{grid-template-columns:1fr 1fr}
+  .note{transform:none;margin-right:10px}
+}
+@media (max-width:600px){
+  .areas{grid-template-columns:1fr}
+  .p{grid-template-columns:100px 1fr;gap:16px}
+  form{grid-template-columns:1fr;padding:22px}
+  .wrap{padding:0 20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Wanjiru <i>&amp;</i> Oduya</a>
+    <nav aria-label="Main">
+      <a href="#areas">Practice areas</a>
+      <a href="#fees">Fees</a>
+      <a href="#partners">Partners</a>
+      <a class="btn" href="#consult">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="mono" style="color:var(--jac);margin-bottom:18px">Advocates &middot; Upper Hill, Nairobi</p>
+      <h1>Know what it will cost <em>before</em> we start.</h1>
+      <p class="lead">Wanjiru &amp; Oduya is a firm of two partners and five associates handling land, employment, family and business matters. We quote a fixed fee in writing at the first meeting, then tell you where your matter stands every Friday.</p>
+      <div class="cta">
+        <a class="btn" href="#consult">Book a consultation</a>
+        <a class="btn ghost" href="#fees">See our fees</a>
+      </div>
+      <small>Registered with the Law Society of Kenya. Mon to Fri, 8:30 to 17:30.</small>
+    </div>
+    <aside class="note" aria-label="Sample fee note">
+      <span class="stamp">Fixed fee</span>
+      <p class="mono">Sample fee note &middot; Land purchase</p>
+      <h2>Buying a plot in Kiambu</h2>
+      <ul>
+        <li><span>Search and due diligence</span><b>KES 15,000</b></li>
+        <li><span>Sale agreement review</span><b>KES 25,000</b></li>
+        <li><span>Transfer and registration</span><b>KES 40,000</b></li>
+        <li><span>Court and registry charges</span><b>at cost</b></li>
+      </ul>
+      <div class="tot"><span>Our fee</span><b>KES 80,000</b></div>
+    </aside>
+  </div>
+</div>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="head rise">
+      <p class="mono">Practice areas</p>
+      <h2 class="t">Six kinds of problem we handle every week.</h2>
+    </div>
+    <div class="areas rise">
+      <article class="area"><h3>Land and conveyancing</h3><p>Purchases, sales, leases, title searches, succession of property and boundary disputes at the Land Registry and the Environment and Land Court.</p><span class="mono">From KES 40,000</span></article>
+      <article class="area"><h3>Employment</h3><p>Contracts, redundancy, unfair termination claims and disciplinary hearings, for employees and for employers.</p><span class="mono">From KES 20,000</span></article>
+      <article class="area"><h3>Family and succession</h3><p>Wills, probate and letters of administration, child custody and maintenance, and uncontested divorce.</p><span class="mono">From KES 30,000</span></article>
+      <article class="area"><h3>Business and contracts</h3><p>Company and business name registration, shareholder agreements, supplier and tenancy contracts.</p><span class="mono">From KES 15,000</span></article>
+      <article class="area"><h3>Debt and disputes</h3><p>Demand letters, negotiated settlements, mediation and small-claims and High Court representation.</p><span class="mono">From KES 10,000</span></article>
+      <article class="area"><h3>Immigration and permits</h3><p>Work permits, dependant passes and permanent residence for individuals and the companies hiring them.</p><span class="mono">From KES 25,000</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="wrap">
+    <div class="head rise">
+      <p class="mono">Fees</p>
+      <h2 class="t">Fixed fees for most work. An hourly rate only when we cannot know the scope.</h2>
+    </div>
+    <div class="fees rise">
+      <div>
+        <table>
+          <thead><tr><th>Service</th><th>Our fee</th></tr></thead>
+          <tbody>
+            <tr><td>First consultation, 45 minutes<small>Deducted from your fee if you instruct us</small></td><td>KES 3,000</td></tr>
+            <tr><td>Company registration<small>Includes name search, CR12 and KRA PIN</small></td><td>KES 15,000</td></tr>
+            <tr><td>Employment contract review</td><td>KES 20,000</td></tr>
+            <tr><td>Will drafting</td><td>KES 30,000</td></tr>
+            <tr><td>Residential lease agreement</td><td>KES 25,000</td></tr>
+            <tr><td>Land purchase, start to finish<small>Excludes stamp duty and registry fees</small></td><td>KES 80,000</td></tr>
+            <tr><td>Hourly rate, partner<small>For court matters that cannot be scoped</small></td><td>KES 12,000</td></tr>
+            <tr><td>Hourly rate, associate</td><td>KES 6,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rules">
+        <h3>How we charge</h3>
+        <p>You get a written fee agreement before any work starts. It states the fee, what it covers and what it does not.</p>
+        <p>Stamp duty, registry fees, court filing fees and valuation costs are paid by you at the actual amount. We show you the receipt.</p>
+        <p>Fees are exclusive of 16% VAT. You can pay by M-Pesa Paybill, bank transfer or cheque, and large matters can be paid in instalments.</p>
+        <div class="box"><b>If the scope grows,</b> we stop and ask you before charging anything more.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="head rise">
+      <p class="mono">Partners</p>
+      <h2 class="t">The two people whose names are on the door.</h2>
+    </div>
+    <div class="partners rise">
+      <article class="p">
+        <div class="mug" aria-hidden="true">GW</div>
+        <div>
+          <h3>Grace Wanjiru</h3>
+          <span class="mono">Managing partner &middot; Land, family</span>
+          <p>Admitted in 2006. Grace spent eight years at the Lands Registry bar before founding the firm, and still handles every contested title herself.</p>
+          <p>LLB, University of Nairobi. Diploma, Kenya School of Law.</p>
+        </div>
+      </article>
+      <article class="p">
+        <div class="mug" aria-hidden="true">JO</div>
+        <div>
+          <h3>James Oduya</h3>
+          <span class="mono">Partner &middot; Employment, business</span>
+          <p>Admitted in 2011. James previously worked in the legal department of a Nairobi bank and now advises small employers and the people who work for them.</p>
+          <p>LLB, Moi University. LLM, University of Cape Town.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="consult" class="contact">
+  <div class="wrap">
+    <div class="head">
+      <p class="mono">Consultation</p>
+      <h2 class="t">Tell us what happened. We will reply within one working day.</h2>
+    </div>
+    <div class="cgrid">
+      <div>
+        <p>A first consultation is 45 minutes at our office or on a call, and costs KES 3,000. If you then instruct us, that amount comes off your fee.</p>
+        <dl>
+          <dt>Office</dt><dd>4th Floor, Ngong Road Plaza<br>Upper Hill, Nairobi</dd>
+          <dt>Phone</dt><dd>+254 20 555 0142</dd>
+          <dt>Email</dt><dd>desk@wanjiruoduya.example</dd>
+        </dl>
+      </div>
+      <div>
+        <form id="f" novalidate>
+          <div class="full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><p class="err">Enter your name.</p></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0712 345 678" required><p class="err">Enter a phone number we can call.</p></div>
+          <div><label for="email">Email <span>(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div><label for="area">What is it about?</label>
+            <select id="area" required><option value="">Choose one</option><option>Land and conveyancing</option><option>Employment</option><option>Family and succession</option><option>Business and contracts</option><option>Debt and disputes</option><option>Immigration and permits</option><option>Not sure</option></select><p class="err">Choose the closest topic.</p></div>
+          <div><label for="mode">How would you like to meet?</label>
+            <select id="mode"><option>At the office</option><option>Phone call</option><option>Video call</option></select></div>
+          <div class="full"><label for="msg">Briefly, what has happened?</label><textarea id="msg" required></textarea><p class="err">Write a few lines so the right partner can prepare.</p></div>
+          <div class="full"><button class="btn" type="submit">Request consultation</button></div>
+        </form>
+        <div class="done" id="done" role="status" tabindex="-1">
+          <h3>Request received</h3>
+          <p id="doneMsg"></p>
+          <p class="ref" id="ref"></p>
+          <p>Quote this reference when you call. Your details stay with the two partners and are not shared.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Wanjiru &amp; Oduya Advocates. Regulated by the Law Society of Kenya.</span>
+    <span>Nothing on this page is legal advice.</span>
+  </div>
+</footer>
+
+<script>
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  f.querySelectorAll('[required]').forEach(el=>{
+    const bad=!el.value.trim();
+    el.parentElement.classList.toggle('bad',bad);
+    if(bad&&ok){el.focus();ok=false}
+  });
+  if(!ok)return;
+  const area=document.getElementById('area').value;
+  const d=new Date().toISOString().slice(2,10).replace(/-/g,'');
+  const n=String(Math.floor(Math.random()*900)+100);
+  const first=document.getElementById('name').value.trim().split(' ')[0];
+  document.getElementById('doneMsg').textContent=`Thank you, ${first}. A partner will contact you about your ${area==='Not sure'?'matter':area.toLowerCase()+' matter'} by phone within one working day.`;
+  document.getElementById('ref').textContent=`WO-${d}-${n}`;
+  f.style.display='none';
+  const dn=document.getElementById('done');dn.style.display='block';dn.focus();
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trattoria Lucia — Roman cooking in Trastevere</title>
+<meta name="description" content="Family-run Roman trattoria in Trastevere. Carbonara, cacio e pepe, saltimbocca. See the menu, opening hours and book a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#D9A33E;      /* Roman ochre plaster */
+  --wall-deep:#B9822A;
+  --marble:#EEEFEA;    /* cool street-plaque marble */
+  --ink:#191714;
+  --pine:#1F3A2C;      /* shutter green */
+  --tomato:#C23B22;
+  --stone:#6C6A62;
+  --display:'Young Serif',Georgia,serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--marble)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+
+/* top bar */
+header.bar{background:var(--wall);position:relative}
+.bar nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;gap:1rem;flex-wrap:wrap}
+.bar .mark{font-family:var(--display);font-size:1.15rem;text-decoration:none}
+.bar ul{list-style:none;display:flex;gap:1.5rem;padding:0;font-weight:600;font-size:.95rem}
+.bar ul a{text-decoration:none;border-bottom:2px solid transparent}
+.bar ul a:hover{border-color:var(--ink)}
+
+/* hero: the street plaque */
+.hero{background:var(--wall);padding:clamp(2rem,6vw,4.5rem) 0 clamp(3rem,8vw,6rem);
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(255,235,170,.35),transparent 60%),radial-gradient(ellipse at 100% 100%,rgba(120,70,10,.25),transparent 55%)}
+.plaque{background:var(--marble);max-width:820px;margin:0 auto;padding:clamp(1.5rem,4vw,2.75rem);position:relative;
+  border-radius:3px;box-shadow:0 1px 0 #fff inset,0 0 0 1px #bdbdb3,0 0 0 9px var(--marble),0 0 0 10px #9d9d93,0 22px 40px -14px rgba(60,30,0,.55)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#8a8a80);transform:translateY(-50%)}
+.plaque::before{left:-30px}.plaque::after{right:-30px}
+.plaque .small{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.6rem}
+.plaque h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,10.5vw,6.6rem);line-height:.95;letter-spacing:-.01em;margin:1.2rem 0 .3rem;text-transform:uppercase}
+.plaque h1 span{display:block;font-size:.34em;letter-spacing:.34em;margin-bottom:.4em}
+.plaque .tag{font-size:1.2rem;max-width:34ch;margin-top:1.25rem}
+.plaque .foot{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:1.75rem;border-top:1px solid var(--ink);padding-top:1rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.85rem}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--stone)}
+.status.open .dot{background:#2f8a4a;box-shadow:0 0 0 0 rgba(47,138,74,.6);animation:pulse 2.4s infinite}
+.status.closed .dot{background:var(--tomato)}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,138,74,0)}100%{box-shadow:0 0 0 0 rgba(47,138,74,0)}}
+.btn{display:inline-block;font:600 1rem var(--body);background:var(--ink);color:var(--marble);padding:.85rem 1.5rem;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--tomato)}
+.btn:active{transform:translateY(1px)}
+
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.25rem);line-height:1.05;margin:.4rem 0 1rem}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.story p+p{margin-top:1rem}
+.story p{max-width:56ch}
+
+/* menu */
+#menu{background:var(--pine);color:var(--marble)}
+#menu .eyebrow{color:#a9c1b2}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0 2.25rem;border-bottom:1px solid rgba(238,239,234,.3)}
+.tabs button{font:600 1rem var(--body);background:none;color:#cfdcd3;border:0;padding:.7rem 1rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--wall)}
+.tabs button:hover{color:#fff}
+.dishes{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.75rem clamp(2rem,6vw,5rem)}
+.dish .row{display:flex;align-items:baseline;gap:.6rem}
+.dish .name{font-family:var(--display);font-size:1.3rem}
+.dish .lead{flex:1;border-bottom:2px dotted rgba(238,239,234,.4);transform:translateY(-.3rem)}
+.dish .price{font-family:var(--mono);color:var(--wall)}
+.dish p{color:#cfdcd3;font-size:.98rem;max-width:42ch}
+.dish .tagline{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wall);margin-left:.4rem}
+.menu-note{margin-top:2.5rem;font-size:.92rem;color:#a9c1b2;max-width:60ch}
+.panel[hidden]{display:none}
+.panel{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* hours + location */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:left;padding:.75rem 0;border-bottom:1px solid #c9c9c0;font-weight:400}
+th{font-weight:600}
+td{font-family:var(--mono);font-size:.92rem;text-align:right}
+tr.today th,tr.today td{background:linear-gradient(90deg,var(--wall) 0 4px,transparent 4px);padding-left:.9rem;font-weight:600}
+tr.shut td{color:var(--tomato)}
+address{font-style:normal;font-size:1.25rem;margin:1rem 0 1.25rem;line-height:1.45}
+.map{margin-top:1.5rem;border:1px solid var(--ink);background:#e3e4dc;aspect-ratio:16/10;position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.dir li{margin-top:.4rem;list-style:none}
+.dir{padding:0;font-size:.97rem;color:#3c3a35}
+.dir b{font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-right:.5rem}
+
+/* booking */
+#book{background:var(--wall)}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+#book .eyebrow{color:#4a3510}
+form{background:var(--marble);padding:clamp(1.25rem,3vw,2rem);box-shadow:0 0 0 1px #bdbdb3,0 18px 34px -16px rgba(60,30,0,.5);display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:400 1rem var(--body);padding:.7rem .75rem;border:1px solid #8d8c83;border-radius:2px;background:#fff;color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wall);outline-offset:0;border-color:var(--ink)}
+.hint{font-weight:400;font-size:.82rem;color:var(--stone)}
+.err{color:var(--tomato);font-size:.85rem;font-weight:500;min-height:1.1em}
+.confirm{grid-column:1/-1;padding:1.1rem 1.25rem;border-left:5px solid var(--pine);background:#e2eadf}
+.confirm[hidden]{display:none}
+.confirm strong{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block;margin-bottom:.3rem}
+.call{margin-top:1.5rem;font-size:1rem;max-width:42ch}
+.call a{font-weight:700}
+
+footer{background:var(--ink);color:#bdbbb2;padding:2.5rem 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:var(--display);font-weight:400;color:var(--marble);font-size:1.2rem}
+
+@media (max-width:820px){
+  .story,.visit,.book,.dishes{grid-template-columns:1fr}
+  .plaque::before,.plaque::after{display:none}
+  .plaque{box-shadow:0 0 0 1px #bdbdb3,0 18px 30px -14px rgba(60,30,0,.55)}
+  .bar ul{gap:1rem;font-size:.88rem}
+}
+@media (max-width:520px){form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="mark" href="#top">Trattoria Lucia</a>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Hours &amp; location</a></li>
+        <li><a href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="plaque">
+      <div class="small"><span>Rione XIII</span><span>Trastevere · Roma</span></div>
+      <h1><span>Trattoria</span>Lucia</h1>
+      <p class="tag">Roman cooking, the way Lucia taught her daughters. Open since 1974.</p>
+      <div class="foot">
+        <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Checking hours…</span></div>
+        <a class="btn" href="#book">Book a table</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="wrap story">
+    <div>
+      <p class="eyebrow">Who cooks here</p>
+      <h2>Three generations, one kitchen.</h2>
+    </div>
+    <div>
+      <p>Lucia Ferrante opened the shutters on Via dei Genovesi in 1974 with six tables and a pot of oxtail. Today her daughters Marta and Giulia run the kitchen, and her grandson Tommaso pours the wine.</p>
+      <p>The menu stays short and Roman. Guanciale comes from a butcher in Norcia, the pecorino from Lazio, and the pasta is rolled each morning before we open. We cook what is good that week, so a few dishes change with the market.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <p class="eyebrow">Il menù</p>
+    <h2>What we cook.</h2>
+    <div class="tabs" role="tablist" aria-label="Menu sections">
+      <button role="tab" id="t0" aria-selected="true" aria-controls="p0">Antipasti</button>
+      <button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Primi</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Secondi</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Contorni &amp; dolci</button>
+    </div>
+
+    <div class="panel" id="p0" role="tabpanel" aria-labelledby="t0"><ul class="dishes">
+      <li class="dish"><div class="row"><span class="name">Carciofo alla romana</span><span class="lead"></span><span class="price">12</span></div><p>Roman artichoke braised with mint, garlic and olive oil.</p></li>
+      <li class="dish"><div class="row"><span class="name">Fiori di zucca fritti</span><span class="lead"></span><span class="price">11</span></div><p>Courgette flowers filled with mozzarella and anchovy, fried to order.</p></li>
+      <li class="dish"><div class="row"><span class="name">Supplì al telefono</span><span class="lead"></span><span class="price">8</span></div><p>Rice croquettes with ragù and a mozzarella core that stretches like a phone cord.</p></li>
+      <li class="dish"><div class="row"><span class="name">Burrata e puntarelle</span><span class="lead"></span><span class="price">13</span></div><p>Chicory shoots, anchovy and garlic dressing. Winter only.</p></li>
+      <li class="dish"><div class="row"><span class="name">Tagliere romano</span><span class="lead"></span><span class="price">16</span></div><p>Prosciutto, mortadella, pecorino romano and pickled vegetables.</p></li>
+      <li class="dish"><div class="row"><span class="name">Bruschetta al pomodoro</span><span class="lead"></span><span class="price">7</span></div><p>Grilled bread, tomatoes, basil, oil from Sabina.</p></li>
+    </ul></div>
+
+    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden><ul class="dishes">
+      <li class="dish"><div class="row"><span class="name">Spaghetti alla carbonara</span><span class="lead"></span><span class="price">15</span></div><p>Guanciale, egg yolk, pecorino, black pepper. No cream, ever.</p></li>
+      <li class="dish"><div class="row"><span class="name">Tonnarelli cacio e pepe</span><span class="lead"></span><span class="price">14</span></div><p>Fresh pasta, pecorino romano and toasted pepper.</p></li>
+      <li class="dish"><div class="row"><span class="name">Bucatini all'amatriciana</span><span class="lead"></span><span class="price">14</span></div><p>Guanciale, tomato, pecorino and a little chilli.</p></li>
+      <li class="dish"><div class="row"><span class="name">Rigatoni alla gricia</span><span class="lead"></span><span class="price">14</span></div><p>The amatriciana without the tomato. Older, and some say better.</p></li>
+      <li class="dish"><div class="row"><span class="name">Gnocchi del giovedì</span><span class="lead"></span><span class="price">13</span></div><p>Potato gnocchi with oxtail ragù. Thursdays only, as tradition says.</p></li>
+      <li class="dish"><div class="row"><span class="name">Ravioli di ricotta e spinaci</span><span class="lead"></span><span class="price">14</span></div><p>Sage butter and shaved pecorino. Vegetarian.</p></li>
+    </ul></div>
+
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden><ul class="dishes">
+      <li class="dish"><div class="row"><span class="name">Saltimbocca alla romana</span><span class="lead"></span><span class="price">19</span></div><p>Veal, prosciutto and sage in white wine and butter.</p></li>
+      <li class="dish"><div class="row"><span class="name">Coda alla vaccinara</span><span class="lead"></span><span class="price">21</span></div><p>Oxtail stewed four hours with celery and tomato. Lucia's own recipe.</p></li>
+      <li class="dish"><div class="row"><span class="name">Abbacchio scottadito</span><span class="lead"></span><span class="price">22</span></div><p>Grilled lamb chops, rosemary, lemon. Eat them with your fingers.</p></li>
+      <li class="dish"><div class="row"><span class="name">Trippa alla romana</span><span class="lead"></span><span class="price">16</span></div><p>Tripe with tomato, mint and pecorino.</p></li>
+      <li class="dish"><div class="row"><span class="name">Baccalà fritto</span><span class="lead"></span><span class="price">17</span></div><p>Salt cod in light batter with lemon.</p></li>
+      <li class="dish"><div class="row"><span class="name">Melanzane alla parmigiana</span><span class="lead"></span><span class="price">15</span></div><p>Aubergine, tomato, basil, parmesan. Vegetarian.</p></li>
+    </ul></div>
+
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden><ul class="dishes">
+      <li class="dish"><div class="row"><span class="name">Cicoria ripassata</span><span class="lead"></span><span class="price">6</span></div><p>Wild greens sautéed with garlic and chilli.</p></li>
+      <li class="dish"><div class="row"><span class="name">Patate al forno</span><span class="lead"></span><span class="price">6</span></div><p>Roast potatoes with rosemary.</p></li>
+      <li class="dish"><div class="row"><span class="name">Tiramisù di Lucia</span><span class="lead"></span><span class="price">8</span></div><p>Made each morning. Little coffee, plenty of mascarpone.</p></li>
+      <li class="dish"><div class="row"><span class="name">Crostata di ricotta e visciole</span><span class="lead"></span><span class="price">8</span></div><p>Sour cherry and ricotta tart from the Jewish Ghetto tradition.</p></li>
+      <li class="dish"><div class="row"><span class="name">Maritozzo con panna</span><span class="lead"></span><span class="price">6</span></div><p>Sweet bun split and filled with whipped cream.</p></li>
+      <li class="dish"><div class="row"><span class="name">Tartufo nero</span><span class="lead"></span><span class="price">7</span></div><p>Chocolate ice cream with a cherry heart.</p></li>
+    </ul></div>
+
+    <p class="menu-note">Prices in euro. Cover charge €2 per person. Please tell us about allergies before ordering. House wine from Frascati is €18 a carafe.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <p class="eyebrow">Orari</p>
+      <h2>Opening hours.</h2>
+      <table id="hours">
+        <caption class="hint" style="text-align:left;caption-side:bottom;padding-top:.8rem">Kitchen closes 30 minutes before closing time.</caption>
+        <tbody>
+          <tr data-d="1" class="shut"><th scope="row">Monday</th><td>Closed</td></tr>
+          <tr data-d="2"><th scope="row">Tuesday</th><td>12:30–15:00 · 19:00–23:00</td></tr>
+          <tr data-d="3"><th scope="row">Wednesday</th><td>12:30–15:00 · 19:00–23:00</td></tr>
+          <tr data-d="4"><th scope="row">Thursday</th><td>12:30–15:00 · 19:00–23:00</td></tr>
+          <tr data-d="5"><th scope="row">Friday</th><td>12:30–15:00 · 19:00–23:30</td></tr>
+          <tr data-d="6"><th scope="row">Saturday</th><td>12:30–15:30 · 19:00–23:30</td></tr>
+          <tr data-d="0"><th scope="row">Sunday</th><td>12:30–16:00 · closed evening</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="eyebrow">Dove</p>
+      <h2>Find us.</h2>
+      <address>Via dei Genovesi 14<br>00153 Roma (Trastevere)<br><a href="tel:+390655512345">+39 06 555 12345</a></address>
+      <ul class="dir">
+        <li><b>Tram</b>8 to Belli, then a three-minute walk.</li>
+        <li><b>Bus</b>H or 780 to Trastevere / Min. Pubblica Istruzione.</li>
+        <li><b>Walk</b>Ten minutes from Piazza Trilussa and the river.</li>
+      </ul>
+      <div class="map" aria-label="Simple map: Trattoria Lucia sits on Via dei Genovesi, one block from Viale di Trastevere and the Tiber">
+        <svg viewBox="0 0 400 250" role="img" aria-hidden="true">
+          <rect width="400" height="250" fill="#e3e4dc"/>
+          <path d="M-10 40 C80 10 140 60 220 30 S360 -10 420 20 L420 -10 L-10 -10Z" fill="#9fb8bf"/>
+          <text x="250" y="22" font-family="DM Mono,monospace" font-size="10" fill="#34525a" letter-spacing="2">TEVERE</text>
+          <g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round">
+            <path d="M0 150 L400 120"/><path d="M110 50 L140 250"/><path d="M260 60 L300 250"/><path d="M0 220 L400 200" stroke-width="7"/>
+          </g>
+          <g font-family="DM Mono,monospace" font-size="9" fill="#6C6A62" letter-spacing="1">
+            <text x="20" y="140" transform="rotate(-4 20 140)">VIA DEI GENOVESI</text>
+            <text x="268" y="195" transform="rotate(84 268 195)">V.LE DI TRASTEVERE</text>
+          </g>
+          <circle cx="150" cy="140" r="22" fill="#C23B22" opacity=".18"/>
+          <circle cx="150" cy="140" r="8" fill="#C23B22" stroke="#fff" stroke-width="3"/>
+          <text x="164" y="118" font-family="Young Serif,serif" font-size="14" fill="#191714">Lucia</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <div>
+      <p class="eyebrow">Prenota</p>
+      <h2>Book a table.</h2>
+      <p>Tell us when and how many. We confirm by phone or message within a few hours, and always the same day for tonight's table.</p>
+      <p class="call">Parties of nine or more, or booking for today? Call <a href="tel:+390655512345">+39 06 555 12345</a>.</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <label>Date
+        <input type="date" id="date" required>
+        <span class="err" id="eDate"></span>
+      </label>
+      <label>Time
+        <select id="time" required></select>
+        <span class="err" id="eTime"></span>
+      </label>
+      <label>Guests
+        <select id="guests">
+          <option>1</option><option>2</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </label>
+      <label>Seating
+        <select id="seat"><option>Inside</option><option>Courtyard (weather permitting)</option></select>
+      </label>
+      <label>Name
+        <input type="text" id="name" autocomplete="name" required>
+        <span class="err" id="eName"></span>
+      </label>
+      <label>Phone
+        <input type="tel" id="phone" autocomplete="tel" required>
+        <span class="err" id="ePhone"></span>
+      </label>
+      <label class="full">Allergies or occasion <span class="hint">(optional)</span>
+        <textarea id="note" rows="2"></textarea>
+      </label>
+      <div class="full"><button class="btn" type="submit">Request this table</button></div>
+      <div class="confirm" id="confirm" role="status" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Trattoria Lucia</b><br>Via dei Genovesi 14, 00153 Roma</div>
+    <div>+39 06 555 12345<br>ciao@trattorialucia.example</div>
+  </div>
+</footer>
+
+<script>
+// Menu tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(i){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{if(e.key==='ArrowRight')pick((i+1)%tabs.length);if(e.key==='ArrowLeft')pick((i+tabs.length-1)%tabs.length)}});
+
+// Hours in Rome time
+const H={0:[[12.5,16]],1:[],2:[[12.5,15],[19,23]],3:[[12.5,15],[19,23]],4:[[12.5,15],[19,23]],5:[[12.5,15],[19,23.5]],6:[[12.5,15.5],[19,23.5]]};
+const fmt=h=>{const m=Math.round((h%1)*60);return String(Math.floor(h)).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+function rome(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;const d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];return{d,h:(+g('hour')%24)+ +g('minute')/60}}
+(function status(){
+  const {d,h}=rome();
+  document.querySelector(`#hours tr[data-d="${d}"]`).classList.add('today');
+  const el=document.getElementById('status'),tx=document.getElementById('statusText');
+  const cur=H[d].find(([a,b])=>h>=a&&h<b);
+  if(cur){el.className='status open';tx.textContent='Open now in Rome, until '+fmt(cur[1])}
+  else{
+    let next=H[d].find(([a])=>a>h),label='today';
+    for(let i=1;!next&&i<=7;i++){const nd=(d+i)%7;if(H[nd].length){next=H[nd][0];label=i===1?'tomorrow':['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][nd]}}
+    el.className='status closed';tx.textContent='Closed now. Next opening '+label+' at '+fmt(next[0]);
+  }
+})();
+
+// Booking
+const date=document.getElementById('date'),time=document.getElementById('time');
+const iso=d=>d.toISOString().slice(0,10);
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+date.min=iso(tomorrow);date.value=iso(tomorrow);
+function slots(){
+  const d=new Date(date.value+'T12:00:00').getDay();time.innerHTML='';
+  const open=H[d]||[];
+  if(!open.length){time.innerHTML='<option value="">Closed that day</option>';return}
+  open.forEach(([a,b],i)=>{for(let t=a;t<=b-1.25;t+=.5){const o=document.createElement('option');o.textContent=fmt(t);time.appendChild(o)}});
+  // default to evening if available
+  const ev=[...time.options].find(o=>o.textContent==='20:00');if(ev)ev.selected=true;
+}
+date.addEventListener('change',slots);slots();
+
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const set=(id,m)=>{document.getElementById(id).textContent=m;return !m};
+  let ok=true;
+  ok&=set('eDate',!date.value?'Choose a date.':(H[new Date(date.value+'T12:00:00').getDay()].length?'':'We are closed on Mondays. Choose another day.'));
+  ok&=set('eTime',time.value?'':'Choose a time.');
+  ok&=set('eName',v('name')?'':'Enter the name for the booking.');
+  ok&=set('ePhone',/^[+\d][\d\s().-]{6,}$/.test(v('phone'))?'':'Enter a phone number we can call.');
+  const c=document.getElementById('confirm');
+  if(!ok){c.hidden=true;const f=document.querySelector('.err:not(:empty)');if(f)f.previousElementSibling.focus();return}
+  const dt=new Date(date.value+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const n=document.getElementById('guests').value;
+  const body=`Booking request%0A${dt}, ${time.value}%0A${n} guest${n>1?'s':''}, ${document.getElementById('seat').value}%0AName: ${encodeURIComponent(v('name'))}%0APhone: ${encodeURIComponent(v('phone'))}%0ANotes: ${encodeURIComponent(v('note'))}`;
+  c.innerHTML=`<strong>Request sent, ${v('name').split(' ')[0]}.</strong>${dt} at ${time.value}, ${n} guest${n>1?'s':''}. We will call ${v('phone')} to confirm. <a href="mailto:ciao@trattorialucia.example?subject=Booking%20request&body=${body}">Email these details to us as well</a>.`;
+  c.hidden=false;c.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+</script>
+</body>
+</html>

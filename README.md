@@ -21,6 +21,10 @@ The top image is real. Each page is the unedited first attempt of Claude Sonnet 
 - **Small screens and accessibility as part of the craft.** Every example works from 360px, keeps its signature component on a phone, and has visible focus styles and labelled inputs.
 - **A checker you can run on your own output.** `python3 scripts/tells.py page.html styles.css App.jsx` lists every tell with its line number.
 
+## How it compares
+
+The same four prompts with no skill, this skill, Anthropic's frontend-design and Together AI's Hallmark: [docs/COMPARISON.md](docs/COMPARISON.md). In short, this skill wrote no code comments and loaded no web fonts on any page, and put the most local detail into the Kenyan pages. frontend-design was close on variety. Hallmark was the most polished and the cleanest by its own lint, but three of its four pages shared one look. The comparison also found that this skill leans on cream paper themes and let one page overflow on a phone; both now have rules.
+
 The rules live in [`skills/classic-handmade-ui/SKILL.md`](skills/classic-handmade-ui/SKILL.md). Every other format in this repo is generated from that file.
 
 ## Install

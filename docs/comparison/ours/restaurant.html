@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trattoria Lucia &mdash; Roman cooking in Trastevere since 1974</title>
+<style>
+:root {
+  --paper: #f7eed9;
+  --paper-dark: #eadcbc;
+  --ink: #2b1d14;
+  --muted: #5e4a38;
+  --tomato: #a32a1c;
+  --tomato-dark: #7d1d12;
+  --olive: #4b5a23;
+  --display: Didot, "Bodoni MT", "Bodoni 72", "Playfair Display", Georgia, serif;
+  --text: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 17px/1.6 var(--text);
+  color: var(--ink);
+  background-color: #f1e6cc;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(163,42,28,.82) 0 36px, transparent 36px 72px),
+    repeating-linear-gradient(0deg, rgba(163,42,28,.82) 0 36px, transparent 36px 72px);
+  background-attachment: fixed;
+}
+a { color: var(--tomato-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
+
+.sign { max-width: 760px; margin: 28px auto 0; padding: 0 16px; }
+.sign-board {
+  background: var(--tomato-dark);
+  color: var(--paper);
+  text-align: center;
+  padding: 22px 16px 16px;
+  border: 3px double var(--paper);
+  outline: 6px solid var(--tomato-dark);
+  box-shadow: 0 3px 6px rgba(0,0,0,.35);
+}
+.sign h1 { margin: 0; font: 400 clamp(38px, 9vw, 66px)/1 var(--display); letter-spacing: .02em; }
+.sign h1 em { font-style: italic; }
+.sign .tag { margin: 6px 0 14px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+.sign nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 4px; border-top: 1px solid rgba(247,238,217,.5); padding-top: 6px; }
+.sign nav a { color: var(--paper); padding: 8px 14px; text-decoration: none; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; }
+.sign nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.sign nav a:focus-visible { outline-color: var(--paper); }
+
+.card {
+  max-width: 760px;
+  margin: 40px auto;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(120,90,40,.07) 1px, transparent 1.5px);
+  background-size: 5px 5px;
+  padding: 44px 48px 36px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4), 0 0 0 8px rgba(247,238,217,.35);
+  position: relative;
+}
+.card + .card { margin-top: 48px; }
+.card::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--tomato); pointer-events: none; }
+.card h2 { margin: 0 0 4px; font: 400 40px/1.1 var(--display); color: var(--tomato-dark); text-align: center; }
+.card .sub { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 28px; }
+
+.lede { column-count: 1; margin-bottom: 8px; }
+.lede::first-letter { float: left; font: 400 64px/.8 var(--display); color: var(--tomato); padding: 6px 8px 0 0; }
+
+.course { margin-top: 30px; }
+.course h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; font: italic 400 25px/1 var(--display); color: var(--olive); }
+.course h3::after { content: ""; flex: 1; border-top: 3px double var(--olive); }
+.course h3 small { font: 400 12px var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); order: 3; }
+.dish { margin: 0 0 12px; }
+.dish-line { display: flex; align-items: baseline; gap: 6px; }
+.dish-name { font-weight: 700; font-size: 18px; }
+.dish-line::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted #8a7556; transform: translateY(-4px); }
+.price { order: 2; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--tomato-dark); }
+.dish p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 52ch; }
+.veg { color: var(--olive); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin-left: 4px; }
+.coperto { margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--muted); font-size: 14px; color: var(--muted); text-align: center; }
+
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours th { text-align: left; font-weight: 700; padding: 9px 0; width: 5.2em; }
+.hours td { padding: 9px 0; }
+.hours tr { border-bottom: 1px solid var(--paper-dark); }
+.hours tr.today { background: var(--paper-dark); box-shadow: -10px 0 0 var(--paper-dark), 10px 0 0 var(--paper-dark); }
+.hours tr.today th::after { content: " \2022"; color: var(--tomato); }
+.hours .shut { color: var(--tomato-dark); font-style: italic; }
+.open-now { margin: 12px 0 0; font-size: 15px; color: var(--muted); min-height: 1.6em; }
+.visit h3 { margin: 0 0 8px; font: italic 400 25px/1.1 var(--display); color: var(--olive); }
+address { font-style: normal; margin-bottom: 14px; }
+address strong { font: 400 22px var(--display); }
+.map { display: block; width: 100%; height: auto; border: 1px solid var(--muted); background: #efe0bb; margin: 0 0 6px; }
+.map-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+.slip { display: grid; gap: 18px; }
+.slip fieldset { border: 0; padding: 0; margin: 0; }
+.slip legend, .slip label.field { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); padding: 0; margin-bottom: 5px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+input[type=text], input[type=tel], select {
+  width: 100%; min-height: 44px; padding: 8px 10px;
+  font: inherit; color: var(--ink);
+  background: #fffaf0; border: 1px solid #6f5a42; border-radius: 2px;
+  box-shadow: inset 0 2px 3px rgba(60,40,10,.15);
+}
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.times input { position: absolute; opacity: 0; }
+.times label {
+  min-width: 78px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--tomato-dark); border-radius: 2px; background: #fffaf0; color: var(--tomato-dark);
+  font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.times label:hover { background: var(--paper-dark); }
+.times input:checked + label { background: var(--tomato); color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
+.times input:focus-visible + label { outline: 3px solid var(--olive); outline-offset: 2px; }
+.times .none { color: var(--muted); font-style: italic; margin: 0; }
+.btn {
+  min-height: 48px; padding: 10px 26px; font: 700 16px var(--text); letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; border: 1px solid var(--tomato-dark); border-radius: 3px; cursor: pointer;
+  background: linear-gradient(#c13a2a, var(--tomato));
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 2px 3px rgba(0,0,0,.3);
+}
+.btn:active { background: var(--tomato-dark); box-shadow: inset 0 2px 4px rgba(0,0,0,.4); }
+.problem { color: var(--tomato-dark); font-weight: 700; margin: 0; min-height: 1.4em; }
+.ticket { display: none; border: 2px dashed var(--tomato-dark); padding: 18px 22px; background: #fffaf0; }
+.ticket.shown { display: block; }
+.ticket h3 { margin: 0 0 6px; font: 400 30px var(--display); color: var(--tomato-dark); }
+.ticket p { margin: 0 0 4px; }
+.ticket .ref { font-family: "Courier New", monospace; letter-spacing: .1em; }
+
+footer { max-width: 760px; margin: 0 auto 40px; padding: 0 16px; text-align: center; }
+footer p { display: inline-block; margin: 0; padding: 10px 18px; background: var(--paper); font-size: 14px; color: var(--muted); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+
+@media (max-width: 680px) {
+  .card { margin: 28px 10px; padding: 36px 24px 28px; }
+  .visit { grid-template-columns: 1fr; }
+  .visit > div + div { margin-top: 28px; }
+  .card h2 { font-size: 34px; }
+  .row { grid-template-columns: 1fr; }
+  .sign nav a { padding: 10px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .times label, .btn { transition: background-color .12s; }
+}
+</style>
+</head>
+<body>
+
+<header class="sign">
+  <div class="sign-board">
+    <h1>Trattoria <em>Lucia</em></h1>
+    <p class="tag">Cucina romana &middot; Trastevere &middot; dal 1974</p>
+    <nav aria-label="Sections">
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours &amp; Find us</a>
+      <a href="#book">Book a table</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="card" id="menu">
+  <h2>Il Menu</h2>
+  <p class="sub">Cooked in the order our grandmother taught us</p>
+  <p class="lede">Lucia Ferrante opened these four tables in 1974 with a pot of oxtail and a borrowed stove. Her daughters Marta and Paola still run the room, and her grandson Matteo is at the pasta. We cook what Rome has always eaten, in its season, and we don&rsquo;t do it quickly.</p>
+
+  <section class="course">
+    <h3>Antipasti</h3>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Supplì al telefono</span><span class="price">&euro;&nbsp;3,50</span></div><p>Fried rice balls with ragù and a string of mozzarella. Each one.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Carciofi alla giudia</span><span class="price">&euro;&nbsp;9,00</span></div><p>Whole Roman artichoke, fried until it opens like a flower. November to April.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Fiori di zucca</span><span class="price">&euro;&nbsp;8,00</span></div><p>Courgette flowers filled with mozzarella and an anchovy.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Puntarelle alla romana</span><span class="price">&euro;&nbsp;9,00</span><span class="veg">v</span></div><p>Chicory shoots in garlic, anchovy and lemon dressing.</p></div>
+  </section>
+
+  <section class="course">
+    <h3>Primi</h3>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Cacio e pepe</span><span class="price">&euro;&nbsp;13,00</span><span class="veg">v</span></div><p>Tonnarelli, pecorino romano, black pepper, pasta water. Nothing else.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Carbonara</span><span class="price">&euro;&nbsp;14,00</span></div><p>Rigatoni, guanciale, egg yolk, pecorino. No cream, and we won&rsquo;t discuss it.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Amatriciana</span><span class="price">&euro;&nbsp;13,00</span></div><p>Bucatini, guanciale, San Marzano tomato, a little chilli.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Gnocchi del giovedì</span><span class="price">&euro;&nbsp;12,00</span><span class="veg">v</span></div><p>Potato gnocchi in tomato and basil. Thursdays only, until they run out.</p></div>
+  </section>
+
+  <section class="course">
+    <h3>Secondi</h3>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Saltimbocca alla romana</span><span class="price">&euro;&nbsp;18,00</span></div><p>Veal, prosciutto and sage in white wine and butter.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Coda alla vaccinara</span><span class="price">&euro;&nbsp;19,00</span></div><p>Oxtail braised for five hours with celery and a little cocoa. Lucia&rsquo;s own.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Abbacchio scottadito</span><span class="price">&euro;&nbsp;21,00</span></div><p>Grilled spring lamb chops, eaten with the fingers.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Trippa alla romana</span><span class="price">&euro;&nbsp;14,00</span></div><p>Tripe with tomato, mint and pecorino.</p></div>
+  </section>
+
+  <section class="course">
+    <h3>Contorni</h3>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Cicoria ripassata</span><span class="price">&euro;&nbsp;6,00</span><span class="veg">v</span></div></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Patate al forno con rosmarino</span><span class="price">&euro;&nbsp;6,00</span><span class="veg">v</span></div></div>
+  </section>
+
+  <section class="course">
+    <h3>Dolci</h3>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Tiramisù</span><span class="price">&euro;&nbsp;7,00</span></div></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Crostata di ricotta e visciole</span><span class="price">&euro;&nbsp;7,00</span></div><p>Ricotta and sour cherry tart, the Jewish-Roman way.</p></div>
+    <div class="dish"><div class="dish-line"><span class="dish-name">Maritozzo con la panna</span><span class="price">&euro;&nbsp;6,00</span></div></div>
+  </section>
+
+  <p class="coperto">Coperto &euro;&nbsp;2,00 per person &middot; House wine from the Castelli &euro;&nbsp;14 the half litre &middot; <span class="veg">v</span> vegetarian &middot; Tell us about allergies</p>
+</article>
+
+<article class="card" id="visit">
+  <h2>Come and Find Us</h2>
+  <p class="sub">Down a side street, behind the bakery</p>
+  <div class="visit">
+    <div>
+      <h3>Orari</h3>
+      <table class="hours">
+        <tbody>
+          <tr data-day="2"><th scope="row">Tue</th><td>12:30&ndash;15:00 &middot; 19:30&ndash;23:00</td></tr>
+          <tr data-day="3"><th scope="row">Wed</th><td>12:30&ndash;15:00 &middot; 19:30&ndash;23:00</td></tr>
+          <tr data-day="4"><th scope="row">Thu</th><td>12:30&ndash;15:00 &middot; 19:30&ndash;23:00</td></tr>
+          <tr data-day="5"><th scope="row">Fri</th><td>12:30&ndash;15:00 &middot; 19:30&ndash;23:30</td></tr>
+          <tr data-day="6"><th scope="row">Sat</th><td>12:30&ndash;15:30 &middot; 19:30&ndash;23:30</td></tr>
+          <tr data-day="0"><th scope="row">Sun</th><td>12:30&ndash;16:00 &middot; <span class="shut">no dinner</span></td></tr>
+          <tr data-day="1"><th scope="row">Mon</th><td class="shut">Chiuso, we are at the market</td></tr>
+        </tbody>
+      </table>
+      <p class="open-now" id="open-now" role="status"></p>
+    </div>
+    <div>
+      <h3>Dove</h3>
+      <address>
+        <strong>Via della Scala Santa, 14</strong><br>
+        00153 Roma RM<br>
+        <a href="tel:+390655512345">+39 06 5551 2345</a>
+      </address>
+      <svg class="map" viewBox="0 0 300 190" role="img" aria-labelledby="map-title">
+        <title id="map-title">Sketch map: Trattoria Lucia sits on Via della Scala Santa, one block from Piazza di Santa Maria in Trastevere and the Tiber</title>
+        <path d="M0 150 C60 120 90 175 160 140 S260 120 300 135 L300 190 L0 190Z" fill="#a9b98a"/>
+        <path d="M0 150 C60 120 90 175 160 140 S260 120 300 135" fill="none" stroke="#4b5a23" stroke-width="1.5"/>
+        <g stroke="#fffaf0" stroke-width="9" fill="none" stroke-linecap="round">
+          <path d="M20 20 L280 40"/><path d="M90 10 L120 110"/><path d="M200 30 L190 120"/><path d="M40 90 L260 100"/>
+        </g>
+        <g stroke="#6f5a42" stroke-width=".8" fill="none"><path d="M20 20 L280 40"/><path d="M90 10 L120 110"/><path d="M200 30 L190 120"/><path d="M40 90 L260 100"/></g>
+        <circle cx="200" cy="60" r="16" fill="none" stroke="#6f5a42" stroke-dasharray="3 3"/>
+        <text x="200" y="64" font-size="9" text-anchor="middle" fill="#2b1d14" font-family="Georgia, serif" font-style="italic">Piazza S.M.</text>
+        <rect x="108" y="92" width="26" height="18" fill="#a32a1c" stroke="#7d1d12"/>
+        <text x="121" y="105" font-size="11" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-weight="bold">L</text>
+        <text x="140" y="86" font-size="9" fill="#2b1d14" font-family="Georgia, serif" font-style="italic">Via della Scala Santa</text>
+        <text x="30" y="176" font-size="10" fill="#2b1d14" font-family="Georgia, serif" font-style="italic" letter-spacing="2">il Tevere</text>
+      </svg>
+      <p class="map-note">Not to scale. Tram 8 to Belli, then four minutes on foot. Ring the bell if the door is shut; we&rsquo;re in the back.</p>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="book">
+  <h2>Book a Table</h2>
+  <p class="sub">For parties of up to eight. Larger groups, please ring Marta.</p>
+  <form class="slip" id="slip" novalidate>
+    <div class="row">
+      <div>
+        <label class="field" for="day">Day</label>
+        <select id="day" name="day"></select>
+      </div>
+      <div>
+        <label class="field" for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option>
+          <option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option>
+          <option value="7">7 people</option><option value="8">8 people</option>
+        </select>
+      </div>
+    </div>
+    <fieldset>
+      <legend>Time</legend>
+      <div class="times" id="times"></div>
+    </fieldset>
+    <div class="row">
+      <div>
+        <label class="field" for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name">
+      </div>
+      <div>
+        <label class="field" for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+39 ...">
+      </div>
+    </div>
+    <p class="problem" id="problem" role="status"></p>
+    <div><button class="btn" type="submit">Book a table</button></div>
+  </form>
+  <div class="ticket" id="ticket" role="status" tabindex="-1"></div>
+</article>
+</main>
+
+<footer><p>Trattoria Lucia &middot; P.IVA 01234567890 &middot; Via della Scala Santa, 14, Roma</p></footer>
+
+<script>
+var slots = {
+  lunch: ['12:30', '13:00', '13:30', '14:00', '14:30'],
+  dinner: ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'],
+  sunday: ['12:30', '13:00', '13:30', '14:00', '14:30', '15:00']
+};
+var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var daySelect = document.getElementById('day');
+var timesBox = document.getElementById('times');
+var problem = document.getElementById('problem');
+var ticket = document.getElementById('ticket');
+
+function fillDays() {
+  var d = new Date();
+  var i = 0;
+  while (daySelect.options.length < 14) {
+    var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+    i++;
+    if (next.getDay() === 1) continue;
+    var label = dayNames[next.getDay()] + ' ' + next.getDate() + ' ' + monthNames[next.getMonth()];
+    if (i === 1) label = 'Today, ' + label;
+    daySelect.add(new Option(label, next.getDay() + '|' + label));
+  }
+}
+
+function showTimes() {
+  var dow = Number(daySelect.value.split('|')[0]);
+  var list = dow === 0 ? slots.sunday : slots.lunch.concat(slots.dinner);
+  timesBox.innerHTML = '';
+  list.forEach(function (t) {
+    var id = 't' + t.replace(':', '');
+    timesBox.insertAdjacentHTML('beforeend',
+      '<span><input type="radio" name="time" id="' + id + '" value="' + t + '"><label for="' + id + '">' + t + '</label></span>');
+  });
+}
+
+function showError(msg) {
+  problem.textContent = msg;
+}
+
+function bookSlot(e) {
+  e.preventDefault();
+  var form = e.target;
+  var time = form.elements.time.value;
+  var name = form.name.value.trim();
+  var phone = form.phone.value.trim();
+  if (!time) return showError('Pick a time for your table.');
+  if (!name) return showError('Please tell us your name.');
+  if (phone.replace(/\D/g, '').length < 8) return showError('We need a phone number to reach you, at least 8 digits.');
+  showError('');
+  var day = daySelect.value.split('|')[1];
+  var guests = form.guests.value;
+  var ref = 'LUC-' + Math.floor(1000 + Math.random() * 9000);
+  ticket.innerHTML = '<h3>Grazie, ' + name.replace(/</g, '&lt;') + '.</h3>' +
+    '<p>A table for ' + guests + (guests === '1' ? ' person' : ' people') + ', ' + day + ' at ' + time + '.</p>' +
+    '<p>Reference <span class="ref">' + ref + '</span>. Marta will text you to confirm. We hold tables for 15 minutes.</p>';
+  ticket.classList.add('shown');
+  form.hidden = true;
+  ticket.focus();
+}
+
+function markToday() {
+  var now = new Date();
+  var dow = now.getDay();
+  var row = document.querySelector('tr[data-day="' + dow + '"]');
+  row.classList.add('today');
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var open;
+  if (dow === 1) open = false;
+  else if (dow === 0) open = mins >= 750 && mins < 960;
+  else open = (mins >= 750 && mins < 900) || (mins >= 1170 && mins < 1380);
+  document.getElementById('open-now').textContent = open
+    ? 'We are open now. Come in.'
+    : dow === 1 ? 'Closed today. Back on Tuesday at 12:30.' : 'Closed at the moment; see the hours above.';
+}
+
+fillDays();
+showTimes();
+markToday();
+daySelect.addEventListener('change', showTimes);
+document.getElementById('slip').addEventListener('submit', bookSlot);
+</script>
+</body>
+</html>
