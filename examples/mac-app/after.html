@@ -89,7 +89,7 @@ blockquote footer { margin-top: 8px; font: 12px "Lucida Grande", "Helvetica Neue
 
 @media (max-width: 900px) {
   .app { grid-template-columns: 150px 1fr; }
-  .recipe { display: none; }
+  .list { display: none; }
 }
 @media (max-width: 680px) {
   .globalnav a:not(:first-child):not(.buy) { display: none; }
@@ -100,6 +100,7 @@ blockquote footer { margin-top: 8px; font: 12px "Lucida Grande", "Helvetica Neue
   .download { display: inline-block; margin: 0 10px 0 0; }
   .app { grid-template-columns: 1fr; height: auto; }
   .source { display: none; }
+  .recipe ul { columns: 1; }
   .new { grid-template-columns: 1fr; gap: 30px; margin-top: 60px; }
   .foot { flex-direction: column; gap: 4px; }
 }
