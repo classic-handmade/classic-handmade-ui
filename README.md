@@ -13,7 +13,9 @@ A skill for AI coding agents that does two things most design skills don't:
 
 ![With the skill: eighteen products, eighteen designs](examples/gallery-after.png)
 
-The top image is real. Each page is the unedited first attempt of Claude Sonnet 5.5 with no skill loaded, given a one-line prompt. They are competent pages, and most of them are the same page: `system-ui` text, a Georgia headline on a dark band over cream, one small button, then rows of equal bordered boxes. The bottom image shows the same prompts with the skill applied. How each pair was made is written down in [examples/](examples/).
+Both images are real agent output. Each page is the first attempt of Claude Sonnet 5.5, given the same one-line prompt, once with no skill and once with this skill loaded. Without it, most of the pages are the same page: `system-ui` text, a Georgia headline on a dark band over cream, one small button, then rows of equal bordered boxes. With it, every page has its own structure, palette and a component built for that product, with no code comments and no web fonts.
+
+The skill's own runs have habits too. 8 of the 18 used a split screen with a coloured side panel, 9 used Rockwell with Gill Sans, two wrote CSS comments the skill forbids, and one shipped a script error. Those findings became the rules in version 1.2. How each pair was made, and every fix, is written down in [examples/](examples/).
 
 ## What it does differently
 
@@ -29,7 +31,7 @@ To check your own output, run `python3 scripts/tells.py page.html styles.css App
 
 ## How it compares
 
-The same four prompts with no skill, this skill, Anthropic's frontend-design and Together AI's Hallmark: [docs/COMPARISON.md](docs/COMPARISON.md). In short, this skill wrote no code comments and loaded no web fonts on any page, and put the most local detail into the Kenyan pages. frontend-design was close on variety. Hallmark was the most polished and the cleanest by its own lint, but three of its four pages shared one look. The comparison also found that this skill leans on cream paper themes and let one page overflow on a phone; both now have rules.
+The same four prompts with no skill, this skill, Anthropic's frontend-design, Together AI's Hallmark and ui-craft: [docs/COMPARISON.md](docs/COMPARISON.md). In short, this skill wrote no code comments and loaded no web fonts on any page, and put the most local detail into the Kenyan pages. frontend-design was close on variety. Hallmark was the most polished and the cleanest by its own lint, but three of its four pages shared one look. ui-craft was clean and modern but closest to the generic product look, with a raised middle pricing card and the most comments. `python3 scripts/compare.py` recomputes the numbers.
 
 The rules live in [`skills/classic-handmade-ui/SKILL.md`](skills/classic-handmade-ui/SKILL.md). Every other format in this repo is generated from that file.
 

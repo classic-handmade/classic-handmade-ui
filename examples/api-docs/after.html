@@ -3,123 +3,520 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Create a limit &mdash; Tollgate API</title>
+<title>Create a limit &middot; Tollgate API reference</title>
 <style>
+:root {
+  --ground: #e6ebef;
+  --panel: #f5f7f8;
+  --ink: #14202b;
+  --slate: #3b4d5e;
+  --rule: #b9c4ce;
+  --navy: #101b26;
+  --navy-2: #1b2a38;
+  --amber: #f2b705;
+  --amber-ink: #6b4b00;
+  --red: #a8231b;
+  --green: #1d6a43;
+  --sans: "Franklin Gothic Medium", "Franklin Gothic", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
 * { box-sizing: border-box; }
-body { margin: 0; color: #24292b; font: 15px/1.6 "Source Sans 3", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: #fff; }
-a { color: #0d6b62; }
-a:focus-visible { outline: 2px solid #e3a73c; outline-offset: 2px; }
-code, pre, .mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: #0b4f8a; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; box-shadow: 0 0 0 5px var(--navy); }
+code, pre, kbd { font-family: var(--mono); }
+code { font-size: .88em; background: #d8e0e6; padding: 1px 5px; border-radius: 2px; }
 
-.top { height: 48px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #e3e6e6; gap: 28px; }
-.top .logo { font-weight: 700; color: #24292b; text-decoration: none; letter-spacing: .02em; }
-.top .logo span { display: inline-block; width: 10px; height: 10px; background: #0d6b62; margin-right: 7px; box-shadow: 4px 4px 0 #e3a73c; }
-.top a { text-decoration: none; }
-.top .ver { margin-left: auto; font-size: 13px; color: #6a7476; border: 1px solid #d4d9d9; padding: 1px 8px; border-radius: 2px; }
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 20px; height: 52px; border-bottom: 4px solid var(--amber); }
+.topbar .logo { font-size: 19px; letter-spacing: .08em; text-transform: uppercase; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo svg { display: block; }
+.topbar .ver { font: 12px var(--mono); color: #9fb3c4; margin-left: auto; }
+.topbar .menu { display: none; background: none; border: 1px solid #4a6177; color: #fff; font: inherit; padding: 0 12px; height: 40px; cursor: pointer; }
 
-.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) 480px; min-height: calc(100vh - 48px); }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) 190px; max-width: 1360px; margin: 0 auto; }
 
-.toc { border-right: 1px solid #e3e6e6; padding: 18px 0; font-size: 14px; background: #fafbfb; }
-.toc h4 { margin: 14px 20px 4px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a9496; }
-.toc a { display: block; padding: 3px 20px; color: #3c4547; text-decoration: none; }
-.toc a:hover { color: #0d6b62; }
-.toc a.on { color: #0d6b62; font-weight: 600; border-left: 2px solid #0d6b62; padding-left: 18px; }
-.toc .verb { display: inline-block; width: 40px; font-size: 10px; font-weight: 700; color: #8a9496; }
+.rail { background: var(--navy); color: #c9d6e1; padding: 24px 0 40px; position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow-y: auto; }
+.rail h2 { font: 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #8aa0b3; margin: 22px 20px 6px; }
+.rail h2:first-child { margin-top: 0; }
+.rail ul { list-style: none; margin: 0; padding: 0; }
+.rail a { display: flex; align-items: center; gap: 8px; padding: 6px 20px; color: #c9d6e1; text-decoration: none; font-size: 15px; border-left: 4px solid transparent; min-height: 36px; }
+.rail a:hover { background: var(--navy-2); color: #fff; }
+.rail a[aria-current] { border-left-color: var(--amber); background: var(--navy-2); color: #fff; }
+.rail .verb { font: 10px var(--mono); width: 38px; color: #8aa0b3; }
+.rail a[aria-current] .verb { color: var(--amber); }
 
-.content { padding: 28px 40px; max-width: 720px; }
-.content h1 { font-size: 30px; margin: 0 0 4px; font-weight: 600; }
-.endpoint { font-size: 14px; margin: 0 0 18px; }
-.endpoint b { background: #0d6b62; color: #fff; padding: 1px 6px; border-radius: 2px; font-size: 12px; margin-right: 6px; }
-.content p { margin: 0 0 14px; }
-.content code { background: #f1f4f4; padding: 1px 4px; border-radius: 2px; font-size: 13px; }
-.content h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #8a9496; margin: 28px 0 6px; }
+main { padding: 36px 40px 80px; min-width: 0; background: var(--panel); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.crumbs { font-size: 13px; color: var(--slate); margin: 0 0 14px; }
+.crumbs a { color: var(--slate); }
+h1 { font-size: 44px; line-height: 1.05; margin: 0 0 12px; font-weight: normal; letter-spacing: -.01em; }
+.lede { font-size: 18px; max-width: 62ch; color: #26384a; margin: 0 0 22px; }
+.endpoint { display: flex; align-items: stretch; font: 15px var(--mono); border: 2px solid var(--ink); background: #fff; max-width: 100%; margin: 0 0 8px; }
+.endpoint .verb { background: var(--ink); color: var(--amber); padding: 8px 14px; letter-spacing: .08em; }
+.endpoint .path { padding: 8px 14px; overflow-x: auto; white-space: nowrap; }
+.endpoint .path b { font-weight: normal; color: #0b4f8a; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--slate); margin: 12px 0 0; padding: 0; list-style: none; }
+.facts strong { color: var(--ink); font-weight: normal; border-bottom: 2px solid var(--amber); }
 
-.params { width: 100%; border-collapse: collapse; }
-.params td { padding: 10px 0; border-top: 1px solid #e3e6e6; vertical-align: top; }
-.params td:first-child { width: 170px; }
-.params .name { font-weight: 600; font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 13px; }
-.params .type { display: block; font-size: 12px; color: #8a9496; }
-.req { color: #b5482e; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.content .callout { margin-top: 22px; }
-.callout { border-left: 3px solid #e3a73c; background: #fdf7ea; padding: 10px 14px; font-size: 14px; }
+section { margin-top: 56px; }
+h2.sec { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: normal; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 3px double var(--ink); display: flex; justify-content: space-between; gap: 12px; }
+h2.sec span { color: var(--slate); letter-spacing: .04em; text-transform: none; font-size: 13px; }
+h3 { font-size: 20px; font-weight: normal; margin: 28px 0 8px; }
+p { margin: 0 0 14px; max-width: 70ch; }
 
-.code { background: #1f2527; color: #d5dcdc; padding: 28px 26px; }
-.code h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8a9a9c; font-weight: 600; display: flex; justify-content: space-between; }
-.tabs a { color: #8a9a9c; text-decoration: none; margin-left: 12px; letter-spacing: 0; text-transform: none; font-weight: normal; }
-.tabs a.on { color: #fff; border-bottom: 1px solid #e3a73c; }
-pre { margin: 0 0 26px; padding: 14px 16px; background: #171c1d; border: 1px solid #2c3436; border-radius: 3px; font-size: 13px; line-height: 1.6; overflow: auto; }
-.k { color: #e3a73c; } .s { color: #9fd2a8; } .c { color: #6e7e80; } .n { color: #86c5e8; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.codecol { position: sticky; top: 76px; }
+
+.params { margin: 0; padding: 0; list-style: none; }
+.param { padding: 14px 0; border-top: 1px solid var(--rule); }
+.param:last-child { border-bottom: 1px solid var(--rule); }
+.param .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.param .name { font: 15px var(--mono); font-weight: bold; }
+.param .type { font: 12px var(--mono); color: var(--slate); }
+.tag { font: 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; border: 1px solid var(--ink); }
+.tag.req { background: var(--amber); border-color: var(--amber-ink); color: #2a1d00; }
+.param p { margin: 4px 0 0; font-size: 15px; }
+.param .def { font-size: 13px; color: var(--slate); margin-top: 4px; }
+.enum { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.enum code { background: #fff; border: 1px solid var(--rule); }
+
+.codebox { background: var(--navy); color: #e3ecf3; border-radius: 3px; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 1px 3px rgba(0,0,0,.3); overflow: hidden; margin: 0 0 20px; }
+.codebox .bar { display: flex; align-items: center; background: #0a131c; border-bottom: 1px solid #2a3c4c; }
+.codebox .bar [role=tab] { background: none; border: 0; color: #9fb3c4; font: 13px var(--mono); padding: 0 16px; height: 42px; cursor: pointer; border-bottom: 3px solid transparent; }
+.codebox .bar [role=tab][aria-selected=true] { color: #fff; border-bottom-color: var(--amber); background: var(--navy); }
+.codebox .bar [role=tab]:hover { color: #fff; }
+.codebox .bar .copy { margin-left: auto; background: none; border: 0; color: #9fb3c4; font: 12px var(--mono); padding: 0 14px; height: 42px; cursor: pointer; }
+.codebox .bar .copy:hover { color: var(--amber); }
+.codebox .label { padding: 8px 16px; font: 12px var(--mono); color: #9fb3c4; background: #0a131c; border-bottom: 1px solid #2a3c4c; display: flex; justify-content: space-between; }
+.codebox pre { margin: 0; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+.k { color: #8fc2ff; } .s { color: #f2c46b; } .n { color: #9fe0b4; } .c { color: #7f95a8; } .v { color: #ff9f94; }
+.ok { color: #7fd9a5; } .bad { color: #ff9f94; }
+
+table.status { width: 100%; border-collapse: collapse; font-size: 15px; }
+.status th { text-align: left; font: 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); padding: 6px 12px 6px 0; border-bottom: 2px solid var(--ink); }
+.status td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.status td:first-child { white-space: nowrap; font: bold 14px var(--mono); }
+.status td:nth-child(2) { font: 13px var(--mono); }
+.status .good { color: var(--green); }
+.status .warn { color: var(--red); }
+.scroll { overflow-x: auto; }
+
+.gate { background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--amber); }
+.gate header { background: repeating-linear-gradient(-45deg, var(--amber) 0 12px, var(--ink) 12px 24px); height: 12px; }
+.gate .inner { padding: 20px; }
+.gate h3 { margin: 0 0 4px; }
+.gate .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 16px 0; }
+.gate label { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+.gate input, .gate select, .tryit input, .tryit select { font: 15px var(--mono); padding: 8px 10px; border: 1px solid #5b6f82; border-radius: 2px; background: #fbfcfd; box-shadow: 0 1px 2px rgba(0,0,0,.12) inset; min-height: 40px; color: var(--ink); }
+.gate input[type=range] { padding: 0; width: 200px; accent-color: var(--ink); box-shadow: none; background: none; }
+.gate output { font: bold 15px var(--mono); margin-left: 8px; }
+.lane { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 8px 0 6px; }
+.lane i { height: 34px; background: var(--green); display: block; }
+.lane i.stop { background: var(--red); }
+.lane i.idle { background: #d4dce3; }
+.lane-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--slate); }
+.lane-key b { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--green); }
+.lane-key b.stop { background: var(--red); }
+.readout { font: 14px/1.7 var(--mono); background: var(--navy); color: #e3ecf3; padding: 12px 14px; margin-top: 14px; }
+
+.tryit { border: 1px solid var(--rule); background: #fff; padding: 20px; }
+.tryit .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.tryit label { display: block; font-size: 13px; margin-bottom: 3px; color: var(--slate); }
+.tryit input, .tryit select { width: 100%; }
+.tryit .hint { font-size: 13px; color: var(--slate); margin-top: 3px; }
+.tryit .err { color: var(--red); font-size: 13px; margin-top: 3px; min-height: 1.4em; }
+.btn { font: 15px var(--sans); letter-spacing: .04em; padding: 0 22px; height: 44px; border: 2px solid var(--ink); background: linear-gradient(#fbd44a, var(--amber)); color: var(--ink); cursor: pointer; box-shadow: 0 2px 0 var(--ink); border-radius: 2px; }
+.btn:hover { background: linear-gradient(#fcdc6c, #f5bf20); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.note { border-left: 4px solid var(--amber); background: #fbf3d6; padding: 10px 14px; margin: 16px 0; max-width: 70ch; font-size: 15px; }
+
+.toc { padding: 36px 20px; position: sticky; top: 56px; align-self: start; font-size: 14px; }
+.toc h2 { font: 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--slate); margin: 0 0 8px; }
+.toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.toc a { display: block; padding: 4px 12px; color: var(--slate); text-decoration: none; margin-left: -1px; border-left: 3px solid transparent; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); border-left-color: var(--amber); }
+
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--slate); }
 
 @media (max-width: 1100px) {
-  .layout { grid-template-columns: 200px minmax(0, 1fr); }
-  .code { grid-column: 2; }
+  .layout { grid-template-columns: 230px minmax(0, 1fr); }
+  .toc { display: none; }
 }
-@media (max-width: 720px) {
-  .top { gap: 16px; overflow-x: auto; white-space: nowrap; }
-  .top .ver { display: none; }
+@media (max-width: 860px) {
   .layout { display: block; }
-  .toc { columns: 2; border-right: 0; border-bottom: 1px solid #e3e6e6; padding: 6px 0 12px; }
-  .toc h4 { break-after: avoid; }
-  .content, .code { padding: 20px; }
-  .params td:first-child { width: 130px; }
+  .topbar .menu { display: block; }
+  .topbar .ver { display: none; }
+  .topbar .menu { margin-left: auto; }
+  .rail { display: none; position: static; height: auto; }
+  .rail.open { display: block; }
+  main { padding: 24px 16px 64px; border: 0; }
+  h1 { font-size: 34px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .codecol { position: static; }
+  .lane i { height: 28px; }
+}
+@media (max-width: 480px) {
+  .lane { grid-template-columns: repeat(20, 1fr); }
+  .endpoint { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lane i { transition: background-color .15s; }
+  .btn { transition: background-color .1s; }
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a class="logo" href="/"><span></span>Tollgate</a>
-  <a href="/docs">Docs</a><a href="/docs/api">API reference</a><a href="/changelog">Changelog</a>
-  <span class="ver mono">v2 &middot; 2026-10-01</span>
-</header>
+<div class="topbar">
+  <a class="logo" href="#top">
+    <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="1" y="3" width="3" height="18" fill="#fff"/><rect x="22" y="3" width="3" height="18" fill="#fff"/><rect x="4" y="6" width="18" height="4" fill="#f2b705"/><rect x="9" y="6" width="3" height="4" fill="#101b26"/><rect x="16" y="6" width="3" height="4" fill="#101b26"/></svg>
+    Tollgate
+  </a>
+  <span class="ver">API v2 &middot; 2026-10-01</span>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="rail">Menu</button>
+</div>
 
-<div class="layout">
-  <nav class="toc">
-    <h4>Getting started</h4>
-    <a href="#">Authentication</a><a href="#">Errors</a><a href="#">Idempotency</a>
-    <h4>Limits</h4>
-    <a class="on" href="#"><span class="verb">POST</span>Create a limit</a>
-    <a href="#"><span class="verb">GET</span>Retrieve a limit</a>
-    <a href="#"><span class="verb">GET</span>List limits</a>
-    <a href="#"><span class="verb">DEL</span>Delete a limit</a>
-    <h4>Checks</h4>
-    <a href="#"><span class="verb">POST</span>Check a key</a>
+<div class="layout" id="top">
+  <nav class="rail" id="rail" aria-label="API reference">
+    <h2>Start here</h2>
+    <ul>
+      <li><a href="#top">Authentication</a></li>
+      <li><a href="#top">Errors &amp; retries</a></li>
+    </ul>
+    <h2>Limits</h2>
+    <ul>
+      <li><a href="#top" aria-current="page"><span class="verb">POST</span>Create a limit</a></li>
+      <li><a href="#top"><span class="verb">GET</span>Retrieve a limit</a></li>
+      <li><a href="#top"><span class="verb">GET</span>List limits</a></li>
+      <li><a href="#top"><span class="verb">PATCH</span>Update a limit</a></li>
+      <li><a href="#top"><span class="verb">DEL</span>Delete a limit</a></li>
+    </ul>
+    <h2>Checks</h2>
+    <ul>
+      <li><a href="#top"><span class="verb">POST</span>Check a key</a></li>
+      <li><a href="#top"><span class="verb">POST</span>Reset a key</a></li>
+    </ul>
+    <h2>Events</h2>
+    <ul>
+      <li><a href="#top"><span class="verb">GET</span>Blocked requests</a></li>
+      <li><a href="#top">Webhooks</a></li>
+    </ul>
   </nav>
 
-  <main class="content">
+  <main>
+    <p class="crumbs"><a href="#top">Reference</a> / <a href="#top">Limits</a> / Create a limit</p>
     <h1>Create a limit</h1>
-    <p class="endpoint mono"><b>POST</b>/v2/limits</p>
-    <p>A limit allows a number of requests per key in a rolling window. Once a key goes over, <code>/v2/check</code> returns <code>allowed: false</code> until enough of the window has passed.</p>
+    <p class="lede">A limit says how many requests one key may make in a window of time. Create it once, then ask Tollgate about each request with <a href="#top">Check a key</a>. Tollgate counts, you decide what happens to the ones that are turned away.</p>
 
-    <h2>Body parameters</h2>
-    <table class="params">
-      <tr><td><span class="name">name</span><span class="type">string</span> <span class="req">required</span></td><td>A label you&rsquo;ll use when checking keys, e.g. <code>login-attempts</code>. Letters, numbers and dashes.</td></tr>
-      <tr><td><span class="name">max</span><span class="type">integer</span> <span class="req">required</span></td><td>Requests allowed in one window.</td></tr>
-      <tr><td><span class="name">window</span><span class="type">string</span> <span class="req">required</span></td><td>Length of the window: <code>30s</code>, <code>15m</code>, <code>1h</code> or <code>1d</code>.</td></tr>
-      <tr><td><span class="name">burst</span><span class="type">integer</span></td><td>Extra requests allowed at once before the window rate applies. Defaults to <code>0</code>.</td></tr>
-    </table>
+    <div class="endpoint"><span class="verb">POST</span><span class="path">https://api.tollgate.dev<b>/v2/limits</b></span></div>
+    <ul class="facts">
+      <li>Scope: <strong>limits:write</strong></li>
+      <li>Idempotent with <strong>Idempotency-Key</strong></li>
+      <li>Rate: <strong>60 creates / minute</strong></li>
+    </ul>
 
-    <p class="callout">Names are unique per project. Creating a limit with an existing name returns <code>409 conflict</code>; use <a href="#">update</a> instead.</p>
+    <section id="request">
+      <h2 class="sec">Request <span>JSON body</span></h2>
+      <div class="cols">
+        <div>
+          <ul class="params">
+            <li class="param">
+              <div class="head"><span class="name">name</span><span class="type">string</span><span class="tag req">required</span></div>
+              <p>A label for the limit, shown in the dashboard and in blocked-request logs. Must be unique within the project.</p>
+              <div class="def">1&ndash;80 characters, e.g. <code>login-attempts</code></div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">limit</span><span class="type">integer</span><span class="tag req">required</span></div>
+              <p>The most requests a key may make in one window.</p>
+              <div class="def">1 to 1,000,000</div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">window</span><span class="type">string</span><span class="tag req">required</span></div>
+              <p>How long the window lasts. A number followed by <code>s</code>, <code>m</code>, <code>h</code> or <code>d</code>.</p>
+              <div class="def">1s to 30d, e.g. <code>60s</code>, <code>15m</code>, <code>1d</code></div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">algorithm</span><span class="type">string</span></div>
+              <p>How the window moves. Sliding windows are smoother; fixed windows are cheaper and reset on the clock.</p>
+              <div class="enum"><code>sliding</code><code>fixed</code><code>token_bucket</code></div>
+              <div class="def">Default <code>sliding</code></div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">burst</span><span class="type">integer</span></div>
+              <p>Extra requests allowed at once on top of <code>limit</code>. Only used with <code>token_bucket</code>; ignored otherwise.</p>
+              <div class="def">Default <code>0</code>. Cannot exceed <code>limit</code>.</div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">key_by</span><span class="type">string</span></div>
+              <p>What a key is made from. <code>api_key</code> counts per customer key, <code>ip</code> per address, <code>custom</code> uses whatever string you pass to Check a key.</p>
+              <div class="enum"><code>api_key</code><code>ip</code><code>custom</code></div>
+              <div class="def">Default <code>custom</code></div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">on_exceed</span><span class="type">string</span></div>
+              <p><code>block</code> answers with <code>429</code>. <code>log</code> lets the request through and records it, which is handy for the first week of a new limit.</p>
+              <div class="enum"><code>block</code><code>log</code></div>
+              <div class="def">Default <code>block</code></div>
+            </li>
+            <li class="param">
+              <div class="head"><span class="name">metadata</span><span class="type">object</span></div>
+              <p>Up to 20 string key-value pairs for your own use. Keys up to 40 characters, values up to 500.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="codecol">
+          <div class="codebox" id="samples">
+            <div class="bar" role="tablist" aria-label="Language">
+              <button role="tab" type="button" aria-selected="true" data-lang="curl">curl</button>
+              <button role="tab" type="button" aria-selected="false" data-lang="node">Node</button>
+              <button role="tab" type="button" aria-selected="false" data-lang="python">Python</button>
+              <button class="copy" type="button" id="copy">Copy</button>
+            </div>
+            <pre id="sample"></pre>
+          </div>
+          <div class="codebox">
+            <div class="label"><span>Response</span><span class="ok">201 Created</span></div>
+<pre><span class="c">// Location: /v2/limits/lim_8Kq2x7Dn</span>
+{
+  <span class="k">"id"</span>: <span class="s">"lim_8Kq2x7Dn"</span>,
+  <span class="k">"object"</span>: <span class="s">"limit"</span>,
+  <span class="k">"name"</span>: <span class="s">"login-attempts"</span>,
+  <span class="k">"limit"</span>: <span class="n">5</span>,
+  <span class="k">"window"</span>: <span class="s">"15m"</span>,
+  <span class="k">"algorithm"</span>: <span class="s">"sliding"</span>,
+  <span class="k">"burst"</span>: <span class="n">0</span>,
+  <span class="k">"key_by"</span>: <span class="s">"ip"</span>,
+  <span class="k">"on_exceed"</span>: <span class="s">"block"</span>,
+  <span class="k">"metadata"</span>: { <span class="k">"team"</span>: <span class="s">"identity"</span> },
+  <span class="k">"created_at"</span>: <span class="s">"2026-12-09T08:14:22Z"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gate">
+      <h2 class="sec">How a limit behaves <span>Try the numbers</span></h2>
+      <p>Set a limit and send a burst of requests at it. Green requests pass the gate, red ones are turned away until the window moves on.</p>
+      <div class="gate">
+        <header></header>
+        <div class="inner">
+          <h3>The gate</h3>
+          <div class="controls">
+            <div><label for="g-limit">limit</label><input type="range" id="g-limit" min="1" max="40" value="12"><output id="g-limit-out">12</output></div>
+            <div><label for="g-burst">Requests arriving in one window</label><input type="range" id="g-burst" min="1" max="40" value="28"><output id="g-burst-out">28</output></div>
+            <div><label for="g-window">window</label>
+              <select id="g-window"><option value="10">10s</option><option value="60" selected>60s</option><option value="900">15m</option></select>
+            </div>
+          </div>
+          <div class="lane" id="lane" role="img" aria-label="Requests passing or blocked"></div>
+          <div class="lane-key"><span><b></b>Allowed</span><span><b class="stop"></b>Blocked with 429</span></div>
+          <div class="readout" id="readout" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="responses">
+      <h2 class="sec">Responses <span>Status codes</span></h2>
+      <div class="scroll">
+        <table class="status">
+          <thead><tr><th>Status</th><th>Code</th><th>What happened</th></tr></thead>
+          <tbody>
+            <tr><td class="good">201</td><td>&mdash;</td><td>The limit exists and is live straight away. The body is the limit object.</td></tr>
+            <tr><td class="warn">400</td><td>invalid_window</td><td><code>window</code> is not a number with a unit, or is outside 1s&ndash;30d. The error names the field.</td></tr>
+            <tr><td class="warn">401</td><td>bad_api_key</td><td>The key is missing, revoked or from a different project. Check the <code>Authorization</code> header.</td></tr>
+            <tr><td class="warn">403</td><td>missing_scope</td><td>The key can read limits but not create them. It needs <code>limits:write</code>.</td></tr>
+            <tr><td class="warn">409</td><td>name_taken</td><td>A limit with this <code>name</code> already exists. The error includes its <code>id</code>.</td></tr>
+            <tr><td class="warn">422</td><td>burst_too_large</td><td><code>burst</code> is greater than <code>limit</code>, or was sent without <code>token_bucket</code>.</td></tr>
+            <tr><td class="warn">429</td><td>too_many_creates</td><td>More than 60 creates in a minute. Wait for the number of seconds in <code>Retry-After</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="codebox" style="margin-top:20px">
+        <div class="label"><span>Error body</span><span class="bad">409 Conflict</span></div>
+<pre>{
+  <span class="k">"error"</span>: {
+    <span class="k">"code"</span>: <span class="s">"name_taken"</span>,
+    <span class="k">"message"</span>: <span class="s">"A limit named \"login-attempts\" already exists."</span>,
+    <span class="k">"field"</span>: <span class="s">"name"</span>,
+    <span class="k">"existing_id"</span>: <span class="s">"lim_3Vb9tLw0"</span>,
+    <span class="k">"request_id"</span>: <span class="s">"req_01JF4M7T9ZQX"</span>
+  }
+}</pre>
+      </div>
+      <p class="note">Send an <code>Idempotency-Key</code> header when you create limits from a deploy script. A retry with the same key returns the original <code>201</code> instead of a <code>409</code>.</p>
+    </section>
+
+    <section id="try">
+      <h2 class="sec">Try it <span>Builds the request, sends nothing</span></h2>
+      <form class="tryit" id="tryform" novalidate>
+        <div class="row">
+          <div><label for="t-name">name</label><input id="t-name" value="login-attempts" autocomplete="off"><div class="err" id="e-name"></div></div>
+          <div><label for="t-limit">limit</label><input id="t-limit" type="number" value="5" min="1"><div class="err" id="e-limit"></div></div>
+          <div><label for="t-window">window</label><input id="t-window" value="15m" autocomplete="off"><div class="hint">e.g. 30s, 15m, 1d</div><div class="err" id="e-window"></div></div>
+          <div><label for="t-algo">algorithm</label><select id="t-algo"><option>sliding</option><option>fixed</option><option>token_bucket</option></select></div>
+          <div><label for="t-burst">burst</label><input id="t-burst" type="number" value="0" min="0"><div class="err" id="e-burst"></div></div>
+        </div>
+        <p style="margin-top:16px"><button class="btn" type="submit">Build the request</button></p>
+        <div class="codebox" style="margin:0">
+          <div class="label"><span id="try-label">Waiting for a request</span><span id="try-status"></span></div>
+          <pre id="try-out" role="status">Fill in the fields above, then build the request. Nothing leaves this page.</pre>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <span>Last changed 1 October 2026. Added <code>token_bucket</code> and <code>burst</code>.</span>
+      <a href="#top">Next: Retrieve a limit &rarr;</a>
+    </footer>
   </main>
 
-  <aside class="code">
-    <h3>Request <span class="tabs"><a class="on" href="#">curl</a><a href="#">Python</a><a href="#">Node</a></span></h3>
-<pre>curl https://api.tollgate.dev/v2/limits \
-  -u <span class="s">tg_live_4eC39H...</span>: \
-  -d name=<span class="s">login-attempts</span> \
-  -d max=<span class="n">5</span> \
-  -d window=<span class="s">15m</span></pre>
-    <h3>Response <span class="tabs"><a class="on" href="#">201</a></span></h3>
-<pre>{
-  <span class="k">"id"</span>: <span class="s">"lim_8Qx2c"</span>,
-  <span class="k">"name"</span>: <span class="s">"login-attempts"</span>,
-  <span class="k">"max"</span>: <span class="n">5</span>,
-  <span class="k">"window"</span>: <span class="s">"15m"</span>,
-  <span class="k">"burst"</span>: <span class="n">0</span>,
-  <span class="k">"created"</span>: <span class="n">1765262400</span>
-}</pre>
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#request">Request</a></li>
+      <li><a href="#gate">How a limit behaves</a></li>
+      <li><a href="#responses">Responses</a></li>
+      <li><a href="#try">Try it</a></li>
+    </ul>
   </aside>
 </div>
 
+<script>
+const samples = {
+  curl: `<span class="c">$</span> curl https://api.tollgate.dev/v2/limits \\
+  -H <span class="s">"Authorization: Bearer tg_live_9fK2..."</span> \\
+  -H <span class="s">"Idempotency-Key: deploy-4812"</span> \\
+  -H <span class="s">"Content-Type: application/json"</span> \\
+  -d <span class="s">'{
+    "name": "login-attempts",
+    "limit": 5,
+    "window": "15m",
+    "key_by": "ip",
+    "metadata": { "team": "identity" }
+  }'</span>`,
+  node: `<span class="k">import</span> Tollgate <span class="k">from</span> <span class="s">"@tollgate/node"</span>;
+
+<span class="k">const</span> tollgate = <span class="k">new</span> Tollgate(process.env.TOLLGATE_KEY);
+
+<span class="k">const</span> limit = <span class="k">await</span> tollgate.limits.create({
+  name: <span class="s">"login-attempts"</span>,
+  limit: <span class="n">5</span>,
+  window: <span class="s">"15m"</span>,
+  keyBy: <span class="s">"ip"</span>,
+  metadata: { team: <span class="s">"identity"</span> },
+});
+
+console.log(limit.id);`,
+  python: `<span class="k">import</span> os, tollgate
+
+client = tollgate.Client(os.environ[<span class="s">"TOLLGATE_KEY"</span>])
+
+limit = client.limits.create(
+    name=<span class="s">"login-attempts"</span>,
+    limit=<span class="n">5</span>,
+    window=<span class="s">"15m"</span>,
+    key_by=<span class="s">"ip"</span>,
+    metadata={<span class="s">"team"</span>: <span class="s">"identity"</span>},
+)
+print(limit.id)`
+};
+
+const sample = document.getElementById("sample");
+const tabs = document.querySelectorAll("[role=tab]");
+let lang = "curl";
+
+function showSample(next) {
+  lang = next;
+  sample.innerHTML = samples[next];
+  tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.lang === next));
+}
+tabs.forEach(t => t.addEventListener("click", () => showSample(t.dataset.lang)));
+showSample("curl");
+
+document.getElementById("copy").addEventListener("click", function () {
+  const btn = this;
+  const done = ok => { btn.textContent = ok ? "Copied" : "Press Ctrl+C"; setTimeout(() => btn.textContent = "Copy", 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(sample.textContent).then(() => done(true), () => done(false));
+  else done(false);
+});
+
+const menuBtn = document.querySelector(".menu");
+menuBtn.addEventListener("click", () => {
+  const open = document.getElementById("rail").classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+
+const lane = document.getElementById("lane");
+const gLimit = document.getElementById("g-limit");
+const gBurst = document.getElementById("g-burst");
+const gWindow = document.getElementById("g-window");
+
+function drawGate() {
+  const limit = +gLimit.value, sent = +gBurst.value, win = +gWindow.value;
+  document.getElementById("g-limit-out").textContent = limit;
+  document.getElementById("g-burst-out").textContent = sent;
+  lane.innerHTML = "";
+  for (let i = 0; i < 40; i++) {
+    const cell = document.createElement("i");
+    if (i >= sent) cell.className = "idle";
+    else if (i >= limit) cell.className = "stop";
+    lane.appendChild(cell);
+  }
+  const blocked = Math.max(0, sent - limit);
+  const allowed = sent - blocked;
+  const wait = blocked ? Math.ceil(win * blocked / sent) : 0;
+  document.getElementById("readout").innerHTML = blocked
+    ? `${sent} requests, ${allowed} allowed, ${blocked} blocked.<br>HTTP/1.1 429 &middot; Retry-After: ${wait}<br>X-RateLimit-Remaining: 0`
+    : `${sent} requests, all ${allowed} allowed.<br>X-RateLimit-Remaining: ${limit - sent}`;
+}
+[gLimit, gBurst, gWindow].forEach(el => el.addEventListener("input", drawGate));
+drawGate();
+
+function fieldError(id, msg) { document.getElementById("e-" + id).textContent = msg; return !msg; }
+
+function buildRequest(e) {
+  e.preventDefault();
+  const name = document.getElementById("t-name").value.trim();
+  const limit = Number(document.getElementById("t-limit").value);
+  const win = document.getElementById("t-window").value.trim();
+  const algo = document.getElementById("t-algo").value;
+  const burst = Number(document.getElementById("t-burst").value) || 0;
+
+  const good = [
+    fieldError("name", name ? (name.length > 80 ? "80 characters at most." : "") : "Give the limit a name."),
+    fieldError("limit", Number.isInteger(limit) && limit >= 1 && limit <= 1000000 ? "" : "Use a whole number from 1 to 1,000,000."),
+    fieldError("window", /^[1-9]\d*[smhd]$/.test(win) ? "" : "Use a number and a unit, like 30s or 15m."),
+    fieldError("burst", burst > limit ? "Burst cannot be bigger than the limit." : (burst > 0 && algo !== "token_bucket" ? "Burst needs the token_bucket algorithm." : ""))
+  ].every(Boolean);
+
+  const out = document.getElementById("try-out");
+  const label = document.getElementById("try-label");
+  const status = document.getElementById("try-status");
+  if (!good) {
+    label.textContent = "Not sent";
+    status.className = "bad"; status.textContent = "422 would be returned";
+    out.textContent = "Fix the marked fields. Your values are kept.";
+    return;
+  }
+  const body = { name, limit, window: win, algorithm: algo };
+  if (algo === "token_bucket") body.burst = burst;
+  label.textContent = "POST /v2/limits";
+  status.className = "ok"; status.textContent = "201 Created (example)";
+  out.textContent = JSON.stringify(Object.assign({ id: "lim_8Kq2x7Dn", object: "limit" }, body, { created_at: new Date().toISOString().slice(0, 19) + "Z" }), null, 2);
+}
+document.getElementById("tryform").addEventListener("submit", buildRequest);
+
+const tocLinks = [...document.querySelectorAll(".toc a")];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) tocLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll("main section").forEach(s => spy.observe(s));
+</script>
 </body>
 </html>

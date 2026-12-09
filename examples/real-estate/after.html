@@ -3,173 +3,459 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4 bedroom house, Karen &mdash; Kabiru Lane Estates</title>
+<title>Four bedroom house, Karen, Nairobi | Kabiru Lane Estates</title>
 <style>
-:root { --blue: #4f6f8f; --brick: #b4553a; --ivory: #fbf8f1; --ink: #262a2e; --rule: #d6d2c6; --muted: #6b6f72; }
+:root {
+  --laterite: #8a3a1f;
+  --laterite-deep: #6e2d17;
+  --stone: #eef0ea;
+  --paper: #f9faf6;
+  --ink: #22261e;
+  --muted: #565b4e;
+  --moss: #3d5a38;
+  --line: #c9cdbf;
+  --sun: #f0c987;
+  --slab: Rockwell, "Roboto Slab", "Courier New", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #e7e4dc; color: var(--ink); font: 16px/1.55 "Franklin Gothic Book", "Libre Franklin", "Helvetica Neue", Arial, sans-serif; }
-h1, h2, .price { font-family: "Franklin Gothic Medium", "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-weight: normal; }
-a { color: var(--blue); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 17px/1.6 var(--sans); }
+h1, h2, h3 { font-family: var(--slab); font-weight: 700; line-height: 1.15; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--moss); outline-offset: 2px; }
+.side :focus-visible { outline-color: var(--sun); }
 
-.sheet { width: min(1060px, 100% - 32px); margin: 24px auto 40px; background: var(--ivory); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-.agent { display: flex; justify-content: space-between; align-items: center; padding: 12px 28px; background: var(--blue); color: #fff; font-size: 14px; }
-.agent b { font-size: 17px; letter-spacing: .06em; }
-.agent span { opacity: .85; }
-.agent a { color: #fff; }
+.layout { display: grid; grid-template-columns: minmax(320px, 400px) 1fr; }
+.side { background: var(--laterite); color: #fff6ea; padding: 28px 30px 32px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px); }
+.agency { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid rgba(255,246,234,.4); padding-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; }
+.photo { aspect-ratio: 4 / 3; border: 1px solid rgba(255,246,234,.5); display: grid; place-items: end start; padding: 10px 12px; font-size: 13px; letter-spacing: .04em;
+  background: repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 10px, rgba(0,0,0,.06) 10px 20px); }
+.price-label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0; color: var(--sun); }
+.price { font: 700 clamp(34px, 4.2vw, 46px)/1 var(--slab); margin: 4px 0 0; font-variant-numeric: lining-nums; }
+.price small { font-size: .5em; font-weight: 400; margin-right: 4px; }
+.price-note { margin: 8px 0 0; font-size: 15px; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; list-style: none; border-top: 3px double rgba(255,246,234,.5); padding-top: 14px; }
+.toc a { text-decoration: none; border-bottom: 2px solid transparent; padding: 6px 0; display: inline-block; }
+.toc a:hover { border-color: var(--sun); }
+.side .btn { margin-top: auto; }
 
-.top { display: grid; grid-template-columns: 1.5fr 1fr; }
-.photo { position: relative; min-height: 380px; overflow: hidden;
-  background: linear-gradient(180deg, #b9cfe0 0%, #dbe6ec 46%, #7f9a5c 46%, #5d7a3f 100%); }
-.photo .house { position: absolute; left: 18%; bottom: 30%; width: 56%; height: 34%; background: #efe5d2; border-bottom: 6px solid #c9b996; }
-.photo .house:before { content: ""; position: absolute; left: -6%; right: -6%; top: -34%; height: 36%; background: #8c4a33; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
-.photo .house:after { content: ""; position: absolute; left: 12%; right: 12%; top: 26%; height: 34%;
-  background: repeating-linear-gradient(90deg, #5b6b78 0 14%, transparent 14% 20%); }
-.photo .tree { position: absolute; right: 6%; bottom: 24%; width: 120px; height: 170px; border-radius: 50% 50% 40% 40%; background: #4a6a35; }
-.photo small { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: rgba(255,255,255,.9); }
-.facts { padding: 24px 28px; }
-.facts .ref { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--brick); }
-.facts h1 { margin: 4px 0 2px; font-size: 30px; line-height: 1.15; }
-.facts .where { margin: 0 0 14px; color: var(--muted); }
-.price { margin: 0 0 16px; font-size: 32px; color: var(--blue); }
-.price small { font-size: 15px; color: var(--muted); }
-.facts table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.facts th { text-align: left; font-weight: normal; color: var(--muted); width: 42%; }
-.facts th, .facts td { padding: 6px 0; border-top: 1px solid var(--rule); }
+.btn { display: inline-block; font: 700 16px/1 var(--sans); letter-spacing: .03em; padding: 15px 22px; min-height: 46px; border: 1px solid var(--laterite-deep); border-radius: 3px; cursor: pointer; text-decoration: none; text-align: center;
+  background: linear-gradient(#fff4dc, var(--sun)); color: #3a1b0d; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 1px 3px rgba(0,0,0,.25); }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(0,0,0,.3) inset; }
+.btn-moss { background: linear-gradient(#52744c, var(--moss)); color: #fff; border-color: #2a4026; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 3px rgba(0,0,0,.25); }
 
-.about { columns: 2; column-gap: 40px; padding: 26px 28px 10px; border-top: 4px solid var(--brick); }
-.about p { margin: 0 0 14px; }
-.about p:first-child:first-line { font-family: "Franklin Gothic Medium", Arial, sans-serif; letter-spacing: .02em; }
+.main { padding: 44px clamp(20px, 5vw, 64px) 60px; max-width: 920px; }
+.kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--laterite); font-weight: 700; margin: 0 0 8px; }
+.main > header h1 { font-size: clamp(32px, 5vw, 52px); max-width: 16ch; }
+.where { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+section { margin-top: 56px; scroll-margin-top: 20px; }
+section > h2 { font-size: 28px; padding-bottom: 8px; border-bottom: 3px double var(--ink); margin-bottom: 20px; }
 
-.plan-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; padding: 20px 28px 28px; }
-.plan-row h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--brick); }
-.plan { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 70px 70px 80px 60px;
-  grid-template-areas: "ver liv liv liv kit kit" "ver liv liv liv din din" "bd1 bd1 hal hal bd2 bd2" "bd1 bd1 bth ens bd2 bd2";
-  border: 5px solid var(--ink); background: #fff; font-size: 12px; }
-.plan div { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 2px solid var(--ink); margin: -1px; line-height: 1.25; }
-.plan div b { font-family: "Franklin Gothic Medium", Arial, sans-serif; font-weight: normal; font-size: 13px; }
-.plan div span { color: var(--muted); font-variant-numeric: tabular-nums; }
-.plan .ver { grid-area: ver; border-style: dashed; background: #f3efe4; }
-.plan .liv { grid-area: liv; background: #f6f8fa; }
-.plan .kit { grid-area: kit; } .plan .din { grid-area: din; }
-.plan .hal { grid-area: hal; background: #f3efe4; }
-.plan .bd1 { grid-area: bd1; background: #f6f8fa; } .plan .bd2 { grid-area: bd2; background: #f6f8fa; }
-.plan .bth { grid-area: bth; } .plan .ens { grid-area: ens; }
-.north { position: absolute; right: -36px; top: 0; width: 24px; text-align: center; font: bold 12px Arial, sans-serif; }
-.north:before { content: ""; display: block; margin: 0 auto 2px; border: 7px solid transparent; border-bottom: 18px solid var(--brick); border-top: 0; width: 0; }
-.scale { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 36px 0 0; }
+.facts div { padding: 14px 14px 14px 0; }
+.facts div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.facts dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font: 700 34px/1.1 var(--slab); color: var(--laterite); font-variant-numeric: lining-nums; }
+.facts dd span { font: 400 15px var(--sans); color: var(--ink); }
 
-.rooms { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-.rooms td { padding: 5px 0; border-bottom: 1px dotted #b9b4a6; }
-.rooms td + td { text-align: right; color: var(--muted); }
-.rooms .floor td { padding-top: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); border-bottom: 1px solid var(--blue); }
+.prose p { max-width: 64ch; margin: 0 0 1em; }
+.prose p:first-child::first-letter { font: 700 3.6em/.8 var(--slab); float: left; padding: 6px 8px 0 0; color: var(--laterite); }
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin-top: 24px; }
+.spec h3 { font-size: 18px; margin-bottom: 8px; color: var(--moss); }
+.spec ul { margin: 0 0 20px; padding: 0; list-style: none; }
+.spec li { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px dotted #8b907f; }
+.spec li span:last-child { margin-left: auto; text-align: right; }
 
-.viewing { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin: 0 28px; padding: 20px 0 26px; border-top: 1px solid var(--rule); }
-.viewing h2 { margin: 0 0 4px; font-size: 22px; }
-.viewing p { margin: 0; color: var(--muted); }
-.viewing form { display: flex; gap: 10px; align-items: end; }
-.viewing label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.viewing input, .viewing select { display: block; margin-top: 3px; height: 40px; padding: 0 8px; border: 1px solid #a9a597; border-radius: 2px; background: #fff; font: 15px inherit; font-family: inherit; }
-.viewing input:focus, .viewing select:focus { outline: 2px solid var(--blue); outline-offset: 0; }
-.viewing button { height: 40px; padding: 0 18px; border: 0; border-radius: 2px; background: var(--brick); color: #fff; font: 15px "Franklin Gothic Medium", Arial, sans-serif; cursor: pointer; }
-.viewing button:hover { background: #9a4630; }
+.plan { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.tabs { display: flex; gap: 2px; margin-bottom: -1px; position: relative; z-index: 1; }
+.tab { font: 700 15px var(--sans); padding: 11px 18px; min-height: 44px; border: 1px solid var(--line); border-bottom: 0; background: #dfe2d6; color: var(--muted); cursor: pointer; border-radius: 4px 4px 0 0; }
+.tab[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.sheet { background: var(--paper); border: 1px solid var(--ink); padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  background-image: linear-gradient(rgba(61,90,56,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(61,90,56,.07) 1px, transparent 1px); background-size: 24px 24px; }
+.sheet svg { display: block; width: 100%; height: auto; }
+.sheet figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.room rect { fill: #fdfaf2; stroke: var(--ink); stroke-width: .12; cursor: pointer; }
+.room.wet rect { fill: #e3ece1; }
+.room.out rect { fill: #f3e7d8; stroke-dasharray: .4 .25; }
+.room text { font: 700 .62px var(--sans); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.room text.dim { font-weight: 400; font-size: .5px; fill: #4a4f43; }
+.room.on rect { fill: var(--sun); stroke: var(--laterite); stroke-width: .22; }
+.room:focus { outline: none; }
+.room:focus-visible rect { stroke: var(--moss); stroke-width: .3; }
+.stairs { fill: none; stroke: var(--ink); stroke-width: .08; }
+.rooms-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.rooms-table caption { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; }
+.rooms-table th, .rooms-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.rooms-table td:last-child { text-align: right; white-space: nowrap; }
+.rooms-table tr.on { background: var(--sun); }
+.rooms-table tr { cursor: pointer; }
+.rooms-table tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
 
-.small { padding: 12px 28px; background: #efebe1; font-size: 12px; color: var(--muted); }
+.viewing { background: var(--paper); border: 1px solid var(--ink); padding: 26px clamp(16px, 3vw, 30px) 30px; box-shadow: 0 1px 3px rgba(0,0,0,.15); border-top: 8px solid var(--laterite); }
+.viewing h2 { border: 0; padding: 0; margin-bottom: 4px; }
+.viewing .lede { margin: 0 0 20px; color: var(--muted); max-width: 56ch; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend { font: 700 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 0; margin-bottom: 10px; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.day { border: 1px solid var(--ink); background: #fff; padding: 8px 8px 10px; }
+.day h3 { font: 400 13px var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.day h3 b { display: block; font: 700 28px/1.1 var(--slab); color: var(--ink); letter-spacing: 0; font-variant-numeric: lining-nums; }
+.slot { display: block; width: 100%; margin-top: 6px; min-height: 40px; font: 15px var(--sans); font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--stone); cursor: pointer; border-radius: 2px; }
+.slot:hover:not(:disabled) { border-color: var(--moss); }
+.slot[aria-pressed="true"] { background: var(--moss); color: #fff; border-color: var(--moss); font-weight: 700; }
+.slot:disabled { text-decoration: line-through; color: #6c7064; background: transparent; cursor: not-allowed; border-style: dashed; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.fields .wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+label small { font-weight: 400; color: var(--muted); }
+input, select, textarea { width: 100%; font: 17px var(--sans); padding: 10px 11px; min-height: 44px; border: 1px solid #70745f; border-radius: 2px; background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12) inset; }
+input[aria-invalid="true"] { border-color: #a3281a; border-width: 2px; }
+.err { color: #9b2315; font-size: 15px; margin: 4px 0 0; min-height: 0; }
+.picked { margin: 0 0 16px; padding: 10px 12px; border-left: 4px solid var(--laterite); background: #f3ece2; }
+.result { margin-top: 20px; }
+.result .done { border: 2px solid var(--moss); padding: 16px 18px; background: #f0f5ec; }
+.result .done h3 { font-size: 20px; margin-bottom: 6px; color: var(--moss); }
+.result .done p { margin: 4px 0; }
+.result .bad { border: 2px solid #a3281a; padding: 12px 16px; background: #fbefec; color: #7c1b10; }
+.contact { margin-top: 18px; font-size: 15px; color: var(--muted); }
 
-@media (max-width: 860px) {
-  .top, .plan-row, .viewing { grid-template-columns: 1fr; }
-  .photo { min-height: 260px; }
-  .about { columns: 1; }
-  .north { right: 6px; top: -30px; }
-  .plan-row { padding-top: 34px; }
-  .viewing form { flex-wrap: wrap; }
+.foot { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; padding: 20px 20px 24px; }
+  .photo { aspect-ratio: 16 / 9; }
+  .side .btn { margin-top: 0; }
+  .plan { grid-template-columns: 1fr; }
 }
-@media (max-width: 520px) {
-  .sheet { width: 100%; margin: 0; }
-  .agent { flex-direction: column; align-items: flex-start; padding: 10px 18px; }
-  .facts, .about, .plan-row { padding-left: 18px; padding-right: 18px; }
-  .viewing { margin: 0 18px; }
-  .plan { grid-template-rows: 64px 64px 72px 56px; font-size: 11px; }
-  .plan div span { display: none; }
-  .photo .tree { width: 70px; height: 110px; right: 3%; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .spec, .fields { grid-template-columns: 1fr; }
+  .days { grid-template-columns: 1fr 1fr; }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-
-<article class="sheet">
-  <header class="agent"><b>KABIRU LANE ESTATES</b><span>Karen &middot; Langata &middot; Ngong &nbsp;|&nbsp; <a href="tel:+254722410900">0722 410 900</a></span></header>
-
-  <section class="top">
-    <div class="photo"><i class="house"></i><i class="tree"></i><small>Photo: the house from the lawn, early morning</small></div>
-    <div class="facts">
-      <p class="ref">For sale &middot; Ref KL-2291</p>
-      <h1>Four bedroom house on half an acre</h1>
-      <p class="where">Mukoma Road, Karen, Nairobi</p>
-      <p class="price">KSh 68,000,000 <small>o.n.o.</small></p>
-      <table>
-        <tr><th>Tenure</th><td>Freehold, title ready</td></tr>
-        <tr><th>Land</th><td>0.5 acre, level, fenced</td></tr>
-        <tr><th>Built</th><td>1998, re-roofed 2021</td></tr>
-        <tr><th>Water</th><td>Borehole and county supply, 10,000 l tank</td></tr>
-        <tr><th>Power</th><td>KPLC, with 5 kW solar and backup</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section class="about">
-    <p>A stone house built for the family that has lived in it for twenty-six years, at the quiet end of Mukoma Road, ten minutes from the Hub and the Galleria.</p>
-    <p>The living room opens to a long verandah on the east side, so breakfast gets the sun and evenings stay cool. The kitchen was refitted in 2023 with a pantry and a separate laundry by the back door.</p>
-    <p>Two bedrooms are on the ground floor, including the main bedroom with its own bathroom. Upstairs are two more bedrooms and a study under the roof, with a view to the Ngong Hills on a clear day.</p>
-    <p>Outside: a mature garden with two jacarandas and an avocado tree, a two-room staff quarter, and parking for four cars behind the gate.</p>
-  </section>
-
-  <section class="plan-row">
+<div class="layout">
+  <aside class="side">
+    <div class="agency"><span>Kabiru Lane Estates</span><span>For sale</span></div>
+    <div class="photo" role="img" aria-label="Photo placeholder: front elevation"><span>Front elevation &middot; photo to come</span></div>
     <div>
-      <h2>Ground floor</h2>
-      <div class="plan" role="img" aria-label="Ground floor plan: verandah and living room to the east, kitchen and dining room to the north, two bedrooms, bathroom and en-suite to the south">
-        <div class="ver"><b>Verandah</b></div>
-        <div class="liv"><b>Living room</b><span>6.2 &times; 5.1 m</span></div>
-        <div class="kit"><b>Kitchen</b><span>4.0 &times; 3.2 m</span></div>
-        <div class="din"><b>Dining</b><span>4.0 &times; 3.0 m</span></div>
-        <div class="hal"><b>Hall</b></div>
-        <div class="bd1"><b>Bedroom 1</b><span>4.5 &times; 4.0 m</span></div>
-        <div class="bd2"><b>Bedroom 2</b><span>4.2 &times; 3.8 m</span></div>
-        <div class="bth"><b>Bath</b></div>
-        <div class="ens"><b>En-suite</b></div>
-        <span class="north">N</span>
+      <p class="price-label">Asking price</p>
+      <p class="price"><small>KSh</small>68,500,000</p>
+      <p class="price-note">Freehold. Offers in writing to the agent.</p>
+    </div>
+    <nav aria-label="On this page">
+      <ul class="toc">
+        <li><a href="#facts">The facts</a></li>
+        <li><a href="#about">The house</a></li>
+        <li><a href="#plan">Floor plan</a></li>
+        <li><a href="#viewing">Book a viewing</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#viewing">Book a viewing</a>
+  </aside>
+
+  <main class="main">
+    <header>
+      <p class="kicker">House for sale &middot; Karen, Nairobi</p>
+      <h1>Four bedrooms under the jacarandas, off Karen Road</h1>
+      <p class="where">Half an acre in a gated close, ten minutes from Karen Country Club and The Hub.</p>
+    </header>
+
+    <dl class="facts" id="facts">
+      <div><dt>Bedrooms</dt><dd>4</dd></div>
+      <div><dt>Bathrooms</dt><dd>5</dd></div>
+      <div><dt>Built area</dt><dd>386 <span>m&sup2;</span></dd></div>
+      <div><dt>Plot</dt><dd>0.5 <span>acre</span></dd></div>
+    </dl>
+
+    <section id="about">
+      <h2>About the house</h2>
+      <div class="prose">
+        <p>The house was built in 2009 for a family that stayed fifteen years, and it shows in the details: deep verandahs on two sides, a living room that opens onto the lawn, and a kitchen big enough for everyone to stand in at once.</p>
+        <p>Downstairs you have the living and dining rooms, the kitchen with a separate scullery, a study and a guest bedroom with its own bathroom. Upstairs are three bedrooms and a family lounge. The principal suite has a dressing room and a bathroom with a bath you can actually lie down in.</p>
+        <p>The garden has mature jacaranda, croton and a pawpaw grove at the back. There is a borehole as well as Nairobi Water, and a 10 kW solar array that carries the house through most outages.</p>
       </div>
-      <p class="scale">Not to scale. For identification only.</p>
-    </div>
-    <table class="rooms">
-      <tr class="floor"><td colspan="2">Ground floor</td></tr>
-      <tr><td>Living room</td><td>6.2 &times; 5.1 m</td></tr>
-      <tr><td>Kitchen and pantry</td><td>4.0 &times; 3.2 m</td></tr>
-      <tr><td>Dining room</td><td>4.0 &times; 3.0 m</td></tr>
-      <tr><td>Bedroom 1, en-suite</td><td>4.5 &times; 4.0 m</td></tr>
-      <tr><td>Bedroom 2</td><td>4.2 &times; 3.8 m</td></tr>
-      <tr class="floor"><td colspan="2">First floor</td></tr>
-      <tr><td>Bedroom 3</td><td>3.9 &times; 3.6 m</td></tr>
-      <tr><td>Bedroom 4</td><td>3.6 &times; 3.1 m</td></tr>
-      <tr><td>Study</td><td>3.0 &times; 2.4 m</td></tr>
-    </table>
-  </section>
+      <div class="spec">
+        <div>
+          <h3>Inside</h3>
+          <ul>
+            <li><span>Flooring</span><span>Hardwood, ground floor</span></li>
+            <li><span>Kitchen</span><span>Fitted, gas hob</span></li>
+            <li><span>Fireplace</span><span>Living room</span></li>
+            <li><span>Wardrobes</span><span>Fitted, all bedrooms</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Outside and services</h3>
+          <ul>
+            <li><span>Parking</span><span>3 cars, covered</span></li>
+            <li><span>Staff quarters</span><span>2-room DSQ</span></li>
+            <li><span>Water</span><span>Borehole and mains</span></li>
+            <li><span>Security</span><span>Gated close, electric fence</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <section class="viewing">
-    <div>
-      <h2>Arrange a viewing</h2>
-      <p>Viewings on weekdays after 2 pm and Saturday mornings, with Esther Kabiru.</p>
-    </div>
-    <form action="/viewings" method="post">
-      <label>Name<input name="name" autocomplete="name"></label>
-      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <label>Day<select name="day"><option>Thu 11 Dec</option><option>Fri 12 Dec</option><option>Sat 13 Dec</option></select></label>
-      <button type="submit">Request viewing</button>
-    </form>
-  </section>
+    <section id="plan">
+      <h2>Floor plan</h2>
+      <div class="plan">
+        <div>
+          <div class="tabs">
+            <button class="tab" type="button" data-floor="ground" aria-pressed="true">Ground floor</button>
+            <button class="tab" type="button" data-floor="upper" aria-pressed="false">First floor</button>
+          </div>
+          <figure class="sheet" style="margin:0">
+            <svg id="plansvg" viewBox="-0.4 -0.4 14.8 11.8" role="img" aria-label="Floor plan. Room names and sizes are listed in the table beside it."></svg>
+            <figcaption>Sizes in metres, wall to wall. Select a room to find it in the list. Not to scale for purchase.</figcaption>
+          </figure>
+        </div>
+        <table class="rooms-table" id="roomlist">
+          <caption id="floorname">Ground floor</caption>
+          <thead class="sr" hidden></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
 
-  <p class="small">These particulars are a guide and do not form part of any contract. Measurements are approximate. Kabiru Lane Estates is registered with the Estate Agents Registration Board, no. 1184.</p>
-</article>
+    <section id="viewing">
+      <form class="viewing" id="bookform" novalidate>
+        <h2>Book a viewing</h2>
+        <p class="lede">Viewings last forty-five minutes and are led by Wanjiru Kabiru or one of her team. Pick a time and we will confirm by SMS within the hour.</p>
+        <fieldset>
+          <legend>1. Choose a time</legend>
+          <div class="days" id="days"></div>
+          <p class="err" id="slot-err" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2. Who is coming</legend>
+          <div class="fields">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name">
+              <p class="err" id="name-err"></p>
+            </div>
+            <div>
+              <label for="phone">Phone <small>for the SMS</small></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0712 345 678">
+              <p class="err" id="phone-err"></p>
+            </div>
+            <div>
+              <label for="party">People in your party</label>
+              <select id="party" name="party">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 or more</option>
+              </select>
+            </div>
+            <div>
+              <label for="buying">How are you buying?</label>
+              <select id="buying" name="buying">
+                <option>Cash</option><option>Mortgage</option><option>Sacco or employer loan</option><option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="wide">
+              <label for="note">Anything we should know <small>(optional)</small></label>
+              <input id="note" name="note" placeholder="Would like the surveyor to join">
+            </div>
+          </div>
+        </fieldset>
+        <p class="picked" id="picked">No time chosen yet.</p>
+        <button class="btn btn-moss" type="submit">Request this viewing</button>
+        <div class="result" id="result" role="status"></div>
+        <p class="contact">Prefer to talk? Call Kabiru Lane Estates on +254 722 000 481, Monday to Saturday, 8am to 6pm. Bring your national ID or passport; the gate will ask for it.</p>
+      </form>
+    </section>
 
+    <p class="foot">Kabiru Lane Estates &middot; Karen Plaza, Langata Road, Nairobi &middot; Listing ref KL-0417. Details are given in good faith and should be checked against the title and a current land registry search.</p>
+  </main>
+</div>
+
+<script>
+const floors = {
+  ground: {
+    name: "Ground floor",
+    rooms: [
+      { id: "living", name: "Living room", x: 0, y: 0, w: 6.2, h: 5.2 },
+      { id: "dining", name: "Dining room", x: 6.2, y: 0, w: 4, h: 5.2 },
+      { id: "kitchen", name: "Kitchen", x: 10.2, y: 0, w: 3.8, h: 3.6 },
+      { id: "scullery", name: "Scullery", x: 10.2, y: 3.6, w: 3.8, h: 1.6, wet: 1 },
+      { id: "bed4", name: "Bedroom 4 (en suite)", short: "Bedroom 4", x: 0, y: 5.2, w: 5, h: 5.8 },
+      { id: "hall", name: "Entrance hall", x: 5, y: 5.2, w: 3.4, h: 5.8, stairs: 1 },
+      { id: "study", name: "Study", x: 8.4, y: 5.2, w: 3.2, h: 3.4 },
+      { id: "cloak", name: "Cloakroom", x: 11.6, y: 5.2, w: 2.4, h: 3.4, wet: 1 },
+      { id: "terrace", name: "Covered terrace", x: 8.4, y: 8.6, w: 5.6, h: 2.4, out: 1 }
+    ]
+  },
+  upper: {
+    name: "First floor",
+    rooms: [
+      { id: "principal", name: "Principal bedroom", x: 0, y: 0, w: 5.4, h: 5 },
+      { id: "dress", name: "Dressing room", x: 5.4, y: 0, w: 2.4, h: 2.6 },
+      { id: "ensuite", name: "Principal bathroom", short: "Bathroom", x: 5.4, y: 2.6, w: 2.4, h: 2.4, wet: 1 },
+      { id: "bed2", name: "Bedroom 2", x: 7.8, y: 0, w: 3.1, h: 4.2 },
+      { id: "bed3", name: "Bedroom 3 (en suite)", short: "Bedroom 3", x: 10.9, y: 0, w: 3.1, h: 4.2 },
+      { id: "bath", name: "Family bathroom", short: "Bath", x: 7.8, y: 4.2, w: 3.1, h: 2.4, wet: 1 },
+      { id: "bed3b", name: "Bedroom 3 bathroom", short: "Bath", x: 10.9, y: 4.2, w: 3.1, h: 2.4, wet: 1 },
+      { id: "lounge", name: "Family lounge", x: 0, y: 5, w: 5.4, h: 4.2 },
+      { id: "landing", name: "Landing", x: 5.4, y: 5, w: 2.4, h: 4.2, stairs: 1 },
+      { id: "balcony", name: "Balcony", x: 7.8, y: 6.6, w: 6.2, h: 2.6, out: 1 }
+    ]
+  }
+};
+let floor = "ground";
+const svg = document.getElementById("plansvg");
+const ns = "http://www.w3.org/2000/svg";
+const fmt = n => n.toFixed(1);
+
+function drawPlan() {
+  const f = floors[floor];
+  svg.textContent = "";
+  f.rooms.forEach(r => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", "room" + (r.wet ? " wet" : "") + (r.out ? " out" : ""));
+    g.setAttribute("data-id", r.id);
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", `${r.name}, ${fmt(r.w)} by ${fmt(r.h)} metres`);
+    const rect = document.createElementNS(ns, "rect");
+    ["x", "y"].forEach(k => rect.setAttribute(k, r[k]));
+    rect.setAttribute("width", r.w); rect.setAttribute("height", r.h);
+    g.appendChild(rect);
+    if (r.stairs) {
+      for (let i = 0; i < 9; i++) {
+        const l = document.createElementNS(ns, "line");
+        l.setAttribute("class", "stairs");
+        l.setAttribute("x1", r.x + r.w / 2 - .7); l.setAttribute("x2", r.x + r.w / 2 + .7);
+        l.setAttribute("y1", r.y + r.h - 0.5 - i * .3); l.setAttribute("y2", r.y + r.h - 0.5 - i * .3);
+        g.appendChild(l);
+      }
+    }
+    const small = r.w < 3 || r.h < 2.5;
+    const label = (small && r.short) ? r.short : (r.short && r.w < 3.5 ? r.short : r.name.replace(/ \(.*\)/, ""));
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2 - (r.stairs ? 1.2 : 0);
+    const t1 = document.createElementNS(ns, "text");
+    t1.setAttribute("x", cx); t1.setAttribute("y", cy);
+    t1.textContent = label;
+    const t2 = document.createElementNS(ns, "text");
+    t2.setAttribute("class", "dim");
+    t2.setAttribute("x", cx); t2.setAttribute("y", cy + .75);
+    t2.textContent = `${fmt(r.w)} \u00d7 ${fmt(r.h)}`;
+    g.append(t1, t2);
+    g.addEventListener("click", () => pick(r.id));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r.id); } });
+    svg.appendChild(g);
+  });
+  drawList(f);
+}
+
+function drawList(f) {
+  document.getElementById("floorname").textContent = f.name + " \u00b7 room sizes";
+  const body = document.querySelector("#roomlist tbody");
+  body.textContent = "";
+  let total = 0;
+  f.rooms.forEach(r => {
+    const area = r.w * r.h;
+    if (!r.out) total += area;
+    const tr = document.createElement("tr");
+    tr.dataset.id = r.id;
+    tr.innerHTML = `<th scope="row">${r.name}</th><td>${fmt(r.w)} &times; ${fmt(r.h)} m</td>`;
+    tr.addEventListener("click", () => pick(r.id));
+    body.appendChild(tr);
+  });
+  document.querySelector("#roomlist tfoot").innerHTML =
+    `<tr><td>Inside this floor</td><td>${Math.round(total)} m&sup2;</td></tr>`;
+}
+
+function pick(id) {
+  document.querySelectorAll("[data-id]").forEach(el => el.classList.toggle("on", el.dataset.id === id));
+}
+
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  floor = btn.dataset.floor;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  drawPlan();
+}));
+
+const viewings = [
+  { label: "Sat", date: "12 Dec", times: ["10:00", "11:30", "14:00", "15:30"], taken: ["11:30", "14:00"] },
+  { label: "Sun", date: "13 Dec", times: ["11:00", "12:30", "14:00", "15:30"], taken: [] },
+  { label: "Wed", date: "16 Dec", times: ["10:00", "11:30", "14:00", "16:00"], taken: ["10:00"] },
+  { label: "Sat", date: "19 Dec", times: ["10:00", "11:30", "14:00", "15:30"], taken: ["10:00", "11:30", "14:00", "15:30"] }
+];
+let chosen = null;
+
+function drawDays() {
+  const wrap = document.getElementById("days");
+  viewings.forEach(v => {
+    const day = document.createElement("div");
+    day.className = "day";
+    const [d, m] = v.date.split(" ");
+    day.innerHTML = `<h3>${v.label} <b>${d}</b>${m}</h3>`;
+    v.times.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "slot"; b.textContent = t;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `${v.label} ${v.date}, ${t}`);
+      if (v.taken.includes(t)) { b.disabled = true; b.title = "Already booked"; }
+      b.addEventListener("click", () => chooseSlot(v, t, b));
+      day.appendChild(b);
+    });
+    if (v.taken.length === v.times.length) {
+      const p = document.createElement("p");
+      p.style.cssText = "margin:8px 0 0;font-size:14px";
+      p.textContent = "Fully booked";
+      day.appendChild(p);
+    }
+    wrap.appendChild(day);
+  });
+}
+
+function chooseSlot(v, t, btn) {
+  chosen = `${v.label} ${v.date}, ${t}`;
+  document.querySelectorAll(".slot").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  document.getElementById("picked").textContent = `Chosen: ${chosen}.`;
+  document.getElementById("slot-err").textContent = "";
+}
+
+function setError(id, msg) {
+  const input = document.getElementById(id);
+  document.getElementById(id + "-err").textContent = msg;
+  if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
+
+function bookSlot(e) {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.replace(/[\s-]/g, "");
+  const result = document.getElementById("result");
+  result.textContent = "";
+  const okName = setError("name", name ? "" : "Enter your name so the agent knows who to expect.");
+  const okPhone = setError("phone", /^(\+254|0)[17]\d{8}$/.test(phone) ? "" : "Enter a Kenyan mobile number, like 0712 345 678.");
+  document.getElementById("slot-err").textContent = chosen ? "" : "Choose a time from the list above.";
+  if (!okName || !okPhone || !chosen) {
+    result.innerHTML = '<div class="bad">Not sent yet. Fix the marked fields; what you typed is kept.</div>';
+    return;
+  }
+  const party = document.getElementById("party").value;
+  const box = document.createElement("div");
+  box.className = "done";
+  box.innerHTML = `<h3>Viewing requested</h3><p></p><p>Party of ${party}. Bring your ID for the gate at Karen Road Close.</p>`;
+  box.querySelector("p").textContent = `${name}, we have held ${chosen} for you. An SMS to ${document.getElementById("phone").value.trim()} will confirm it within the hour.`;
+  result.appendChild(box);
+}
+
+document.getElementById("bookform").addEventListener("submit", bookSlot);
+drawDays();
+drawPlan();
+</script>
 </body>
 </html>

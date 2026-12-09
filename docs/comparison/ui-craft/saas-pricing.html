@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Ledgerly invoicing and bookkeeping for Kenyan small firms</title>
+<meta name="description" content="Ledgerly plans start at KES 900 a month. eTIMS-ready invoices, M-Pesa reconciliation and VAT returns for small firms in Kenya.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#fbfaf7; --surface:#ffffff; --tint:#f3f1ea;
+  --ink:#16201b; --ink-2:#4d5a53; --ink-3:#6f7b74;
+  --line:rgba(22,32,27,.11); --line-strong:rgba(22,32,27,.2);
+  --accent:oklch(0.43 0.09 160); --accent-hover:oklch(0.37 0.09 160);
+  --accent-tint:oklch(0.95 0.025 160); --on-accent:#fff;
+  --r-input:6px; --r-card:10px; --r-panel:14px;
+  --shadow-1:0 1px 2px rgba(22,32,27,.05),0 4px 12px rgba(22,32,27,.04);
+  --shadow-2:0 2px 4px rgba(22,32,27,.08),0 18px 40px -12px rgba(22,32,27,.28);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{display:block}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:15px;color:var(--ink-2)}
+.nav-links a{text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-input);font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .12s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 1px 2px rgba(22,32,27,.2)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink-3)}
+.btn-nav{min-height:38px;padding:0 14px;font-size:14px}
+
+/* hero: type only, starts ~20% down */
+.hero{padding:clamp(56px,11vh,120px) 0 48px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.03;letter-spacing:-.035em;max-width:15ch}
+.hero h1 em{font-style:normal;background:linear-gradient(var(--accent),var(--accent)) 0 92%/100% 3px no-repeat;padding-bottom:2px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:26px;flex-wrap:wrap}
+.hero p{font-size:19px;color:var(--ink-2);max-width:44ch}
+
+/* billing toggle */
+.billing{display:inline-flex;align-items:center;gap:12px}
+.seg{display:inline-flex;padding:3px;background:var(--tint);border:1px solid var(--line);border-radius:var(--r-input)}
+.seg button{font:500 14px/1 var(--sans);min-height:38px;padding:0 16px;border:0;background:transparent;color:var(--ink-2);border-radius:4px;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,32,27,.12),0 0 0 1px var(--line)}
+.save{font-size:14px;color:var(--ink-2)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;align-items:stretch;padding:12px 0 8px}
+.plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:30px 28px 28px;box-shadow:var(--shadow-1)}
+.plan h2{font-size:20px;letter-spacing:-.015em}
+.plan .for{color:var(--ink-2);font-size:15px;margin-top:6px;min-height:46px}
+.price{display:flex;align-items:baseline;gap:8px;margin:26px 0 4px}
+.price .cur{font:500 15px var(--mono);color:var(--ink-3)}
+.price .amt{font:500 46px/1 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.price .per{color:var(--ink-3);font-size:14px}
+.billed{font-size:13.5px;color:var(--ink-3);min-height:22px;margin-bottom:24px}
+.plan ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;font-size:15px;border-top:1px solid var(--line);padding-top:22px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px;color:var(--accent)}
+.plan .btn{width:100%}
+.plan .grow{flex:1}
+
+/* featured plan: the one that reads as an invoice (signature) */
+.plan.feat{background:var(--ink);color:#f4f2ec;border-color:var(--ink);box-shadow:var(--shadow-2);padding-top:34px;position:relative}
+.plan.feat .for,.plan.feat .price .cur,.plan.feat .price .per,.plan.feat .billed{color:#aeb8b1}
+.plan.feat ul{border-top:0;padding-top:0;margin-top:22px}
+.plan.feat li{padding:9px 0;border-bottom:1px dashed rgba(244,242,236,.22);gap:12px}
+.plan.feat li:last-child{border-bottom:0}
+.plan.feat li svg{color:#8fd3b0}
+.plan.feat .btn-primary{background:#f4f2ec;color:var(--ink);box-shadow:none}
+.plan.feat .btn-primary:hover{background:#fff}
+.tag{position:absolute;top:-13px;left:28px;background:var(--accent);color:#fff;font:500 13px/1 var(--sans);padding:7px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(22,32,27,.25)}
+.inv-no{position:absolute;top:34px;right:28px;font:400 12px var(--mono);color:#8c978f}
+.plans-note{margin-top:22px;font-size:14px;color:var(--ink-3)}
+.plans-note a{color:var(--ink-2);text-underline-offset:3px}
+
+/* kenya band: split, not cards */
+.kenya{margin-top:112px;display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.kenya h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em}
+.kenya .lead{margin-top:16px;color:var(--ink-2);max-width:38ch}
+.rows{border-top:1px solid var(--line-strong)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row dt{font-weight:600}
+.row dd{color:var(--ink-2)}
+
+/* comparison table */
+.compare{margin-top:120px}
+.compare h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin-bottom:28px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:720px;font-size:15px}
+caption{text-align:left}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:left;padding:18px 20px;font-weight:600;border-bottom:1px solid var(--line-strong)}
+thead th small{display:block;font:400 13px var(--mono);color:var(--ink-3);margin-top:2px}
+thead th.hl,td.hl{background:var(--accent-tint)}
+th[scope=row]{text-align:left;font-weight:400;padding:14px 20px;width:34%}
+td{padding:14px 20px;border-top:1px solid var(--line)}
+th[scope=row]{border-top:1px solid var(--line)}
+tr.grp th{font-weight:600;background:var(--tint);padding:10px 20px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+.yes{color:var(--accent)}
+.no{color:var(--ink-3)}
+abbr{text-decoration:underline dotted var(--ink-3);text-underline-offset:3px;cursor:help}
+
+/* faq */
+.faq{margin-top:120px;display:grid;grid-template-columns:5fr 7fr;gap:72px}
+.faq h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1}
+.faq .side p{margin-top:16px;color:var(--ink-2);max-width:34ch}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line-strong)}
+summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:17px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-right:1.6px solid var(--ink-2);border-bottom:1.6px solid var(--ink-2);transform:rotate(45deg);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg);margin-top:14px}
+details p{padding:0 40px 22px 0;color:var(--ink-2);max-width:60ch}
+
+/* final cta */
+.final{margin:120px 0 0;background:var(--accent-tint);border-top:1px solid var(--line)}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:72px;padding-bottom:72px;flex-wrap:wrap}
+.final h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em;line-height:1.08;max-width:18ch}
+.final p{color:var(--ink-2);margin-top:12px}
+.final .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{padding:48px 0 56px;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer nav{height:auto;gap:24px;display:flex}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* motion: one restrained entrance, honours reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero-row,.plan{animation:rise .5s var(--ease) both}
+  .hero-row{animation-delay:.06s}
+  .plan:nth-child(1){animation-delay:.1s}.plan:nth-child(2){animation-delay:.16s}.plan:nth-child(3){animation-delay:.22s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+@media (max-width:960px){
+  .plans{grid-template-columns:1fr;max-width:520px;gap:28px}
+  .plan.feat{order:-1}
+  .kenya,.faq{grid-template-columns:1fr;gap:32px}
+  .row{grid-template-columns:1fr;gap:4px}
+  .nav-links a:not(.btn){display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .hero-row{align-items:flex-start}
+  .plan{padding:26px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#" aria-label="Ledgerly home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="oklch(0.43 0.09 160)"/><path d="M8 7v12h10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14l2.5-3 2 2 2.5-3.5" fill="none" stroke="#8fd3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ledgerly
+    </a>
+    <div class="nav-links">
+      <a href="#compare">Compare plans</a>
+      <a href="#faq">Questions</a>
+      <a href="#">Sign in</a>
+      <a class="btn btn-primary btn-nav" href="#start">Start free for 30 days</a>
+    </div>
+  </nav>
+</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Invoices that get paid. Books that close on <em>time</em>.</h1>
+    <div class="hero-row">
+      <p>Plans priced in shillings, with eTIMS and M-Pesa built in. Cancel any month.</p>
+      <div class="billing">
+        <div class="seg" role="group" aria-label="Billing period">
+          <button type="button" id="b-month" aria-pressed="true">Monthly</button>
+          <button type="button" id="b-year" aria-pressed="false">Yearly</button>
+        </div>
+        <span class="save" id="save-note">Yearly saves about 17%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Plans" id="start">
+  <div class="plans">
+
+    <article class="plan" aria-labelledby="p1">
+      <h2 id="p1">Duka</h2>
+      <p class="for">For a one-person shop or freelancer sending a few invoices a week.</p>
+      <div class="price"><span class="cur">KES</span><span class="amt num" data-m="900" data-y="750">900</span><span class="per">/ month</span></div>
+      <div class="billed" data-m="Billed monthly" data-y="Billed KES 9,000 a year">Billed monthly</div>
+      <a class="btn btn-outline" href="#">Start free for 30 days</a>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>1 user</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 40 eTIMS invoices a month</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>M-Pesa Till and Paybill payment links</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Expense capture from receipts</li>
+      </ul>
+    </article>
+
+    <article class="plan feat" aria-labelledby="p2">
+      <span class="tag">Most firms pick this</span>
+      <span class="inv-no" aria-hidden="true">INV-0002</span>
+      <h2 id="p2">Biashara</h2>
+      <p class="for">For a growing firm with a bookkeeper, a few staff and monthly VAT to file.</p>
+      <div class="price"><span class="cur">KES</span><span class="amt num" data-m="2900" data-y="2400">2,900</span><span class="per">/ month</span></div>
+      <div class="billed" data-m="Billed monthly" data-y="Billed KES 29,000 a year">Billed monthly</div>
+      <a class="btn btn-primary" href="#">Start free for 30 days</a>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>5 users, with an accountant seat free</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited eTIMS invoices</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>M-Pesa and bank reconciliation</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>VAT returns ready for iTax</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Automatic payment reminders by SMS</li>
+      </ul>
+    </article>
+
+    <article class="plan" aria-labelledby="p3">
+      <h2 id="p3">Firm</h2>
+      <p class="for">For practices with several branches, or accountants running books for clients.</p>
+      <div class="price"><span class="cur">KES</span><span class="amt num" data-m="7500" data-y="6250">7,500</span><span class="per">/ month</span></div>
+      <div class="billed" data-m="Billed monthly" data-y="Billed KES 75,000 a year">Billed monthly</div>
+      <a class="btn btn-outline" href="#">Talk to our Nairobi team</a>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>20 users and up to 15 companies</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Biashara</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approval steps and audit trail</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Payroll with PAYE, NSSF and SHIF</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Phone support, 8am to 6pm EAT</li>
+      </ul>
+    </article>
+
+  </div>
+  <p class="plans-note">Prices include 16% VAT. Pay by M-Pesa, card or bank transfer. <a href="#faq">Not sure which plan fits?</a></p>
+</section>
+
+<section class="wrap kenya" aria-labelledby="k-h">
+  <div>
+    <h2 id="k-h">Built around how Kenyan firms actually get paid and taxed</h2>
+    <p class="lead">Every plan covers the local basics, so you are not paying extra to stay compliant.</p>
+  </div>
+  <dl class="rows">
+    <div class="row"><dt>eTIMS invoices</dt><dd>Each invoice is sent to KRA as you issue it, with the control unit number and QR code on the PDF.</dd></div>
+    <div class="row"><dt>M-Pesa reconciliation</dt><dd>Paybill and Till payments match to open invoices by account number. Part payments stay part payments.</dd></div>
+    <div class="row"><dt>VAT and withholding</dt><dd>16% VAT, withholding tax and exempt items are handled per line, then rolled into your monthly return.</dd></div>
+    <div class="row"><dt>English and Kiswahili</dt><dd>Send each client an invoice or reminder in the language they read.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap compare" id="compare" aria-labelledby="c-h">
+  <h2 id="c-h">Every difference, line by line</h2>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr">Feature</span></th>
+          <th scope="col">Duka<small class="num" data-m="KES 900" data-y="KES 750">KES 900</small></th>
+          <th scope="col" class="hl">Biashara<small class="num" data-m="KES 2,900" data-y="KES 2,400">KES 2,900</small></th>
+          <th scope="col">Firm<small class="num" data-m="KES 7,500" data-y="KES 6,250">KES 7,500</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><th colspan="4" scope="colgroup">Invoicing</th></tr>
+        <tr><th scope="row"><abbr title="Electronic Tax Invoice Management System, the KRA invoicing standard">eTIMS</abbr> invoices a month</th><td class="num">40</td><td class="hl num">Unlimited</td><td class="num">Unlimited</td></tr>
+        <tr><th scope="row">Recurring invoices</th><td class="no">No</td><td class="hl yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">SMS payment reminders</th><td class="no">No</td><td class="hl yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Money in and out</th></tr>
+        <tr><th scope="row">M-Pesa payment links</th><td class="yes">Yes</td><td class="hl yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">M-Pesa and bank reconciliation</th><td class="no">Manual</td><td class="hl yes">Automatic</td><td class="yes">Automatic</td></tr>
+        <tr><th scope="row">Receipt capture</th><td class="num">30 a month</td><td class="hl">Unlimited</td><td>Unlimited</td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Tax and reporting</th></tr>
+        <tr><th scope="row">VAT returns for iTax</th><td class="no">No</td><td class="hl yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Payroll with PAYE, NSSF, SHIF</th><td class="no">No</td><td class="hl no">Add-on, KES 50 per employee</td><td class="yes">Included</td></tr>
+        <tr><th scope="row">Profit and loss, balance sheet</th><td class="yes">Yes</td><td class="hl yes">Yes</td><td class="yes">Yes, by branch</td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Team and support</th></tr>
+        <tr><th scope="row">Users</th><td class="num">1</td><td class="hl num">5 + accountant</td><td class="num">20</td></tr>
+        <tr><th scope="row">Companies</th><td class="num">1</td><td class="hl num">1</td><td class="num">15</td></tr>
+        <tr><th scope="row">Approvals and audit trail</th><td class="no">No</td><td class="hl no">No</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Support</th><td>Email</td><td class="hl">Email and chat</td><td>Phone, 8am to 6pm EAT</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq" aria-labelledby="f-h">
+  <div class="side">
+    <h2 id="f-h">Questions before you start</h2>
+    <p>Still unsure? Write to hello@ledgerly.example and a person in Nairobi will answer within a working day.</p>
+  </div>
+  <div>
+    <details><summary>Do I need a card to start the free month?</summary><p>No. Sign up with your phone number and KRA PIN. We only ask for payment when the 30 days end, and you can pay by M-Pesa.</p></details>
+    <details><summary>Will Ledgerly work with my existing eTIMS setup?</summary><p>Yes. Connect your KRA PIN and control unit details once, and invoices are signed and sent as you issue them. We can import your past invoices from a spreadsheet.</p></details>
+    <details><summary>Can I change plans later?</summary><p>Any time. Upgrades apply straight away and you pay the difference for the rest of the period. Downgrades start at your next renewal.</p></details>
+    <details><summary>What happens to my data if I cancel?</summary><p>You can export every invoice, payment and report as Excel or PDF, and your records stay readable for 90 days after you leave.</p></details>
+    <details><summary>Do you offer a discount for registered nonprofits or SACCOs?</summary><p>Yes, 20% off any plan. Send us your registration certificate and we will apply it the same day.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>Send your first eTIMS invoice today</h2>
+      <p>30 days free. No card. Move your data over with us.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="#start">Start free for 30 days</a>
+      <a class="btn btn-outline" href="#">Talk to our Nairobi team</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Ledgerly Limited, Nairobi</span>
+    <nav aria-label="Footer"><a href="#">Terms</a><a href="#">Privacy and data protection</a><a href="#">Security</a><a href="#">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var m=document.getElementById('b-month'), y=document.getElementById('b-year');
+  var fmt=function(n){return Number(n).toLocaleString('en-KE')};
+  function set(mode){
+    var yearly = mode==='y';
+    m.setAttribute('aria-pressed', String(!yearly));
+    y.setAttribute('aria-pressed', String(yearly));
+    document.querySelectorAll('.amt').forEach(function(el){ el.textContent = fmt(el.dataset[mode]); });
+    document.querySelectorAll('.billed, thead small').forEach(function(el){ el.textContent = el.dataset[mode]; });
+    document.getElementById('save-note').textContent = yearly ? 'Two months free, shown per month' : 'Yearly saves about 17%';
+  }
+  m.addEventListener('click',function(){set('m')});
+  y.addEventListener('click',function(){set('y')});
+})();
+</script>
+</body>
+</html>

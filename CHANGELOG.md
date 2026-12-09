@@ -2,6 +2,27 @@
 
 All notable changes to the skill are listed here. Versions follow [semantic versioning](https://semver.org/): a new rule or example is a minor release, a wording fix is a patch, and a change to how the skill is installed or named is a major one.
 
+## [1.2.0] - 2026-12-09
+
+Every after page in the examples is now a real run of the skill, and the rules below come from what those runs got wrong.
+
+### Skill
+
+- The skill's own defaults: a split screen with a fixed coloured panel (8 of 18 runs) and Rockwell with Gill Sans (9 of 18) are named as picks to make only when the product calls for them.
+- Font stacks never fall back to a monospace for headings or text. Rockwell and Gill Sans come with Microsoft Office, not Windows, so they need a fallback every system has.
+- Scripts go in `<script type="module">`, so names like `top` can't collide with the browser's own. One run's script failed that way.
+- Step 7 now has the agent search for `/*`, `//` and `<!--` and delete comments that name sections. Two runs wrote them.
+- Step 8 asks for a local headless browser or preview pane, never the user's own browser profile.
+
+A check with four of the products that had gone split screen with Rockwell: none of the four did either with this version, all four passed `tells.py` and fit at 360px, and all four used module scripts. Three of the four went table-first, which is the next habit to watch. None looked at its page in a browser.
+
+### Examples and comparison
+
+- All 18 after pages are first attempts of Sonnet 5.5 with SKILL.md v1.1.0, the same setup as the baselines. The hand-written pages are kept as `reference.html`.
+- ui-craft is added to the comparison, and this skill's column uses the real runs.
+- `scripts/compare.py` recomputes every number in the comparison.
+- A code of conduct.
+
 ## [1.1.0] - 2026-12-09
 
 ### Skill
@@ -36,5 +57,6 @@ First release.
 - A comparison with Anthropic's frontend-design and Together AI's Hallmark on four prompts, in [docs/COMPARISON.md](docs/COMPARISON.md).
 - `scripts/tells.py` lists AI tells in HTML, CSS and JSX by line; `scripts/check-examples.py` checks every example in CI.
 
+[1.2.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.2.0
 [1.1.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.1.0
 [1.0.0]: https://github.com/ezekielkibiego/classic-handmade-ui/releases/tag/v1.0.0

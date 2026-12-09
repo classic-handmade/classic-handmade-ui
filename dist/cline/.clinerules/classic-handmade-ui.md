@@ -63,14 +63,14 @@ At least one element that is designed for this product rather than taken from a 
 ### Keep varying
 - When building several pages or several projects in a row, don't reuse the previous structure, theme or type pairing unless the user asks for consistency or it's the same product.
 - Within one page, sections should take different shapes. Three identical cards in a row is a sign of not choosing; use it only when the content really is three equal things.
-- Don't let this skill become its own template. Cream paper, serif type and printed-object metaphors are the easiest picks here; across several projects use them at most every other time, and reach as often for dark grounds, saturated colour, photography, cool technical palettes and grotesque type.
+- Don't let this skill become its own template. Its easiest picks are cream paper, a split screen with a fixed coloured panel and a numbered contents list, and Rockwell headings with Gill Sans text. Agents given this skill chose the split screen for 8 of 18 products and Rockwell with Gill Sans for 9. Take one of these only when the product clearly calls for it, never as the safe choice, and reach as often for full-width layouts, photography, dark grounds, cool technical palettes and grotesque or serif type.
 - Varied doesn't mean inconsistent. Within one product keep one palette, one type pairing and one voice, and vary the layout of sections.
 
 ## 3. Visual craft
 
 ### Typography (the biggest lever)
 - Choose typefaces for the personality. Serifs (Georgia, Palatino, Baskerville, Caslon, Garamond, Lora, Crimson) for warmth, tradition and reading. Grotesques (Helvetica Neue, Franklin Gothic, Gill Sans, Futura, Avenir, Source Sans, Fira Sans) for clarity and precision. Pair at most two families; a monospace for code or figures can be a third.
-- Write full font stacks with good fallbacks, e.g. `"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif`. Display faces such as Impact or Futura are missing on some systems, so end the stack with a face of the same shape (`Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif`) and check the page still looks deliberate in the fallback.
+- Write full font stacks with good fallbacks, e.g. `"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif`. Display faces such as Impact or Futura are missing on some systems, so end the stack with a face of the same shape (`Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif`) and check the page still looks deliberate in the fallback. Never let a display or text stack fall to a monospace: `Rockwell, "Courier New", serif` turns every heading into a typewriter on the many Windows machines without Rockwell. Rockwell and Gill Sans come with Microsoft Office, not with Windows; follow them with a face every system has, such as Georgia for a slab and Segoe UI or Helvetica for Gill Sans.
 - Build a clear hierarchy with size, weight, case and spacing, not just size. Small caps or letter-spaced uppercase labels, italic subheads and old-style or tabular numbers all add polish.
 - Body text 15–18px with line-height 1.5–1.7 and a measure of 55–75 characters.
 - Use real typographic characters: curly quotes, apostrophes, en and em dashes, `&times;`, `&middot;`, `&hellip;`. Symbols such as ✂ ✓ → ★ are fine; add `&#xFE0E;` after one that a phone might draw as an emoji.
@@ -166,7 +166,7 @@ Newer models avoid most of those, and have a quieter default instead. It is just
 - Short, meaningful class names: `.masthead`, `.menu`, `.dish`, `.price`, `.ledger`, `.btn`, `.btn-primary`, `.note`
 - Semantic HTML where it is natural: `header`, `nav`, `main`, `article`, `table`, `figure`, `figcaption`, `form`, `label`
 - Usually no comments at all. Write one only for a reason the code can't show (`/* Safari needs this for the sticky header */`), never to label a section
-- Vanilla JS or a small library; short functions with plain names (`showError`, `loadOrders`, `toggleMenu`)
+- Vanilla JS or a small library; short functions with plain names (`showError`, `loadOrders`, `toggleMenu`). Use `<script type="module">` so top-level names like `top`, `name` or `status` don't collide with the browser's own and stop the script
 - With no backend, send a form to one plainly named function (`bookSlot`) that shows the result in the page. No `alert()`.
 - Natural, consistent formatting. Not every rule needs to be on its own line.
 
@@ -192,8 +192,8 @@ Invented details (addresses, phone numbers, prices, people's names) are placehol
 4. Lay out the page around the content, then decide how it reflows on a small screen.
 5. Add craft: hierarchy, detail, texture, states, focus styles.
 6. Remove every AI tell from section 4.
-7. Reread the code as a reviewer and cut generated-looking comments, wrappers and names.
-8. Look at it. If you can open a browser or take a screenshot, view the page at desktop width and at 360px. Fix what you see: anything that scrolls sideways, overlapping text, edges that almost line up, low contrast, a missing focus ring, an empty or error state that was never designed. Then look again.
+7. Reread the code as a reviewer and cut generated-looking comments, wrappers and names. Search the file for `/*`, `//` and `<!--`, and delete every comment that names a section.
+8. Look at it. If you can render the page locally, with Playwright or another headless browser already installed or an editor's preview pane, view it at desktop width and at 360px. Don't open it in the user's own browser profile. Fix what you see: anything that scrolls sideways, overlapping text, edges that almost line up, low contrast, a missing focus ring, an empty or error state that was never designed. Then look again.
 9. Check the three questions at the top. If it isn't portfolio-quality yet, refine the type and details before adding anything new.
 
 ## 8. Existing products and overrides

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larder 3 for Mac</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #333; background: #f2f2f2 linear-gradient(#dcdcdc, #f2f2f2 420px) no-repeat;
+  font: 14px/1.5 "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+a { color: #0b6bc8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, .download:focus-visible { outline: 3px solid rgba(11,107,200,.45); outline-offset: 2px; }
+.wrap { width: min(980px, 100% - 32px); margin: 0 auto; }
+
+.globalnav { display: flex; margin: 18px auto 0; height: 36px; border: 1px solid #a9a9a9; border-radius: 5px;
+  background: linear-gradient(#fdfdfd, #e2e2e2 50%, #d6d6d6 51%, #e9e9e9); box-shadow: 0 1px 0 rgba(255,255,255,.8); }
+.globalnav a { flex: 1; display: flex; align-items: center; justify-content: center; color: #333; font-size: 13px;
+  text-shadow: 0 1px 0 #fff; border-left: 1px solid #fff; border-right: 1px solid #c4c4c4; }
+.globalnav a:first-child { flex: 1.4; justify-content: flex-start; padding-left: 16px; font-weight: bold; border-left: 0; border-radius: 5px 0 0 5px; }
+.globalnav a:last-child { border-right: 0; }
+.globalnav a:hover { text-decoration: none; background: linear-gradient(#f0f0f0, #d0d0d0 50%, #c4c4c4 51%, #dadada); }
+.globalnav a.on { background: linear-gradient(#bfbfbf, #a9a9a9 50%, #9e9e9e 51%, #b0b0b0); color: #fff; text-shadow: 0 -1px 0 #777; }
+
+.intro { display: grid; grid-template-columns: 120px 1fr auto; gap: 26px; align-items: center; padding: 40px 0 30px; }
+.icon { width: 120px; height: 120px; border-radius: 26px; position: relative; overflow: hidden;
+  background: linear-gradient(#c98d4e, #9b622c); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 4px rgba(0,0,0,.3); }
+.icon:before { content: ""; position: absolute; left: 0; right: 0; top: 76px; height: 8px; background: #6a3f17; box-shadow: 0 1px 0 rgba(255,255,255,.2); }
+.jar { position: absolute; bottom: 44px; width: 30px; height: 40px; border-radius: 4px 4px 6px 6px; background: rgba(240,246,250,.55); border: 1px solid rgba(255,255,255,.6); }
+.jar:before { content: ""; position: absolute; left: 3px; right: 3px; top: -7px; height: 7px; border-radius: 2px 2px 0 0; }
+.jar:after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; border-radius: 0 0 4px 4px; }
+.jar.j1 { left: 14px; } .jar.j1:before { background: #c0392b; } .jar.j1:after { height: 22px; background: #e9c46a; }
+.jar.j2 { left: 46px; height: 48px; } .jar.j2:before { background: #2f6f4e; } .jar.j2:after { height: 30px; background: #8d5a3b; }
+.jar.j3 { left: 78px; height: 34px; } .jar.j3:before { background: #2d5f8a; } .jar.j3:after { height: 14px; background: #f4efe4; }
+
+.intro h1 { margin: 0; font: 40px/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; letter-spacing: -.01em; color: #222; }
+.intro p { margin: 6px 0 0; font-size: 17px; color: #555; }
+.get { text-align: center; font-size: 12px; color: #777; }
+.download { display: block; margin-bottom: 8px; padding: 9px 26px; border: 1px solid #1e5fa8; border-radius: 6px; color: #fff; font-size: 15px; font-weight: bold;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.3); background: linear-gradient(#6fb1f0, #3c8de0 50%, #2b7bd3 51%, #3f90e2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.25); }
+.download:hover { text-decoration: none; background: linear-gradient(#64a7e8, #2f81d6 50%, #1f6fc6 51%, #3486d9); }
+.download:active { box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
+
+.window { border: 1px solid #8f8f8f; border-radius: 6px 6px 3px 3px; overflow: hidden; background: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3); -webkit-box-reflect: below 2px linear-gradient(transparent 82%, rgba(255,255,255,.22)); }
+.titlebar { height: 24px; display: flex; align-items: center; padding: 0 8px; gap: 7px; border-bottom: 1px solid #9a9a9a;
+  background: linear-gradient(#ececec, #d3d3d3); font-size: 12px; color: #444; text-shadow: 0 1px 0 #f4f4f4; }
+.titlebar i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
+.titlebar i:nth-child(1) { background: #fc605b; } .titlebar i:nth-child(2) { background: #fdbc40; } .titlebar i:nth-child(3) { background: #34c84a; }
+.titlebar span { flex: 1; text-align: center; margin-right: 50px; }
+.app { display: grid; grid-template-columns: 170px 240px 1fr; height: 400px; font-size: 12px; }
+.source { background: #dde4ec; border-right: 1px solid #a9b4c0; padding: 8px 0; }
+.source h4 { margin: 10px 12px 2px; font-size: 11px; color: #6e7d8d; text-transform: uppercase; text-shadow: 0 1px 0 #f1f4f7; }
+.source a { display: flex; justify-content: space-between; padding: 2px 12px 2px 20px; color: #222; }
+.source a b { font-weight: normal; color: #6e7d8d; }
+.source a.sel { color: #fff; background: linear-gradient(#6e9fd5, #3f74b8); text-shadow: 0 -1px 0 rgba(0,0,0,.25); }
+.source a.sel b { color: #e7eef8; }
+.list { border-right: 1px solid #c9c9c9; overflow: hidden; }
+.list a { display: block; padding: 7px 10px; border-bottom: 1px solid #ececec; color: #222; }
+.list a:nth-child(even) { background: #f3f6fa; }
+.list a small { display: block; color: #888; }
+.list a.sel { background: #d5e2f3; }
+.recipe { padding: 16px 20px; font-size: 13px; overflow: hidden; }
+.recipe h2 { margin: 0; font: 22px Georgia, serif; color: #222; }
+.recipe .meta { color: #888; margin: 2px 0 12px; }
+.recipe ul { list-style: none; margin: 0 0 12px; padding: 0; columns: 2; column-gap: 24px; }
+.recipe li { padding: 3px 0 3px 18px; position: relative; border-bottom: 1px dotted #ddd; break-inside: avoid; }
+.recipe li:before { content: "\2713\FE0E"; position: absolute; left: 0; color: #3a8a3a; }
+.recipe li.out { color: #b3541e; }
+.recipe li.out:before { content: "+"; font-weight: bold; color: #b3541e; }
+.recipe .tally { padding: 6px 10px; background: #fff7e0; border: 1px solid #ecd9a0; border-radius: 3px; color: #6d5a1e; }
+
+.new { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 96px 0 40px; padding-top: 30px; border-top: 1px solid #d0d0d0; }
+.new h2 { margin: 0 0 12px; font: 300 26px "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; }
+.changes { margin: 0; padding: 0; list-style: none; }
+.changes li { padding: 9px 0 9px 64px; position: relative; border-bottom: 1px solid #e1e1e1; }
+.changes li b { display: block; color: #222; }
+.changes li span { position: absolute; left: 0; top: 11px; width: 50px; padding: 1px 0; text-align: center; font-size: 10px; font-weight: bold; text-transform: uppercase;
+  border-radius: 3px; color: #fff; background: linear-gradient(#8bbf5a, #5f9a2f); text-shadow: 0 -1px 0 rgba(0,0,0,.2); }
+.changes li span.fix { background: linear-gradient(#a6a6a6, #7d7d7d); }
+blockquote { margin: 0 0 24px; font: italic 20px/1.45 Georgia, serif; color: #444; }
+blockquote footer { margin-top: 8px; font: 12px "Lucida Grande", "Helvetica Neue", Arial, sans-serif; color: #888; }
+.req { width: 100%; border-collapse: collapse; font-size: 13px; }
+.req th { text-align: left; font-weight: normal; color: #888; width: 120px; }
+.req th, .req td { padding: 6px 0; border-top: 1px solid #e1e1e1; vertical-align: top; }
+
+.foot { padding: 14px 0 30px; border-top: 1px solid #d0d0d0; font-size: 11px; color: #888; display: flex; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 150px 1fr; }
+  .list { display: none; }
+}
+@media (max-width: 680px) {
+  .globalnav a:not(:first-child):not(.buy) { display: none; }
+  .intro { grid-template-columns: 72px 1fr; gap: 16px; padding: 26px 0; }
+  .icon { transform: scale(.6); transform-origin: 0 0; margin: 0 -48px -48px 0; }
+  .intro h1 { font-size: 30px; }
+  .get { grid-column: 1 / -1; text-align: left; }
+  .download { display: inline-block; margin: 0 10px 0 0; }
+  .app { grid-template-columns: 1fr; height: auto; }
+  .source { display: none; }
+  .recipe ul { columns: 1; }
+  .new { grid-template-columns: 1fr; gap: 30px; margin-top: 60px; }
+  .foot { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="globalnav">
+    <a href="/">Larder</a>
+    <a class="on" href="/larder">Overview</a>
+    <a href="/larder/whats-new">What&rsquo;s new in 3</a>
+    <a href="/larder/recipes">Starter recipes</a>
+    <a href="/support">Support</a>
+    <a class="buy" href="/store">Buy &mdash; $24</a>
+  </nav>
+
+  <header class="intro">
+    <div class="icon"><i class="jar j1"></i><i class="jar j2"></i><i class="jar j3"></i></div>
+    <div>
+      <h1>Larder 3</h1>
+      <p>Your recipes, what&rsquo;s in the cupboard, and what you can cook tonight without going to the shop.</p>
+    </div>
+    <div class="get">
+      <a class="download" href="/download/larder-3.2.dmg">Download free trial</a>
+      Version 3.2 &middot; 14.8 MB &middot; macOS 12 or later
+    </div>
+  </header>
+
+  <div class="window">
+    <div class="titlebar"><i></i><i></i><i></i><span>Larder &mdash; Weeknight</span></div>
+    <div class="app">
+      <nav class="source">
+        <h4>Library</h4>
+        <a href="#">All recipes <b>214</b></a>
+        <a href="#">Pantry <b>63</b></a>
+        <a href="#">Shopping list <b>5</b></a>
+        <h4>Collections</h4>
+        <a class="sel" href="#">Weeknight <b>31</b></a>
+        <a href="#">Baking <b>27</b></a>
+        <a href="#">From Mum <b>12</b></a>
+        <a href="#">Christmas 2026 <b>9</b></a>
+      </nav>
+      <div class="list">
+        <a class="sel" href="#">Githeri with avocado<small>40 min &middot; you have 7 of 8</small></a>
+        <a href="#">Chapati and bean stew<small>1 hr &middot; you have everything</small></a>
+        <a href="#">Lemon roast chicken<small>1 hr 20 &middot; you have 5 of 9</small></a>
+        <a href="#">Sukuma with eggs<small>15 min &middot; you have everything</small></a>
+        <a href="#">Fish in coconut sauce<small>35 min &middot; you have 6 of 10</small></a>
+        <a href="#">Pilau, the long way<small>2 hr &middot; you have 11 of 12</small></a>
+        <a href="#">Pumpkin soup<small>45 min &middot; you have 4 of 6</small></a>
+      </div>
+      <div class="recipe">
+        <h2>Githeri with avocado</h2>
+        <p class="meta">Serves 4 &middot; 40 minutes, with beans cooked ahead</p>
+        <ul>
+          <li>2 cups maize, boiled</li><li>1 cup kidney beans</li><li>2 onions</li><li>3 tomatoes</li>
+          <li>1 tsp curry powder</li><li>Dhania, a handful</li><li>Salt</li><li class="out">2 ripe avocados</li>
+        </ul>
+        <p class="tally">You have 7 of 8 ingredients. Avocados go on Saturday&rsquo;s shopping list.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="new">
+    <div>
+      <h2>What&rsquo;s new in Larder 3</h2>
+      <ul class="changes">
+        <li><span>New</span><b>Cook from the cupboard</b>Larder sorts every recipe by how much of it you already have.</li>
+        <li><span>New</span><b>Import from any page</b>Drag a recipe from Safari and Larder keeps the ingredients, the method and the photo, and drops the life story.</li>
+        <li><span>New</span><b>Metric and cups, side by side</b>For the recipes that came from your mother and the ones that came from the internet.</li>
+        <li><span class="fix">Fixed</span><b>Faster on big libraries</b>Opening 2,000 recipes now takes under a second.</li>
+      </ul>
+    </div>
+    <div>
+      <blockquote>&ldquo;The first recipe app that knows I already have half an onion in the fridge.&rdquo;
+        <footer>Wambui Kariuki, The Weekend Table</footer></blockquote>
+      <table class="req">
+        <tr><th>Requires</th><td>macOS 12 Monterey or later, Intel or Apple silicon</td></tr>
+        <tr><th>Price</th><td>$24, once. Free upgrade if you bought Larder 2 after 1 June 2026.</td></tr>
+        <tr><th>Sync</th><td>Through iCloud, with Larder for iPhone</td></tr>
+        <tr><th>Languages</th><td>English, Kiswahili, French</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Larder is made by two people in a flat in Kilimani, Nairobi.</span>
+    <span><a href="/press">Press kit</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="mailto:help@larder.app">help@larder.app</a></span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -3,87 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halden &amp; Moss &mdash; Architects</title>
+<title>Halden &amp; Moss Architects — Ruaraka Public Library, Nairobi</title>
 <style>
+:root {
+  --ink: #1b1c1e;
+  --ink-2: #2a2c2f;
+  --concrete: #dcdad3;
+  --concrete-2: #cbc8bf;
+  --sheet: #eceae4;
+  --laterite: #a53a18;
+  --laterite-hi: #ec6b43;
+  --rule: #8d8a82;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --narrow: "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue Condensed", Arial, sans-serif;
+  --mono: Consolas, Menlo, "Courier New", monospace;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #111; color: #e9e6e0; font: 15px/1.55 "Gill Sans", "Gill Sans MT", "Gillius ADF", "Helvetica Neue", Arial, sans-serif; }
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--concrete); color: var(--ink); font: 17px/1.62 var(--sans); }
 a { color: inherit; }
-a:focus-visible { outline: 1px solid #c8b48a; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--laterite-hi); outline-offset: 2px; }
+.wrap { display: grid; grid-template-columns: minmax(320px, 40%) 1fr; min-height: 100vh; }
 
-.frame { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+.side { background: var(--ink); color: var(--concrete); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; }
+.firm { font: 700 15px/1 var(--narrow); letter-spacing: .22em; text-transform: uppercase; margin: 0; }
+.firm span { color: var(--laterite-hi); }
+.side nav ol { list-style: none; margin: 0; padding: 0; font: 13px/1 var(--mono); }
+.side nav li + li { border-top: 1px solid #3d3f43; }
+.side nav a { display: flex; gap: 12px; padding: 11px 0; min-height: 40px; align-items: center; text-decoration: none; }
+.side nav a b { color: var(--laterite-hi); font-weight: 400; width: 2.4em; }
+.side nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
-.index { padding: 34px 30px; border-right: 1px solid #2c2c2c; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
-.name { font-size: 13px; letter-spacing: .34em; text-transform: uppercase; line-height: 1.9; margin: 0 0 40px; }
-.name b { display: block; font-weight: normal; color: #fff; }
-.index ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
-.index li { counter-increment: p; border-top: 1px solid #2c2c2c; }
-.index li a { display: grid; grid-template-columns: 28px 1fr auto; padding: 9px 0; text-decoration: none; color: #9b968c; }
-.index li a:before { content: counter(p, decimal-leading-zero); font-size: 11px; padding-top: 2px; }
-.index li a:hover, .index li a.on { color: #fff; }
-.index li a.on:before { color: #c8b48a; }
-.index .yr { font-size: 12px; }
-.contact { margin-top: auto; font-size: 13px; color: #9b968c; line-height: 1.8; }
-.contact a { color: #e9e6e0; text-decoration: none; border-bottom: 1px solid #555; }
+.section-fig { margin: 0; }
+.section-fig svg { width: 100%; height: auto; display: block; }
+.lvl rect.fill { fill: #2f3135; stroke: var(--concrete); stroke-width: 1.5; transition: fill .15s; }
+.lvl.on rect.fill { fill: var(--laterite); }
+.lvl text { font: 9px var(--mono); fill: var(--concrete); }
+.lvl .shelf { stroke: #6d6f74; stroke-width: 1; }
+.lvl.on .shelf { stroke: #f3b7a3; }
+.lvl { cursor: pointer; }
+.lvl:focus-visible { outline: none; }
+.lvl:focus-visible rect.fill { stroke: var(--laterite-hi); stroke-width: 3; }
+.levels { display: flex; gap: 6px; margin: 10px 0 0; }
+.levels button { flex: 1; min-height: 42px; background: transparent; color: var(--concrete); border: 1px solid #55575c; font: 12px var(--mono); cursor: pointer; padding: 6px; }
+.levels button[aria-pressed="true"] { background: var(--laterite-hi); color: var(--ink); border-color: var(--laterite-hi); }
+.levels button:hover { border-color: var(--concrete); }
+.readout { font: 13px/1.5 var(--mono); border-top: 1px solid #3d3f43; padding-top: 10px; margin: 10px 0 0; min-height: 5.5em; }
+.readout strong { color: var(--laterite-hi); font-weight: 400; }
 
-.work { padding: 34px 34px 60px; }
-.title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2c2c2c; padding-bottom: 14px; margin-bottom: 22px; }
-.title h1 { margin: 0; font: normal 44px/1 "GFS Baskerville", Baskerville, Georgia, serif; color: #fff; }
-.title span { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: #9b968c; }
+main { padding: 0 clamp(20px, 5vw, 64px) 40px; max-width: 900px; }
+section { padding: 56px 0 8px; }
+section + section { border-top: 1px solid var(--rule); margin-top: 48px; }
+.tag { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--laterite); margin: 0 0 10px; }
+h1 { font: 700 clamp(46px, 8vw, 96px)/.92 var(--narrow); text-transform: uppercase; letter-spacing: -.01em; margin: 8px 0 20px; overflow-wrap: anywhere; }
+h2 { font: 700 clamp(28px, 4vw, 40px)/1.05 var(--narrow); text-transform: uppercase; margin: 0 0 18px; }
+.lede { font-size: 21px; line-height: 1.5; max-width: 34em; margin: 0 0 24px; }
+p { max-width: 38em; }
 
-.grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 300px 210px; gap: 14px; }
-.ph { position: relative; overflow: hidden; }
-.ph figcaption { position: absolute; left: 12px; bottom: 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
-.a { grid-row: span 2; background: linear-gradient(115deg, #3a3833 0 38%, #8a8478 38% 39%, #57534b 39% 62%, #b9ab8c 62% 100%); }
-.a:before { content: ""; position: absolute; left: 22%; top: 18%; width: 34%; height: 56%; background: repeating-linear-gradient(90deg, #6b4f33 0 10px, #5c432b 10px 12px); box-shadow: 18px 18px 0 rgba(0,0,0,.25); }
-.b { background: linear-gradient(180deg, #c9c2b3 0 55%, #7d776c 55% 100%); }
-.b:before { content: ""; position: absolute; inset: 30% 18% 0; background: #2d2c29; }
-.c { background: radial-gradient(circle at 70% 30%, #e7d3a4 0 14%, transparent 15%), linear-gradient(160deg, #4b5a52, #2a332e); }
+.titleblock { border: 2px solid var(--ink); background: var(--sheet); display: grid; grid-template-columns: repeat(4, 1fr); margin: 28px 0; font-size: 14px; }
+.titleblock div { padding: 9px 12px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.titleblock div:nth-child(4n) { border-right: 0; }
+.titleblock div:nth-last-child(-n+4) { border-bottom: 0; }
+.titleblock dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #55524b; }
+.titleblock dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.notes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 26px; font-size: 14px; color: #bdb8ad; }
-.notes h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #c8b48a; font-weight: normal; }
-.notes p { margin: 0; }
+.plate { margin: 28px 0; }
+.plate .photo { aspect-ratio: 16 / 9; background:
+  repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 46px),
+  linear-gradient(180deg, #b9b5a9 0%, #9d9a8f 55%, #7b5a46 55%, #5f3f2f 100%);
+  display: grid; place-items: end start; padding: 14px; color: var(--ink); font: 12px var(--mono); border: 1px solid var(--ink); }
+.plate .photo.tall { aspect-ratio: 4 / 5; }
+.plate figcaption { font-size: 14px; padding-top: 8px; color: #3b3a36; }
+.pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+
+.quote { border-left: 6px solid var(--laterite); padding: 4px 0 4px 20px; margin: 32px 0; font: 700 clamp(24px, 3vw, 32px)/1.2 var(--narrow); max-width: 20em; }
+.quote cite { display: block; font: 13px var(--mono); margin-top: 10px; font-weight: 400; color: #3b3a36; }
+
+.schedule { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+.schedule caption { text-align: left; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding-bottom: 8px; color: #3b3a36; }
+.schedule th, .schedule td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.schedule thead th { border-bottom: 2px solid var(--ink); font: 700 12px var(--mono); text-transform: uppercase; }
+.schedule td.n, .schedule th.n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: 10px; }
+.scroll { overflow-x: auto; }
+
+.bars { list-style: none; padding: 0; margin: 12px 0; max-width: 38em; }
+.bars li { display: grid; grid-template-columns: 9.5em 1fr 4.5em; gap: 12px; align-items: center; padding: 6px 0; font-size: 15px; }
+.bars .track { height: 14px; background: var(--concrete-2); }
+.bars .track i { display: block; height: 100%; background: var(--laterite); }
+.bars b { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+
+.drawn { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.drawn li { list-style: none; display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.drawn { padding: 0; margin: 0; }
+.drawn time { font: 700 15px var(--mono); color: var(--laterite); }
+
+form { background: var(--sheet); border: 2px solid var(--ink); padding: 20px; max-width: 34em; margin-top: 18px; }
+label { display: block; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+input, select { width: 100%; font: 16px var(--sans); padding: 10px; min-height: 44px; border: 1px solid #55524b; border-radius: 0; background: #fff; color: var(--ink); margin-bottom: 14px; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.btn { font: 700 14px var(--narrow); letter-spacing: .12em; text-transform: uppercase; background: var(--laterite); color: #fff; border: 0; padding: 12px 22px; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 #5e200b; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #5e200b; }
+.btn:hover { background: #8d2f11; }
+.msg { margin: 14px 0 0; font-size: 15px; min-height: 1.5em; }
+.msg.bad { color: #8a1c0a; font-weight: 700; }
+input[aria-invalid="true"] { border: 2px solid #8a1c0a; }
+
+footer { padding: 40px 0 0; margin-top: 56px; border-top: 2px solid var(--ink); font-size: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+footer p { margin: 0 0 6px; }
 
 @media (max-width: 860px) {
-  .frame { grid-template-columns: 1fr; }
-  .index { position: static; height: auto; border-right: 0; border-bottom: 1px solid #2c2c2c; padding: 24px 20px; }
-  .name { margin-bottom: 20px; }
-  .contact { margin-top: 20px; }
-  .work { padding: 24px 20px 40px; }
-  .title { flex-wrap: wrap; gap: 6px; }
-  .title h1 { font-size: 34px; }
-  .grid { grid-template-columns: 1fr; grid-template-rows: 260px 180px 180px; }
-  .a { grid-row: auto; }
-  .notes { grid-template-columns: 1fr; gap: 18px; }
+  .wrap { display: block; }
+  .side { position: static; height: auto; overflow: visible; padding: 22px 20px; }
+  .side nav ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .side nav li:nth-child(2) { border-top: 0; }
+  .side nav li:nth-child(n+3):nth-child(-n+4) { border-top: 1px solid #3d3f43; }
+}
+@media (max-width: 560px) {
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock div:nth-child(4n) { border-right: 1px solid var(--ink); }
+  .titleblock div:nth-child(2n) { border-right: 0; }
+  .titleblock div:nth-last-child(-n+4) { border-bottom: 1px solid var(--ink); }
+  .titleblock div:nth-last-child(-n+2) { border-bottom: 0; }
+  .pair { grid-template-columns: 1fr; }
+  .bars li { grid-template-columns: 7em 1fr 3.6em; gap: 8px; }
+  .drawn li { grid-template-columns: 4.6em 1fr; gap: 10px; }
+  footer { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lvl rect.fill { transition: fill .15s; }
 }
 </style>
 </head>
 <body>
-<div class="frame">
-  <nav class="index">
-    <p class="name"><b>Halden &amp; Moss</b>Architects &middot; Nairobi</p>
+<div class="wrap">
+
+<aside class="side">
+  <p class="firm">Halden <span>&amp;</span> Moss</p>
+
+  <nav aria-label="Sheet index">
     <ol>
-      <li><a class="on" href="#">Karura Reading Room <span class="yr">2026</span></a></li>
-      <li><a href="#">House on Lavington Ridge <span class="yr">2025</span></a></li>
-      <li><a href="#">Naivasha Field Station <span class="yr">2024</span></a></li>
-      <li><a href="#">Kilimani Courtyard Flats <span class="yr">2023</span></a></li>
-      <li><a href="#">Lamu Guest House <span class="yr">2021</span></a></li>
+      <li><a href="#a-01"><b>A-01</b> The brief</a></li>
+      <li><a href="#a-02"><b>A-02</b> The building</a></li>
+      <li><a href="#a-03"><b>A-03</b> Materials</a></li>
+      <li><a href="#a-04"><b>A-04</b> Figures</a></li>
+      <li><a href="#a-05"><b>A-05</b> Site diary</a></li>
+      <li><a href="#a-06"><b>A-06</b> Drawing set</a></li>
     </ol>
-    <p class="contact">Studio 4, Godown Arts Centre<br><a href="mailto:studio@haldenmoss.co.ke">studio@haldenmoss.co.ke</a></p>
   </nav>
 
-  <main class="work">
-    <div class="title"><h1>Karura Reading Room</h1><span>Public library &middot; 420 m&sup2;</span></div>
-    <div class="grid">
-      <figure class="ph a" style="margin:0"><figcaption>South elevation, timber screen</figcaption></figure>
-      <figure class="ph b" style="margin:0"><figcaption>Entrance from the forest path</figcaption></figure>
-      <figure class="ph c" style="margin:0"><figcaption>Reading court, 4pm</figcaption></figure>
+  <figure class="section-fig">
+    <svg viewBox="0 0 400 270" role="img" aria-label="Section through the library showing three levels: ground floor, mezzanine and upper reading room">
+      <line x1="10" y1="236" x2="390" y2="236" stroke="#dcdad3" stroke-width="2"/>
+      <path d="M10 236h380v6H10z" fill="#3d3f43"/>
+      <g class="lvl on" data-level="0" tabindex="0" role="button" aria-label="Ground floor">
+        <rect class="fill" x="40" y="168" width="320" height="68"/>
+        <path class="shelf" d="M60 190v46M72 190v46M84 190v46M96 190v46M108 190v46"/>
+        <path class="shelf" d="M300 200v36M312 200v36M324 200v36M336 200v36"/>
+        <text x="130" y="206">GROUND</text>
+      </g>
+      <g class="lvl" data-level="1" tabindex="0" role="button" aria-label="Mezzanine">
+        <rect class="fill" x="40" y="112" width="240" height="56"/>
+        <path class="shelf" d="M54 126v42M66 126v42M78 126v42M90 126v42"/>
+        <text x="130" y="144">MEZZANINE</text>
+      </g>
+      <g class="lvl" data-level="2" tabindex="0" role="button" aria-label="Upper reading room">
+        <path class="fill" d="M40 112V64l50-18v18l50-18v18l50-18v18l40-14v62z" style="stroke:#dcdad3;stroke-width:1.5"/>
+        <text x="94" y="104">UPPER READING ROOM</text>
+      </g>
+      <path d="M280 112h80v56" fill="none" stroke="#dcdad3" stroke-dasharray="3 3"/>
+      <text x="290" y="130" style="font:9px Consolas,monospace;fill:#9a9890">terrace</text>
+      <text x="12" y="260" style="font:9px Consolas,monospace;fill:#9a9890">SECTION B&ndash;B &middot; 1:200 &middot; choose a level</text>
+    </svg>
+    <div class="levels" role="group" aria-label="Choose a level">
+      <button type="button" data-level="0" aria-pressed="true">Ground</button>
+      <button type="button" data-level="1" aria-pressed="false">Mezzanine</button>
+      <button type="button" data-level="2" aria-pressed="false">Upper</button>
     </div>
-    <div class="notes">
-      <div><h3>Brief</h3><p>A small library at the forest edge for schools and walkers, open without staff on weekends.</p></div>
-      <div><h3>Approach</h3><p>One long room under a deep roof. A cypress screen filters the afternoon sun and closes at night.</p></div>
-      <div><h3>Materials</h3><p>Local stone plinth, cypress from managed plantations, polished concrete floor.</p></div>
+    <p class="readout" role="status" id="readout"></p>
+  </figure>
+</aside>
+
+<main>
+  <section id="a-01">
+    <p class="tag">Sheet A-01 &middot; Public library &middot; Completed 2024</p>
+    <h1>Ruaraka Public Library</h1>
+    <p class="lede">A reading room for a neighbourhood that had no quiet place to read, built from the soil it stands on and finished in eleven months.</p>
+
+    <dl class="titleblock">
+      <div><dt>Client</dt><dd>Nairobi City County Public Library Board</dd></div>
+      <div><dt>Site</dt><dd>Off Outer Ring Rd, Ruaraka</dd></div>
+      <div><dt>Floor area</dt><dd>1,850 m&sup2;</dd></div>
+      <div><dt>Cost</dt><dd>KSh 214 m</dd></div>
+      <div><dt>Structure</dt><dd>Kamau &amp; Otieno Engineers</dd></div>
+      <div><dt>Contractor</dt><dd>Mwangaza Builders Ltd</dd></div>
+      <div><dt>Started</dt><dd>Feb 2023</dd></div>
+      <div><dt>Opened</dt><dd>Jan 2024</dd></div>
+    </dl>
+
+    <figure class="plate">
+      <div class="photo">PHOTO &middot; South facade at 4 pm, 3600 &times; 2025</div>
+      <figcaption>The south facade. Board-formed concrete frame, earth-block infill, and a sawtooth roof that turns north light onto the reading tables.</figcaption>
+    </figure>
+
+    <p>The county asked for a library for 400 readers a day. Ruaraka children were doing homework on matatu stages and the steps of the market, so we started by asking where they already sat, and built around those places: a long step, a shaded wall, a corner out of the wind.</p>
+  </section>
+
+  <section id="a-02">
+    <p class="tag">Sheet A-02 &middot; Plan and section</p>
+    <h2>One room, three heights</h2>
+    <p>The ground floor is loud on purpose: lending desk, children&rsquo;s stacks and a room for the Saturday story hour. Quieter reading steps up to the mezzanine, and the upper room, lit from the north, has no sound but pages. Use the section on the left to move between levels.</p>
+
+    <div class="pair">
+      <figure class="plate">
+        <div class="photo">PHOTO &middot; Upper reading room, north light</div>
+        <figcaption>Upper reading room. Sixty-two seats, none more than eight metres from a window.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="photo tall">PHOTO &middot; Stair and shelving</div>
+        <figcaption>The stair doubles as seating for story hour.</figcaption>
+      </figure>
     </div>
-  </main>
+
+    <blockquote class="quote">&ldquo;I used to read at the stage. Now I read where there is a chair and no one shouting fares.&rdquo;
+      <cite>Wanjiru, age 14, regular since opening week</cite>
+    </blockquote>
+  </section>
+
+  <section id="a-03">
+    <p class="tag">Sheet A-03 &middot; Materials schedule</p>
+    <h2>What it is made of</h2>
+    <p>Most of the building came from within 40 kilometres. The earth blocks are pressed at a yard in Athi River from the excavated soil of the site and its neighbours.</p>
+    <div class="scroll">
+    <table class="schedule">
+      <caption>Principal materials</caption>
+      <thead><tr><th>Element</th><th>Material</th><th>Source</th><th class="n">Qty</th></tr></thead>
+      <tbody>
+        <tr><td>Walls</td><td>Stabilised earth blocks, 5% cement</td><td>Athi River</td><td class="n">61,000</td></tr>
+        <tr><td>Frame</td><td>Board-formed concrete</td><td>On site</td><td class="n">480 m&sup3;</td></tr>
+        <tr><td>Roof</td><td>Pre-painted mabati, sawtooth</td><td>Ruaraka</td><td class="n">1,120 m&sup2;</td></tr>
+        <tr><td>Floors</td><td>Polished screed, oxide-tinted</td><td>On site</td><td class="n">1,850 m&sup2;</td></tr>
+        <tr><td>Shelving</td><td>Grevillea, oil finish</td><td>Nyeri</td><td class="n">3.4 km</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="a-04">
+    <p class="tag">Sheet A-04 &middot; Figures, first year</p>
+    <h2>How it is used</h2>
+    <p>Visits by hour of the day, averaged across 2024. Peak is the hour after school lets out.</p>
+    <ul class="bars" aria-label="Average visitors by time of day">
+      <li><span>8 &ndash; 10 am</span><span class="track"><i style="width:22%"></i></span><b>88</b></li>
+      <li><span>10 am &ndash; 1 pm</span><span class="track"><i style="width:41%"></i></span><b>164</b></li>
+      <li><span>1 &ndash; 3 pm</span><span class="track"><i style="width:30%"></i></span><b>121</b></li>
+      <li><span>3 &ndash; 6 pm</span><span class="track"><i style="width:100%"></i></span><b>402</b></li>
+      <li><span>After 6 pm</span><span class="track"><i style="width:17%"></i></span><b>69</b></li>
+    </ul>
+    <p>The building cost KSh 115,700 a square metre. Solar panels on the north-facing roof covered 71% of its electricity in 2024.</p>
+  </section>
+
+  <section id="a-05">
+    <p class="tag">Sheet A-05 &middot; Site diary</p>
+    <h2>Eleven months</h2>
+    <ol class="drawn">
+      <li><time datetime="2023-02">Feb 23</time><span>Soil tested. Three pits dug; the red soil is good for blocks once sieved.</span></li>
+      <li><time datetime="2023-05">May 23</time><span>Long rains stop the frame for nine days. Shuttering is moved under the roof sheets.</span></li>
+      <li><time datetime="2023-08">Aug 23</time><span>Sawtooth roof lifted in two days by a crew of twelve.</span></li>
+      <li><time datetime="2023-11">Nov 23</time><span>Shelving delivered from Nyeri. Fitting takes three weeks.</span></li>
+      <li><time datetime="2024-01">Jan 24</time><span>Opened. 311 library cards issued on the first day.</span></li>
+    </ol>
+  </section>
+
+  <section id="a-06">
+    <p class="tag">Sheet A-06 &middot; Request</p>
+    <h2>Ask for the drawing set</h2>
+    <p>We send the full PDF set (plans, sections, details) to councils, schools and other architects, free. Tell us where to send it.</p>
+    <form id="request" novalidate>
+      <label for="who">Your name</label>
+      <input id="who" name="who" autocomplete="name">
+      <label for="mail">Email</label>
+      <input id="mail" name="mail" type="email" autocomplete="email">
+      <label for="use">You are</label>
+      <select id="use">
+        <option>A county or ministry office</option>
+        <option>A school or community group</option>
+        <option>An architect or student</option>
+        <option>Something else</option>
+      </select>
+      <button class="btn" type="submit">Send me the set</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <div>
+      <p><strong>Halden &amp; Moss Architects</strong></p>
+      <p>Second floor, Gitanga Court<br>Gitanga Road, Lavington<br>Nairobi</p>
+    </div>
+    <div>
+      <p>+254 20 555 0142</p>
+      <p><a href="mailto:studio@haldenmoss.example">studio@haldenmoss.example</a></p>
+      <p>Registered with the Board of Registration of Architects and Quantity Surveyors.</p>
+    </div>
+  </footer>
+</main>
+
 </div>
+
+<script>
+var levels = [
+  { name: "Ground floor", area: "840 m²", shelves: "1.6 km of shelving", seats: "96 seats", note: "Lending desk, children’s stacks, story-hour room." },
+  { name: "Mezzanine", area: "520 m²", shelves: "1.1 km of shelving", seats: "70 seats", note: "Study carrels, reference and local-history collection." },
+  { name: "Upper reading room", area: "490 m²", shelves: "0.7 km of shelving", seats: "62 seats", note: "Silent reading under the sawtooth roof. Terrace to the east." }
+];
+
+function showLevel(i) {
+  document.querySelectorAll(".lvl").forEach(function (g) {
+    g.classList.toggle("on", Number(g.dataset.level) === i);
+  });
+  document.querySelectorAll(".levels button").forEach(function (b) {
+    b.setAttribute("aria-pressed", Number(b.dataset.level) === i ? "true" : "false");
+  });
+  var l = levels[i];
+  document.getElementById("readout").innerHTML =
+    "<strong>" + l.name + "</strong><br>" + l.area + " &middot; " + l.seats + " &middot; " + l.shelves + "<br>" + l.note;
+}
+
+document.querySelectorAll(".lvl, .levels button").forEach(function (el) {
+  el.addEventListener("click", function () { showLevel(Number(el.dataset.level)); });
+});
+document.querySelectorAll(".lvl").forEach(function (g) {
+  g.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showLevel(Number(g.dataset.level)); }
+  });
+});
+
+function sendRequest(e) {
+  e.preventDefault();
+  var who = document.getElementById("who"), mail = document.getElementById("mail"), msg = document.getElementById("msg");
+  who.removeAttribute("aria-invalid");
+  mail.removeAttribute("aria-invalid");
+  msg.className = "msg";
+  if (!who.value.trim()) {
+    who.setAttribute("aria-invalid", "true");
+    msg.className = "msg bad";
+    msg.textContent = "We need a name to put on the cover sheet. Your email is kept.";
+    who.focus();
+    return;
+  }
+  if (!/^\S+@\S+\.\S+$/.test(mail.value)) {
+    mail.setAttribute("aria-invalid", "true");
+    msg.className = "msg bad";
+    msg.textContent = "That email doesn’t look complete. Check it for a missing @ or dot, then send again.";
+    mail.focus();
+    return;
+  }
+  msg.textContent = "Thank you, " + who.value.trim().split(" ")[0] + ". The drawing set (about 38 MB) will arrive at " + mail.value + " within one working day.";
+}
+
+document.getElementById("request").addEventListener("submit", sendRequest);
+showLevel(0);
+</script>
 </body>
 </html>

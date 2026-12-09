@@ -3,155 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shipments &mdash; Quayside</title>
+<title>Quayside &middot; Shipments needing attention</title>
 <style>
-:root { --slate: #263238; --amber: #f2a51a; --line: #d5dade; }
+:root {
+  --yard: #e4e2dc;
+  --sheet: #f2f0ea;
+  --steel: #1f2a33;
+  --steel-2: #46535d;
+  --rust: #c2410c;
+  --rust-dark: #9a3412;
+  --sea: #0f5f6e;
+  --amber: #f2b705;
+  --rule: #b9b5aa;
+  --red: #b42318;
+  --slab: Rockwell, "Roboto Slab", "Courier New", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", "Segoe UI", Calibri, "Trebuchet MS", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
 * { box-sizing: border-box; }
-body { margin: 0; display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; color: #1f2a30; background: #eef0f1;
-  font: 13px/1.45 "Fira Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-a { color: #0b5f8a; }
-a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+body { margin: 0; background: var(--yard); color: var(--steel); font: 16px/1.5 var(--sans);
+  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 14px); }
+a { color: var(--sea); }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+button, input, select { font: inherit; color: inherit; }
 
-.rail { background: var(--slate); color: #b8c4ca; padding: 16px 0; }
-.rail .logo { display: block; padding: 0 18px 16px; color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: .02em; }
-.rail .logo b { color: var(--amber); }
-.rail a.item { display: flex; justify-content: space-between; padding: 7px 18px; color: #b8c4ca; text-decoration: none; border-left: 3px solid transparent; }
-.rail a.item:hover { background: #2f3e45; color: #fff; }
-.rail a.on { background: #1b2428; color: #fff; border-left-color: var(--amber); }
-.rail .count { background: #3b4c54; border-radius: 2px; padding: 0 6px; font-size: 11px; }
-.rail h4 { margin: 18px 18px 6px; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #6f8189; }
+.top { background: var(--steel); color: #f2f0ea; border-bottom: 6px solid var(--rust); }
+.top-in { width: min(1200px, 100% - 32px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 14px 0 12px; }
+.brand { font: 700 26px/1 var(--slab); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.brand span { color: var(--amber); }
+.port { color: #c9d1d6; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+.port b { color: #fff; font-variant-numeric: tabular-nums; }
 
-main { padding: 0 24px 24px; }
-.top { display: flex; align-items: center; justify-content: space-between; height: 54px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-.top h1 { font-size: 18px; margin: 0; font-weight: 600; }
-.top input { width: 260px; padding: 6px 9px; border: 1px solid #b9c2c7; border-radius: 2px; font: inherit; box-shadow: inset 0 1px 2px rgba(0,0,0,.08); }
-.top input:focus { outline: 2px solid var(--amber); border-color: #c58810; }
+main { width: min(1200px, 100% - 32px); margin: 0 auto; padding: 24px 0 48px; }
+.lede { display: grid; grid-template-columns: 1fr auto; gap: 16px 32px; align-items: end; margin-bottom: 20px; }
+h1 { font: 700 clamp(28px, 5vw, 42px)/1.05 var(--slab); margin: 0 0 6px; }
+.lede p { margin: 0; max-width: 56ch; color: var(--steel-2); }
+.tally { display: flex; gap: 0; border: 2px solid var(--steel); background: var(--sheet); }
+.tally div { padding: 8px 16px; border-right: 2px solid var(--steel); text-align: left; }
+.tally div:last-child { border-right: 0; }
+.tally strong { display: block; font: 700 34px/1 var(--slab); font-variant-numeric: tabular-nums; }
+.tally span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel-2); }
+.tally .hot strong { color: var(--rust-dark); }
 
-.figures { display: flex; background: #fff; border: 1px solid var(--line); margin-bottom: 18px; }
-.figures div { flex: 1; padding: 12px 16px; border-right: 1px solid var(--line); }
-.figures div:last-child { border-right: 0; }
-.figures span { display: block; color: #66757d; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-.figures b { font-weight: 600; font-size: 26px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.figures .bad b { color: #b3261e; }
-.figures em { font-style: normal; font-size: 12px; color: #2e7d32; }
-.figures .bad em { color: #b3261e; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0; list-style: none; position: relative; z-index: 1; }
+.tab { border: 2px solid var(--steel); border-bottom: 0; background: #cfcdc5; padding: 8px 14px 6px; cursor: pointer; font-weight: 600; min-height: 40px; border-radius: 4px 4px 0 0; margin-bottom: -2px; }
+.tab small { font-variant-numeric: tabular-nums; margin-left: 4px; color: var(--steel-2); font-weight: 400; }
+.tab[aria-pressed="true"] { background: var(--sheet); padding-bottom: 8px; box-shadow: inset 0 4px 0 var(--rust); }
+.tab:hover:not([aria-pressed="true"]) { background: #dcdad2; }
 
-.panel { background: #fff; border: 1px solid var(--line); overflow-x: auto; }
-.panel h2 { margin: 0; padding: 9px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--line); background: #f7f8f8; display: flex; justify-content: space-between; }
-.panel h2 a { font-weight: normal; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th { text-align: left; font-weight: 600; color: #66757d; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 7px 12px; border-bottom: 1px solid var(--line); }
-td { padding: 8px 12px; border-bottom: 1px solid #eceff0; white-space: nowrap; }
-tr:hover td { background: #fffbea; }
-.mono { font-family: "Fira Mono", "DejaVu Sans Mono", Menlo, monospace; font-size: 12px; }
+.board { background: var(--sheet); border: 2px solid var(--steel); box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 4px 4px 0 rgba(31,42,51,.18); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 12px 14px; border-bottom: 1px solid var(--rule); align-items: end; }
+.tools label { display: grid; gap: 2px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel-2); }
+.tools input, .tools select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--steel-2); border-radius: 2px; background: #fff; box-shadow: inset 0 1px 3px rgba(0,0,0,.15); text-transform: none; letter-spacing: 0; font-size: 16px; color: var(--steel); }
+.tools .grow { flex: 1 1 220px; }
+.stamp { margin-left: auto; font-size: 13px; color: var(--steel-2); align-self: center; }
 
-.route { display: flex; align-items: center; gap: 0; width: 230px; }
-.route i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #9aa7ad; background: #fff; flex: none; }
-.route i.done { background: var(--slate); border-color: var(--slate); }
-.route i.now { background: var(--amber); border-color: #c58810; box-shadow: 0 0 0 3px rgba(242,165,26,.25); }
-.route s { flex: 1; height: 2px; background: #cbd2d5; text-decoration: none; }
-.route s.done { background: var(--slate); }
-.where { color: #66757d; font-size: 12px; padding-left: 8px; }
-.tag { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 11px; font-weight: 600; }
-.late { background: #fbe4e2; color: #a12118; }
-.ok { background: #e3f1e4; color: #24632a; }
-.held { background: #fdf0d2; color: #8a5a00; }
-.lower { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-.bars { padding: 12px 14px 8px; }
-.bars div { display: grid; grid-template-columns: 90px 1fr 50px; align-items: center; gap: 10px; margin-bottom: 9px; }
-.bars span { height: 14px; background: #90a4ae; }
-.bars span.hi { background: var(--slate); }
-.bars b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.log { margin: 0; padding: 4px 12px; list-style: none; }
-.log li { padding: 7px 0; border-bottom: 1px solid #eceff0; display: grid; grid-template-columns: 50px 1fr; }
-.log li:last-child { border-bottom: 0; }
-.log time { color: #66757d; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 860px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 0; border-bottom: 2px solid var(--steel); background: #e9e7e0; white-space: nowrap; }
+th button { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 12px; display: block; width: 100%; min-height: 40px; }
+th button:hover { background: #dddbd2; }
+th button:focus-visible { outline: 3px solid var(--rust); outline-offset: -3px; }
+th[aria-sort="ascending"] button::after { content: " \25B2"; }
+th[aria-sort="descending"] button::after { content: " \25BC"; }
+td { padding: 10px 12px; border-bottom: 1px dotted var(--rule); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: #fbf3dc; }
+tbody tr[aria-selected="true"] td { background: #fde9d0; }
+tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 6px 0 0 var(--rust); }
+tr.chased td:nth-child(7) { color: var(--sea); }
+.num { text-align: right; }
+td .sub { display: block; font-size: 13px; color: var(--steel-2); }
+.cost { font-weight: 700; }
+.cost.big { color: var(--red); }
 
-@media (max-width: 800px) {
-  body { grid-template-columns: minmax(0, 1fr); }
-  .rail { display: flex; overflow-x: auto; padding: 0; }
-  .rail .logo { padding: 12px 16px; }
-  .rail h4, .rail h4 ~ a { display: none; }
-  .rail a.item { gap: 8px; padding: 12px; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
-  .rail a.on { border-bottom-color: var(--amber); }
-  main { padding: 0 12px 12px; }
-  .top input { width: 45%; }
-  .figures { flex-wrap: wrap; }
-  .figures div { flex-basis: 50%; border-bottom: 1px solid var(--line); }
-  .figures div:nth-child(2n) { border-right: 0; }
-  .lower { grid-template-columns: 1fr; }
+.plate { display: inline-block; font: 700 14px/1 var(--mono); letter-spacing: .1em; padding: 6px 8px 6px 14px; color: #fff; background: var(--steel); border-radius: 2px;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 2px, transparent 2px 6px); border-left: 6px solid var(--rust); white-space: nowrap; }
+.plate i { font-style: normal; color: var(--amber); }
+.plate.sea { border-left-color: var(--sea); }
+
+.clock { display: inline-flex; gap: 2px; vertical-align: middle; }
+.clock b { width: 9px; height: 18px; background: #fff; border: 1px solid var(--steel-2); display: block; }
+.clock b.used { background: var(--steel-2); }
+.clock b.over { background: var(--red); border-color: var(--red); }
+.clock-txt { font-size: 13px; margin-left: 8px; }
+.clock-txt.over { color: var(--red); font-weight: 700; }
+
+.why { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 2px solid; border-radius: 2px; white-space: nowrap; }
+.why.customs { color: var(--rust-dark); border-color: var(--rust-dark); }
+.why.demurrage { color: var(--red); border-color: var(--red); background: #fdeceb; }
+.why.vessel { color: var(--sea); border-color: var(--sea); }
+.why.damage { color: var(--steel); border-color: var(--steel); background: var(--amber); }
+
+.empty, .loading { padding: 40px 20px; max-width: 60ch; }
+.empty h2, .loading h2 { font: 700 22px/1.2 var(--slab); margin: 0 0 6px; }
+.empty p, .loading p { margin: 0 0 12px; color: var(--steel-2); }
+.loading .bar { height: 10px; border: 1px solid var(--steel); background: repeating-linear-gradient(135deg, var(--amber) 0 10px, var(--steel) 10px 20px); background-size: 28px 100%; }
+@media (prefers-reduced-motion: no-preference) { .loading .bar { animation: slide .8s linear infinite; } @keyframes slide { to { background-position: 28px 0; } } }
+
+.btn { min-height: 40px; padding: 7px 16px; border: 2px solid var(--steel); background: linear-gradient(#fff, #e4e2dc); border-radius: 3px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 2px 0 var(--steel); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(0,0,0,.3) inset; }
+.btn-primary { background: linear-gradient(#e2570f, var(--rust)); color: #fff; border-color: var(--rust-dark); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 2px 0 var(--rust-dark); }
+.btn[disabled] { opacity: .6; cursor: default; }
+
+.detail { border-top: 2px solid var(--steel); padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 36px; background: #ebe9e1; }
+.detail h2 { font: 700 22px/1.2 var(--slab); margin: 8px 0 4px; }
+.detail p { margin: 0 0 10px; }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0; }
+.detail dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel-2); padding-top: 3px; }
+.detail dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#note { margin: 10px 0 0; font-weight: 600; color: var(--sea); min-height: 1.5em; }
+
+.route { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--steel); }
+.route li { position: relative; padding: 0 0 16px 14px; }
+.route li::before { content: ""; position: absolute; left: -31px; top: 3px; width: 14px; height: 14px; background: var(--sheet); border: 3px solid var(--steel); border-radius: 50%; }
+.route li.done::before { background: var(--steel); }
+.route li.stuck::before { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px #f6c9c4; }
+.route li.stuck { color: var(--red); font-weight: 700; }
+.route small { display: block; font-weight: 400; color: var(--steel-2); }
+.route li.stuck small { color: var(--red); }
+
+footer { width: min(1200px, 100% - 32px); margin: 0 auto 32px; font-size: 13px; color: var(--steel-2); }
+
+@media (max-width: 760px) {
+  .lede { grid-template-columns: 1fr; }
+  .tally div { flex: 1; padding: 8px 10px; }
+  .detail { grid-template-columns: 1fr; }
+  .stamp { margin-left: 0; }
 }
 </style>
 </head>
 <body>
-
-<nav class="rail">
-  <a class="logo" href="/">Quay<b>side</b></a>
-  <a class="item on" href="/shipments">Shipments <span class="count">214</span></a>
-  <a class="item" href="/bookings">Bookings <span class="count">12</span></a>
-  <a class="item" href="/customs">Customs holds <span class="count">3</span></a>
-  <a class="item" href="/invoices">Invoices</a>
-  <h4>Depots</h4>
-  <a class="item" href="/depot/msa">Mombasa</a>
-  <a class="item" href="/depot/nbo">Nairobi ICD</a>
-  <a class="item" href="/depot/ksm">Kisumu</a>
-</nav>
+<header class="top">
+  <div class="top-in">
+    <p class="brand">Quayside<span>.</span> <span style="font-weight:400;color:#c9d1d6;font-size:15px;letter-spacing:.08em">Operations desk</span></p>
+    <p class="port">Mombasa &middot; Kilindini &middot; <b id="clock">Wed 9 Dec, 08:40 EAT</b></p>
+  </div>
+</header>
 
 <main>
-  <div class="top">
-    <h1>Shipments &middot; Tue 9 Dec</h1>
-    <input type="search" placeholder="Container, B/L or customer&hellip;">
+  <div class="lede">
+    <div>
+      <h1>Shipments needing attention</h1>
+      <p>Containers held at Mombasa and inland that will cost us money or a customer if nobody moves them today. Sorted by what hurts first.</p>
+    </div>
+    <div class="tally" aria-label="Summary">
+      <div class="hot"><strong id="t-open">0</strong><span>Open cases</span></div>
+      <div><strong id="t-over">0</strong><span>Past free time</span></div>
+      <div><strong id="t-cost">0</strong><span>KSh accrued</span></div>
+    </div>
   </div>
 
-  <div class="figures">
-    <div><span>In transit</span><b>184</b> <em>+6 today</em></div>
-    <div><span>Delivered this week</span><b>97</b> <em>on plan</em></div>
-    <div class="bad"><span>Running late</span><b>11</b> <em>4 over 48h</em></div>
-    <div><span>Avg. port to door</span><b>3.8 d</b> <em>&minus;0.4 d vs Nov</em></div>
-  </div>
+  <ul class="tabs" id="tabs"></ul>
 
-  <section class="panel">
-    <h2>Needs attention <a href="/shipments?filter=attention">View all 14</a></h2>
-    <table>
-      <tr><th>Container</th><th>Customer</th><th>Route</th><th></th><th>ETA</th><th>Status</th></tr>
-      <tr><td class="mono">MSKU 704112-3</td><td>Bidco Oils</td>
-        <td><span class="route"><i class="done"></i><s class="done"></s><i class="done"></i><s class="done"></s><i class="now"></i><s></s><i></i></span></td>
-        <td class="where">Voi weighbridge</td><td>Today 18:00</td><td><span class="tag late">Late 31h</span></td></tr>
-      <tr><td class="mono">TGHU 551890-0</td><td>Kamau Hardware</td>
-        <td><span class="route"><i class="done"></i><s class="done"></s><i class="now"></i><s></s><i></i><s></s><i></i></span></td>
-        <td class="where">Mombasa, KRA hold</td><td>&mdash;</td><td><span class="tag held">Customs</span></td></tr>
-      <tr><td class="mono">CMAU 228471-9</td><td>Twiga Fresh</td>
-        <td><span class="route"><i class="done"></i><s class="done"></s><i class="done"></i><s class="done"></s><i class="done"></i><s class="done"></s><i class="now"></i></span></td>
-        <td class="where">Nairobi ICD</td><td>Today 11:30</td><td><span class="tag ok">Unloading</span></td></tr>
-      <tr><td class="mono">MSKU 690034-1</td><td>Mabati Rolling</td>
-        <td><span class="route"><i class="done"></i><s class="done"></s><i class="done"></i><s class="done"></s><i class="now"></i><s></s><i></i></span></td>
-        <td class="where">Mtito Andei</td><td>Wed 08:00</td><td><span class="tag late">Late 6h</span></td></tr>
-      <tr><td class="mono">OOLU 812207-5</td><td>Naivas</td>
-        <td><span class="route"><i class="done"></i><s class="done"></s><i class="now"></i><s></s><i></i><s></s><i></i></span></td>
-        <td class="where">Mombasa, gate out</td><td>Thu 14:00</td><td><span class="tag ok">On time</span></td></tr>
-    </table>
+  <section class="board" aria-labelledby="board-h">
+    <div class="tools">
+      <label class="grow">Find a container, booking or consignee
+        <input type="search" id="q" placeholder="e.g. MSKU or Bidco">
+      </label>
+      <label>Destination
+        <select id="dest">
+          <option value="">All</option>
+          <option>Mombasa CFS</option>
+          <option>Nairobi ICD</option>
+          <option>Kisumu</option>
+          <option>Kampala</option>
+        </select>
+      </label>
+      <p class="stamp" id="count" role="status"></p>
+    </div>
+    <h2 id="board-h" hidden>Cases</h2>
+    <div class="scroll" id="listwrap"></div>
+    <div id="detail" hidden></div>
   </section>
-
-  <div class="lower">
-    <section class="panel">
-      <h2>Containers out of each depot, last 7 days</h2>
-      <div class="bars">
-        <div>Mombasa <span class="hi" style="width:92%"></span><b>412</b></div>
-        <div>Nairobi ICD <span style="width:61%"></span><b>273</b></div>
-        <div>Kisumu <span style="width:18%"></span><b>81</b></div>
-        <div>Eldoret <span style="width:9%"></span><b>40</b></div>
-      </div>
-    </section>
-    <section class="panel">
-      <h2>Activity <a href="/activity">Full log</a></h2>
-      <ul class="log">
-        <li><time>10:42</time><span>Achieng released <b>TGHU 551890-0</b> docs to KRA</span></li>
-        <li><time>10:15</time><span>Driver J. Otieno checked in at Voi weighbridge</span></li>
-        <li><time>09:58</time><span>Booking <a href="/bookings/8812">#8812</a> confirmed for Twiga Fresh</span></li>
-      </ul>
-    </section>
-  </div>
 </main>
+<footer>Free time is counted from discharge at Kilindini. Storage rates follow the KPA tariff; line demurrage is entered by the account team. Figures refresh when the desk reloads.</footer>
 
+<script>
+const REASONS = {
+  customs:   'Customs hold',
+  demurrage: 'Free time',
+  vessel:    'Vessel late',
+  damage:    'Damage claim'
+};
+const TABS = [['all', 'Everything'], ['customs', 'Customs holds'], ['demurrage', 'Free time running out'], ['vessel', 'Late vessels'], ['damage', 'Damage claims']];
+
+const cases = [
+  { id: 'MSKU 482916 3', ref: 'QS-26-1187', cons: 'Bidco Africa Ltd, Thika', dest: 'Nairobi ICD', why: 'customs', used: 7, free: 5, rate: 14500, leg: 2,
+    head: 'KRA has not released entry C-2026-0418830', body: 'Valuation query raised on 3 Dec for the HS 1511 palm oil lines. Agent has not answered the second notice.',
+    next: 'Call Hassan at Transglobal Clearing and ask for the revised invoice by noon.', stuck: 'Customs hold, since 3 Dec', eta: 'Discharged 30 Nov' },
+  { id: 'TGHU 907254 1', ref: 'QS-26-1203', cons: 'Kakuzi PLC, Murang\u2019a', dest: 'Mombasa CFS', why: 'demurrage', used: 5, free: 5, rate: 9800, leg: 1,
+    head: 'Last free day is today', body: 'Reefer on plug at Kilindini since discharge. Truck is booked for 14:00 but the gate pass is not paid.',
+    next: 'Pay the KPA gate-pass fee (KSh 18,400) before 11:00 or the truck misses its slot.', stuck: 'Waiting on gate pass', eta: 'Discharged 4 Dec' },
+  { id: 'CMAU 330187 6', ref: 'QS-26-1175', cons: 'Mombasa Cement Ltd', dest: 'Mombasa CFS', why: 'demurrage', used: 9, free: 5, rate: 11200, leg: 1,
+    head: 'Four days into line demurrage', body: 'Consignee says the delivery order was collected, the line says it was not. Nobody has the stamped copy.',
+    next: 'Get the stamped DO from Maersk counter, then send it to the consignee\u2019s clearing agent.', stuck: 'Delivery order disputed', eta: 'Discharged 28 Nov' },
+  { id: 'MRKU 615029 8', ref: 'QS-26-1210', cons: 'Brookside Dairy, Ruiru', dest: 'Nairobi ICD', why: 'vessel', used: 0, free: 5, rate: 0, leg: 0,
+    head: 'MV Cape Fortune is 3 days behind', body: 'Missed the Colombo transhipment. New ETA Mombasa 12 Dec. Customer has a production run booked for 15 Dec.',
+    next: 'Tell Brookside today and offer SGR priority loading on arrival.', stuck: 'At sea, ETA slipped', eta: 'ETA 12 Dec (was 9 Dec)' },
+  { id: 'HLXU 204471 0', ref: 'QS-26-1198', cons: 'Mumias Sugar Co.', dest: 'Kisumu', why: 'damage', used: 3, free: 5, rate: 0, leg: 3,
+    head: 'Door crushed, 40 bags wet', body: 'Surveyor\u2019s photos attached to the claim. Rail wagon was fine, damage looks like a handling drop at the ICD.',
+    next: 'File the claim with the insurer and book a re-survey for Thursday.', stuck: 'Surveyor report pending', eta: 'Delivered Kisumu 6 Dec' },
+  { id: 'OOLU 770318 2', ref: 'QS-26-1166', cons: 'Roka Plastics Ltd', dest: 'Nairobi ICD', why: 'customs', used: 11, free: 5, rate: 14500, leg: 2,
+    head: 'Held for PVoC certificate mismatch', body: 'Certificate lists 20 pallets, packing list says 22. KEBS inspector wants an amended certificate from the origin.',
+    next: 'Ask the Shenzhen shipper for an amended certificate. Consider re-export if no reply by Friday.', stuck: 'KEBS hold, since 27 Nov', eta: 'Discharged 24 Nov' },
+  { id: 'TCNU 119834 5', ref: 'QS-26-1219', cons: 'Kampala Steel Works', dest: 'Kampala', why: 'vessel', used: 1, free: 5, rate: 0, leg: 1,
+    head: 'Berth window missed, waiting at anchorage', body: 'Vessel is queueing for Berth 14. Transit bond is valid to 20 Dec, so there is room but not much.',
+    next: 'Confirm the transit bond extension with URA in case the queue grows.', stuck: 'Anchorage queue', eta: 'Berth expected 11 Dec' },
+  { id: 'SEGU 540263 9', ref: 'QS-26-1181', cons: 'Naivas Ltd, Nairobi', dest: 'Nairobi ICD', why: 'demurrage', used: 4, free: 5, rate: 9800, leg: 2,
+    head: 'One free day left, truck not assigned', body: 'Rail slot on the 10 Dec SGR train needs a booking number that the consignee has not sent.',
+    next: 'Chase Naivas logistics for the SGR booking number before 15:00.', stuck: 'No SGR booking', eta: 'Discharged 5 Dec' }
+];
+const done = new Set();
+let tab = 'all', sortBy = 'cost', sortDir = -1, openId = null;
+
+const legs = ['Vessel at sea', 'Kilindini port', 'Customs and rail', 'Delivered'];
+
+const owed = c => Math.max(0, c.used - c.free) * c.rate;
+const money = n => n.toLocaleString('en-KE');
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+function plate(c) {
+  const [o, n, k] = c.id.split(' ');
+  return `<span class="plate${c.why === 'vessel' ? ' sea' : ''}">${o.slice(0, 3)}<i>${o[3]}</i> ${n} ${k}</span>`;
+}
+
+function clock(c) {
+  if (c.why === 'vessel' && !c.used) return '<span class="clock-txt">Clock starts at discharge</span>';
+  let boxes = '';
+  const total = Math.max(c.free, Math.min(c.used, 12));
+  for (let i = 0; i < total; i++) boxes += `<b class="${i >= c.free && i < c.used ? 'over' : i < c.used ? 'used' : ''}"></b>`;
+  const left = c.free - c.used;
+  const txt = left > 0 ? `${left} day${left > 1 ? 's' : ''} left` : left === 0 ? 'Last day' : `${-left} over`;
+  return `<span class="clock" role="img" aria-label="${c.used} of ${c.free} free days used">${boxes}</span><span class="clock-txt${left <= 0 ? ' over' : ''}">${txt}</span>`;
+}
+
+function visible() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const d = document.getElementById('dest').value;
+  const rows = cases.filter(c => (tab === 'all' || c.why === tab) && (!d || c.dest === d) &&
+    (!q || (c.id + c.ref + c.cons).toLowerCase().includes(q)));
+  const key = { cost: owed, days: c => c.free - c.used, id: c => c.id, cons: c => c.cons, why: c => c.why, dest: c => c.dest };
+  const f = key[sortBy];
+  rows.sort((a, b) => { const x = f(a), y = f(b); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  return rows;
+}
+
+function drawTabs() {
+  document.getElementById('tabs').innerHTML = TABS.map(([k, label]) => {
+    const n = k === 'all' ? cases.length : cases.filter(c => c.why === k).length;
+    return `<li><button class="tab" data-tab="${k}" aria-pressed="${tab === k}">${label}<small>${n}</small></button></li>`;
+  }).join('');
+}
+
+function drawTally() {
+  document.getElementById('t-open').textContent = cases.length;
+  document.getElementById('t-over').textContent = cases.filter(c => c.used > c.free).length;
+  document.getElementById('t-cost').textContent = money(cases.reduce((s, c) => s + owed(c), 0));
+}
+
+function th(key, label, cls) {
+  const on = sortBy === key;
+  return `<th class="${cls || ''}" ${on ? `aria-sort="${sortDir > 0 ? 'ascending' : 'descending'}"` : ''}><button data-sort="${key}">${label}</button></th>`;
+}
+
+function drawList() {
+  const rows = visible();
+  const wrap = document.getElementById('listwrap');
+  document.getElementById('count').textContent = `${rows.length} of ${cases.length} cases`;
+  if (!rows.length) {
+    wrap.innerHTML = `<div class="empty"><h2>Nothing matches that.</h2><p>No case fits ${tab === 'all' ? 'this search' : 'this tab'} with the filters you set. Clear the search or pick another destination to see the rest.</p><button class="btn" id="clear">Clear filters</button></div>`;
+    return;
+  }
+  wrap.innerHTML = `<table><thead><tr>${th('id', 'Container')}${th('why', 'Problem')}${th('cons', 'Consignee')}${th('dest', 'Going to')}${th('days', 'Free time')}${th('cost', 'Accrued (KSh)', 'num')}<th>Status</th></tr></thead><tbody>` +
+    rows.map(c => `<tr tabindex="0" data-id="${c.id}" aria-selected="${c.id === openId}" class="${done.has(c.id) ? 'chased' : ''}">
+      <td>${plate(c)}<span class="sub">${c.ref}</span></td>
+      <td><span class="why ${c.why}">${REASONS[c.why]}</span></td>
+      <td>${esc(c.cons)}</td><td>${c.dest}</td>
+      <td>${clock(c)}</td>
+      <td class="num"><span class="cost${owed(c) > 100000 ? ' big' : ''}">${owed(c) ? money(owed(c)) : '&ndash;'}</span></td>
+      <td>${done.has(c.id) ? 'Chased today' : esc(c.stuck)}</td></tr>`).join('') + '</tbody></table>';
+}
+
+function drawDetail() {
+  const box = document.getElementById('detail');
+  const c = cases.find(x => x.id === openId);
+  if (!c) { box.hidden = true; return; }
+  box.hidden = false;
+  box.className = 'detail';
+  box.innerHTML = `<div>${plate(c)}
+      <h2>${esc(c.head)}</h2><p>${esc(c.body)}</p>
+      <dl><dt>Consignee</dt><dd>${esc(c.cons)}</dd><dt>Booking</dt><dd>${c.ref}</dd><dt>Timing</dt><dd>${c.eta}</dd>
+      <dt>Accrued</dt><dd>${owed(c) ? 'KSh ' + money(owed(c)) + ' at ' + money(c.rate) + ' a day' : 'Nothing yet'}</dd></dl>
+      <p><strong>Do this next.</strong> ${esc(c.next)}</p>
+      <div class="actions"><button class="btn btn-primary" id="chase" ${done.has(c.id) ? 'disabled' : ''}>${done.has(c.id) ? 'Chased today' : 'Mark as chased'}</button><button class="btn" id="close">Close</button></div>
+      <p id="note" role="status"></p></div>
+    <ol class="route" aria-label="Where it is now">${legs.map((l, i) =>
+      `<li class="${i < c.leg ? 'done' : i === c.leg ? 'stuck' : ''}">${l}${i === c.leg ? `<small>${esc(c.stuck)}</small>` : ''}</li>`).join('')}</ol>`;
+}
+
+function chase() {
+  const c = cases.find(x => x.id === openId);
+  done.add(c.id);
+  drawList(); drawDetail();
+  document.getElementById('note').textContent = `Logged at ${new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}. The account team will see it on the case.`;
+  document.getElementById('chase').focus();
+}
+
+function draw() { drawTabs(); drawTally(); drawList(); drawDetail(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-sort],tr[data-id],#chase,#close,#clear');
+  if (!t) return;
+  if (t.dataset.tab) { tab = t.dataset.tab; openId = null; draw(); }
+  else if (t.dataset.sort) { sortDir = sortBy === t.dataset.sort ? -sortDir : (t.dataset.sort === 'cost' ? -1 : 1); sortBy = t.dataset.sort; drawList(); }
+  else if (t.dataset.id) { openId = t.dataset.id; drawList(); drawDetail(); document.getElementById('detail').scrollIntoView({block: 'nearest'}); }
+  else if (t.id === 'chase') chase();
+  else if (t.id === 'close') { openId = null; drawList(); drawDetail(); }
+  else if (t.id === 'clear') { document.getElementById('q').value = ''; document.getElementById('dest').value = ''; tab = 'all'; draw(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-id]')) { e.preventDefault(); e.target.click(); }
+});
+document.getElementById('q').addEventListener('input', drawList);
+document.getElementById('dest').addEventListener('change', drawList);
+
+const wrap = document.getElementById('listwrap');
+wrap.innerHTML = '<div class="loading" role="status"><h2>Loading today\u2019s cases from Kilindini&hellip;</h2><p>Checking KPA discharge times and customs status against our bookings.</p><div class="bar"></div></div>';
+setTimeout(draw, 600);
+</script>
 </body>
 </html>
