@@ -61,6 +61,7 @@ At least one element that is designed for this product rather than taken from a 
 ### Keep varying
 - When building several pages or several projects in a row, don't reuse the previous structure, theme or type pairing unless the user asks for consistency or it's the same product.
 - Within one page, sections should take different shapes. Three identical cards in a row is a sign of not choosing; use it only when the content really is three equal things.
+- Don't let this skill become its own template. Cream paper, serif type and printed-object metaphors are the easiest picks here; across several projects use them at most every other time, and reach as often for dark grounds, saturated colour, photography, cool technical palettes and grotesque type.
 - Varied doesn't mean inconsistent. Within one product keep one palette, one type pairing and one voice, and vary the layout of sections.
 
 ## 3. Visual craft
@@ -101,6 +102,7 @@ Every page works from 360px wide upwards. This is part of the design, not an aft
 - One or two breakpoints chosen where the content breaks, not at device sizes. Columns stack, sidebars become a top strip, wide tables scroll inside their own panel. Nothing makes the whole page scroll sideways.
 - Keep the signature component on small screens. Redesign it to fit (a 6-day calendar becomes 3 by 2) rather than hiding it.
 - Touch targets at least 40px high.
+- Before finishing, check the widest things at 360px: a chart with one column per hour, a table of figures, a row of tabs, a long word in a big heading. These are what push a page sideways.
 
 ### Accessibility
 Craft includes the people using a keyboard or a screen reader.
