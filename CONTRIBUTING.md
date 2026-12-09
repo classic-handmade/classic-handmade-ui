@@ -269,6 +269,6 @@ Before you submit:
 
 ## Conduct
 
-Be kind, assume good faith and keep feedback about the work, not the person. Harassment, insults and personal attacks aren't welcome. Maintainers may edit or remove comments, close issues or block accounts that don't follow this. To report a problem privately, contact a maintainer through their GitHub profile. Security problems go through [SECURITY.md](SECURITY.md).
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Security problems go through [SECURITY.md](SECURITY.md).
 
 By contributing, you agree your contribution is released under the project's [MIT License](LICENSE).
