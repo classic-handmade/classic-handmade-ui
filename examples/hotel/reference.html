@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Old Post House, Nanyuki</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-variant-numeric: lining-nums; color: #f7f2e8; background: #22313a; font: 16px/1.55 "Baskerville", "GFS Baskerville", "Libre Baskerville", Georgia, serif; }
+a { color: inherit; }
+a:focus-visible, .book button:focus-visible { outline: 2px solid #e9b98a; outline-offset: 3px; }
+
+.scene { height: 800px; position: relative; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(20,30,36,.55) 0%, rgba(20,30,36,0) 30%, rgba(20,30,36,0) 60%, rgba(20,30,36,.75) 100%),
+    linear-gradient(180deg, #e9b98a 0%, #d9a07a 26%, #a98b86 44%, #6f7f88 60%, #3f5a4b 61%, #2e4638 100%); }
+.mountain { position: absolute; left: 34%; bottom: 39%; width: 0; height: 0; border-left: 300px solid transparent; border-right: 360px solid transparent; border-bottom: 210px solid #55606c; }
+.mountain:after { content: ""; position: absolute; left: -46px; top: 0; border-left: 46px solid transparent; border-right: 60px solid transparent; border-bottom: 40px solid #f1ece6; }
+.credit { position: absolute; right: 18px; bottom: 14px; font: 11px "Helvetica Neue", Arial, sans-serif; color: rgba(255,255,255,.6); letter-spacing: .06em; }
+
+.nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; }
+.nav .logo { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; }
+.nav .logo small { display: block; font-size: 11px; letter-spacing: .2em; font-style: italic; text-transform: none; opacity: .8; }
+.nav a.l { margin-left: 26px; text-decoration: none; font-style: italic; }
+.nav a.l:hover { text-decoration: underline; }
+
+.words { position: absolute; left: 40px; bottom: 130px; max-width: 520px; }
+.words h1 { margin: 0 0 10px; font-weight: normal; font-size: 52px; line-height: 1.05; }
+.words p { margin: 0; font-size: 19px; font-style: italic; opacity: .9; }
+
+.book { position: absolute; right: 40px; bottom: 60px; width: 360px; background: #f7f2e8; color: #22313a; padding: 22px 24px 20px; border-top: 5px solid #b5683a; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.book h2 { margin: 0 0 14px; font-size: 13px; font-weight: normal; letter-spacing: .24em; text-transform: uppercase; color: #8a5a35; }
+.book .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.book label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6d6a62; display: block; }
+.book input, .book select { font-variant-numeric: lining-nums; width: 100%; margin-top: 3px; padding: 7px 8px; border: 0; border-bottom: 1px solid #22313a; background: transparent; font: 17px "Baskerville", "GFS Baskerville", Georgia, serif; color: #22313a; }
+.book input:focus, .book select:focus { outline: 0; border-bottom: 2px solid #b5683a; }
+.book .rate { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0; padding-top: 10px; border-top: 1px dotted #a7a196; font-style: italic; }
+.book .rate b { font-style: normal; font-size: 22px; }
+.book button { width: 100%; padding: 11px; background: #22313a; color: #f7f2e8; border: 0; font: 15px "Baskerville", "GFS Baskerville", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.book button:hover { background: #b5683a; }
+.book small { display: block; text-align: center; margin-top: 8px; color: #6d6a62; font-style: italic; }
+
+@media (max-width: 860px) {
+  .scene { height: auto; padding: 22px 20px 24px; }
+  .mountain, .credit { display: none; }
+  .nav { position: static; padding: 0 0 48px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .nav a.l { margin: 0 16px 0 0; white-space: nowrap; }
+  .words { position: static; margin-bottom: 32px; }
+  .words h1 { font-size: 38px; }
+  .book { position: static; width: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="mountain"></div>
+  <span class="credit">Photo placeholder &middot; Batian from the garden, 6:20am</span>
+
+  <header class="nav">
+    <a class="logo" href="/">The Old Post House<small>Nanyuki, since 1932</small></a>
+    <nav><a class="l" href="/rooms">Rooms</a><a class="l" href="/table">The table</a><a class="l" href="/walks">Walks &amp; riding</a><a class="l" href="/find">Finding us</a></nav>
+  </header>
+
+  <div class="words">
+    <h1>Nine rooms at the foot of the mountain.</h1>
+    <p>Fires in the evening, breakfast on the veranda, and Mount Kenya at the end of the garden when the clouds lift.</p>
+  </div>
+
+  <form class="book">
+    <h2>Reserve a room</h2>
+    <div class="row">
+      <label>Arrive<input type="text" value="Fri 19 Dec"></label>
+      <label>Leave<input type="text" value="Mon 22 Dec"></label>
+    </div>
+    <div class="row">
+      <label>Room<select><option>Garden room</option><option>Mountain room</option><option>The Postmaster&rsquo;s cottage</option></select></label>
+      <label>Guests<select><option>2 adults</option><option>1 adult</option><option>2 adults, 1 child</option></select></label>
+    </div>
+    <div class="rate">3 nights, half board <b>KSh 66,000</b></div>
+    <button type="submit">Check &amp; reserve</button>
+    <small>Or call Margaret on 0711 902 118</small>
+  </form>
+</div>
+
+</body>
+</html>

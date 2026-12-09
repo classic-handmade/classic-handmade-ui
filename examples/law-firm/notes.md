@@ -3,18 +3,18 @@
 **Sphere:** Legal
 **Prompt:** see `prompt.txt`
 
-> **How these were made.** `before.html` is the unedited output of Claude Sonnet 5.5 running as a Claude Code subagent with no skill loaded, given only `prompt.txt`, first attempt, 9 December 2026. `after.html` was written to show the skill applied and checked in a browser at 1280px and 390px; it is not single-shot agent output.
+> **How these were made.** Both pages are the first attempt of Claude Sonnet 5.5 running as a Claude Code subagent in a fresh context, given only `prompt.txt`, on 9 December 2026. `before.html` had no skill loaded. `after.html` was told to read and follow SKILL.md v1.1.0. Neither page was edited, except where noted under "Edits after the run". `reference.html` was written by hand earlier to show what the skill aims for; it is not agent output.
 
-## Choices made (skill section 2)
+## Choices the agent reported (skill section 2)
 
 | Axis | Choice |
 |---|---|
-| Personality | Careful, plain-spoken, established |
-| Structure | Printed object: a legal document with numbered clauses |
-| Navigation | A table of contents |
-| Theme | Ink navy on bond paper with a red seal |
-| Type | Garamond throughout, small caps for the letterhead |
-| Signature component | Hanging clause numbers with notes in the margin, and a wax seal |
+| Personality | Plain-spoken, steady, accountable |
+| Structure | Split screen, fixed firm panel on the left, content scrolling on the right |
+| Navigation | Numbered table of contents in the left panel, a top strip on small screens |
+| Theme | Bottle green and ochre on cool grey-white, red rule for fees |
+| Type pairing | Slab serif display (Rockwell) with a humanist sans (Gill Sans) |
+| Signature component | The fee schedule as a printed price board with dotted leaders and tabular KSh figures |
 
 ## Before
 Navy band, serif headline, gold button, then practice areas as three equal boxes.
