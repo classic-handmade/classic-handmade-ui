@@ -5,25 +5,92 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-in-sync:
+  repo:
+    name: Manifests, versions and links
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate manifests
+      - run: python3 scripts/check-repo.py
+
+  generated:
+    name: Generated files match SKILL.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh
+      - name: dist and GEMINI.md are up to date
         run: |
-          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
-          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
-          python3 -m json.tool gemini-extension.json > /dev/null
-      - name: Check SKILL.md frontmatter
-        run: |
-          f=skills/classic-handmade-ui/SKILL.md
-          head -1 "$f" | grep -qx -- '---' || { echo "SKILL.md must start with frontmatter"; exit 1; }
-          grep -q '^name:' "$f" && grep -q '^description:' "$f" || { echo "frontmatter needs name and description"; exit 1; }
-      - name: Examples are complete and free of AI tells
-        run: python3 scripts/check-examples.py
-      - name: Generated files match SKILL.md
-        run: |
-          ./build.sh
           git diff --exit-code -- dist GEMINI.md ':!dist/*.skill' || {
             echo "Generated files are out of date. Run ./build.sh and commit the result."; exit 1; }
+      - name: The .skill file holds the skill
+        run: |
+          unzip -l dist/classic-handmade-ui.skill | grep -q ' classic-handmade-ui/SKILL.md$'
+          unzip -p dist/classic-handmade-ui.skill classic-handmade-ui/SKILL.md | cmp - skills/classic-handmade-ui/SKILL.md
+
+  scripts:
+    name: Scripts lint and behave
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell scripts pass shellcheck
+        run: shellcheck install.sh build.sh
+      - name: Python scripts compile
+        run: python3 -m py_compile scripts/*.py
+      - name: tells.py flags a baseline and passes an example
+        run: |
+          if python3 scripts/tells.py examples/saas-pricing/before.html; then
+            echo "tells.py found nothing in a page known to have tells"; exit 1
+          fi
+          python3 scripts/tells.py examples/saas-pricing/after.html
+
+  install:
+    name: Every install target works
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install into a scratch project and home
+        run: |
+          tmp=$(mktemp -d)
+          export HOME="$tmp/home"
+          mkdir -p "$HOME" "$tmp/app"
+          echo "# Existing rules" > "$tmp/app/AGENTS.md"
+          ./install.sh all "$tmp/app"
+          ./install.sh claude
+          ./install.sh gemini
+          n=classic-handmade-ui
+          cmp skills/$n/SKILL.md "$tmp/app/.claude/skills/$n/SKILL.md"
+          cmp skills/$n/SKILL.md "$HOME/.claude/skills/$n/SKILL.md"
+          cmp dist/cursor/.cursor/rules/$n.mdc "$tmp/app/.cursor/rules/$n.mdc"
+          cmp dist/windsurf/.windsurf/rules/$n.md "$tmp/app/.windsurf/rules/$n.md"
+          cmp dist/cline/.clinerules/$n.md "$tmp/app/.clinerules/$n.md"
+          cmp dist/copilot/.github/instructions/$n.instructions.md "$tmp/app/.github/instructions/$n.instructions.md"
+          cmp GEMINI.md "$HOME/.gemini/extensions/$n/GEMINI.md"
+          head -1 "$tmp/app/AGENTS.md" | grep -qx '# Existing rules'
+          grep -q 'classic' "$tmp/app/AGENTS.md"
+      - name: An unknown target fails
+        run: |
+          if ./install.sh nothing; then echo "install.sh accepted an unknown target"; exit 1; fi
+
+  examples:
+    name: Examples are complete, clean and fit a phone
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-examples.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: No example scrolls sideways at 360px or 390px
+        run: node scripts/check-overflow.mjs
